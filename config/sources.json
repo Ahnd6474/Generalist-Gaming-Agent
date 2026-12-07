@@ -1,6 +1,6 @@
 {
-  "budget_gb": 465,
-  "reserve_free_gb": 80,
+  "budget_gb": 495,
+  "reserve_free_gb": 50,
   "workers": 4,
   "max_attempts": 8,
   "github": [
@@ -1798,10 +1798,48 @@
     {
       "repo": "EpicPinkPenguin/procgen",
       "license": "apache-2.0",
-      "max_gb": 280,
-      "selection": "train_round_robin",
-      "priority_base": 1000,
-      "purpose": "expert_frame_action_trajectories"
+      "max_gb": 300,
+      "selection": "patterns",
+      "priority_base": 100,
+      "purpose": "expert_frame_action_trajectories",
+      "include": [
+        "bigfish/train-00000-of-00006.parquet",
+        "bigfish/train-00001-of-00006.parquet",
+        "bigfish/train-00002-of-00006.parquet",
+        "bossfight/train-00000-of-00007.parquet",
+        "bossfight/train-00001-of-00007.parquet",
+        "caveflyer/train-00000-of-00005.parquet",
+        "caveflyer/train-00001-of-00005.parquet",
+        "chaser/train-00000-of-00006.parquet",
+        "chaser/train-00001-of-00006.parquet",
+        "climber/train-00000-of-00003.parquet",
+        "climber/train-00001-of-00003.parquet",
+        "coinrun/train-00000-of-00002.parquet",
+        "coinrun/train-00001-of-00002.parquet",
+        "dodgeball/train-00000-of-00007.parquet",
+        "dodgeball/train-00001-of-00007.parquet",
+        "fruitbot/train-00000-of-00006.parquet",
+        "fruitbot/train-00001-of-00006.parquet",
+        "heist/train-00000-of-00006.parquet",
+        "heist/train-00001-of-00006.parquet",
+        "jumper/train-00000-of-00003.parquet",
+        "jumper/train-00001-of-00003.parquet",
+        "leaper/train-00000-of-00005.parquet",
+        "leaper/train-00001-of-00005.parquet",
+        "maze/train-00000-of-00005.parquet",
+        "maze/train-00001-of-00005.parquet",
+        "miner/train-00000-of-00005.parquet",
+        "miner/train-00001-of-00005.parquet",
+        "miner/train-00002-of-00005.parquet",
+        "ninja/train-00000-of-00003.parquet",
+        "ninja/train-00001-of-00003.parquet",
+        "plunder/train-00000-of-00006.parquet",
+        "plunder/train-00001-of-00006.parquet",
+        "starpilot/train-00000-of-00006.parquet",
+        "starpilot/train-00001-of-00006.parquet",
+        "bossfight/train-00002-of-00007.parquet",
+        "caveflyer/train-00002-of-00005.parquet"
+      ]
     },
     {
       "repo": "p-doom/coinrun-dataset",
@@ -1900,6 +1938,32 @@
         "metadata.json": "source_metadata",
         "dataset_infos.json": "source_metadata"
       }
+    },
+    {
+      "repo": "gavinlaw/miniwob-qwen3vl4b-rollouts",
+      "license": "mit",
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "screen-110000/*",
+        "runs/20261029/dev-radix/hyper00/tr-seg*/*",
+        "runs/20261030/dev-radix/hyper00/tr-seg*/*"
+      ],
+      "max_gb": 9,
+      "priority_base": -100,
+      "purpose": "model_gui_screenshot_action_trajectories"
+    },
+    {
+      "repo": "saital/browser-agent-phase1-sft-action-only",
+      "license": "mit",
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "data/train-*.parquet"
+      ],
+      "max_gb": 0.02,
+      "priority_base": -200,
+      "purpose": "model_gui_text_action_sft_no_images"
     }
   ],
   "deferred": [

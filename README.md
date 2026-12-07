@@ -6,6 +6,7 @@ LLM/VLM 행동 인터페이스, 공개 게임 4개의 로컬 점수 판독기, �
 
 ## 폴더 구성
 
+<<<<<<< Updated upstream
 ```text
 external_games/             # 외부에서 모은 게임 원본·웹 빌드·출처·판독기
 generalist-gaming-agent/    # 공식 대회 데이터와 실행 코드
@@ -16,6 +17,85 @@ data/trajectories/          # 수집한 화면·행동·보상 데이터 (자동
 examples/tiny_runner/      # 외부 게임 등록을 검증하는 작은 예제
 docs/training.md           # 학습 기반 상세 사용법
 tests/                     # 인터페이스·수집·브라우저 통합 테스트
+=======
+## 현재 수집 범위
+
+**최신 작업 — 전수 검사·수정 진행 중:** 요청 시점 저장 완료 자료 **1,300파일 / 279.479 GB**를 고정해 전체 바이트·레코드·이미지를 검사하고 있다. 진행과 잔여량은 `data/audit/report.json`을 따른다. Git LFS 누락 **407개 파일 참조** 및 파일명 오류를 복구한 ZIP 3개는 `data/curated/github/`에 저장했다. 성공 GUI 후보 49,091개는 전체 이미지 디코딩·공식 정적 행동 검사·JPEG 변환·정확 중복 제거 후 **38,028개**로 정제해 `data/curated/miniwob/records.jsonl.gz`에 저장했다. 원본 해상도를 유지한 JPEG는 3,597개다. 수정본 전체는 `data/curated/verification.json`에서 재검증했다.
+
+GameZone PNG 9개는 iCCP 색상 프로필 체크섬만 복구하고 픽셀·프로필 내용의 동일성을 확인했다. `data/curated/environments/`에 관련 게임 2개의 수정 환경을 만들었다. 비어 있는 이미지 2개가 필요한 환경은 제외했다. BabyAI 빈 에피소드 5,360개는 행별 제외 목록에 기록했다. 복원 근거가 없는 화면·좌표·행동을 추정해 채우지 않는다.
+
+학습 자료는 원본 대신 `data/curated/catalog.jsonl` 및 `scripts/curated_data.py`로 선택한다. 미검증 파일·오류 행은 제외하고 원래 split을 보존한다. Small Worlds 종료·경계 문맥 42,200프레임은 그대로 보존하면서 행동 학습 대상에서만 mask로 제외했다. 유효한 원본 전이는 2,623,646개다. 전체 전수 작업이 끝나기 전 완료로 간주하지 않는다. Windows 로그인 시 `GGA Data Audit.lnk`로 검사·수정도 이어간다. 이후 완료되는 다운로드도 `watch_audit.py`가 추가 검사한다. 아래 6차 수집 수치는 당시 이력이다.
+
+**6차 확대가 최신(2026-12-07):** 공식 ZIP 725개 항목과 API **1.3**을 직접 검사했다. 공개 게임은 4개이며, 대량 정답 행동 파일 대신 게임 실행 환경과 도구 인터페이스를 제공한다. 실제 인자·시간·해상도 차이와 자료별 적합성은 [형식 분석](research/GGA_FORMAT_ANALYSIS.md)에 정리했다.
+
+새 대상 **40파일 / 26.665 GB**를 추가했다. MiniWoB 화면·행동 36파일과 텍스트 SFT 2파일, **38파일 / 8.392 GB는 저장 완료**했고 Procgen 추가 2샤드 **18.273 GB는 수집 중**이다. 전체 대기열 **5,284파일 / 489.978 GB**, GitHub **256개 저장소** + HF **12개 데이터셋**이다. 계획량과 완료량은 다르며 최신 상태는 `data/state/expansion6_report.json`, 실시간 진행은 `data/state/status.json`을 따른다.
+
+MiniWoB 실제 인덱스는 **130과제 / 90,066에피소드 / 453,134행동**이다. 원본에서 참조 화면이 없는 248,886행동 등을 제외하고 클릭·이동 136,572개가 공식 도구 스키마를 통과했다. 성공 에피소드의 후보 **49,075개**를 `data/processed/miniwob/successful_schema_candidates.jsonl.gz`로 제공한다(이미지는 원본 tar 경로로 참조). 공식 게임 시연이나 실시간 실행 검증 완료 자료는 아니다. 별도 SFT 6,508행은 이미지가 없는 텍스트/BrowserGym 행동이다.
+
+현재 상한 **495 GB**, 최소 여유 **50 GB**, 동시 **4개**, 전체 대기열 완료 뒤 예상 여유 약 **55 GB**. SQLite 체크포인트·부분 파일·원본 해시·출처와 라이선스를 저장하며 Windows 로그인 시 이어받는다. 이전 5,244개 ID 및 이전 완료 1,258파일의 manifest 해시와 실제 크기 보존을 확인했다. 복구·선택·좌표 테스트 15개 통과. 모든 작업은 위 프로젝트 폴더에서 계속한다.
+
+## 1–5차 수집 이력 (아래 용량과 설정은 당시 기준)
+
+**5차 추가분 저장 완료:** 신규 GitHub 183개 ZIP + ARACHNID 6파일, 총 **189파일 / 114.74 MB**를 실제 저장했다. ARACHNID **2,831행**의 상태·행동·보상 구조를 전체 검사했다. 전체 수집 대상의 확정 크기는 **463.313 GB / 5,244파일**이며 완료량과는 다르다. 나머지는 계속 수집 중이다. 신규 소스 라이선스·커밋·파일 검증과 기존 완료 970파일 보존 결과는 `data/state/expansion5_report.json`에 저장했다. 게임 ZIP은 환경 코드이며 전문가 플레이 시연으로 집계하지 않는다.
+
+**5차 확대가 최신:** 게임 저장소 **183개**와 ARACHNID 상태·행동 데이터 **6파일**을 추가해 총 **5,244파일**, GitHub **256개 저장소** + Hugging Face **10개 데이터셋**으로 늘렸다. ARACHNID는 이미지가 없는 게임 상태 전이 자료이며 제공자의 인간 플레이 수집 설명은 독립적으로 입증하지 않았다. 기존 이미지 시연과 구별해 저장한다. 최신 완료량·보존 검증·추가 데이터 검사는 `data/state/expansion5_report.json`, 실시간 진행은 `data/state/status.json`을 참고한다. 아래 4차까지의 용량과 수치는 이전 이력이다. 상한 465 GB / 최소 여유 80 GB / 로그인 후 자동 이어받기는 유지한다.
+
+**4차 확대 반영:** 총 수집 대상은 **5,055파일 / 463.198 GB**, GitHub **73개 저장소** + Hugging Face **9개 데이터셋**이다. 아래 표의 자료에 **JAT BabyAI 39종 과제의 train 326파일(2.392 GB)**과 MIT 라이선스 게임 저장소 **48개**를 추가했다. BabyAI는 지시문·상징 관측·행동·보상 기록이며 이미지 시연과 별도로 분류한다. GitHub 신규 ZIP 48개는 다운로드 완료했다. 전체 완료량은 `data/state/status.json`, 이번 추가·기존 파일 보존 검증은 `data/state/expansion4_report.json`에서 확인한다. 전체 계획량을 다운로드 완료량으로 해석하지 않는다.
+
+상한 465 GB와 디스크 여유 80 GB를 유지한다. 현재 대기열 완료 후 예상 여유는 약 82 GB다. 모든 새 자료의 라이선스·고정 리비전·완료 체크포인트를 저장하며, 로그인 후 자동 이어받기도 유지한다. 아래 3차 확대의 460 GB / 25개 저장소 수치는 이전 이력이다.
+
+4차 추가분 **374파일 / 2.427 GB 전부 저장 완료**. BabyAI 326개 전체의 footer와 행동 배열 길이를 집계한 결과 **372만 에피소드 행 / 122,924,780 행동 단계**다(중복 제거 전 원본 기록 수). 39종 과제 모두 관측·행동·보상 길이 표본 검사를 통과했다. 전체 대기열의 나머지 파일은 백그라운드에서 계속 수집한다. 검사 결과: `data/state/babyai_validation.json`.
+
+| 출처 | 저장 대상 | 용도와 한계 |
+|---|---|---|
+| [JAT](https://huggingface.co/datasets/jat-project/jat-dataset) | Atari 57게임의 train shard **152개 전체**, 약 **60.17 GB** | 화면·행동·보상이 있는 전문가 시연. Atari와 BabyAI의 train만 수집하며 test는 제외한다. Atari 동작은 대회 키보드/마우스 규격으로 변환이 필요하다. |
+| JAT BabyAI | **39종 과제 / train 326파일 / 2.392 GB** | 봇의 지시문·상징 관측·이산 행동·보상 기록. 화면 데이터가 아니며 별도 purpose로 구분한다. |
+| [Procgen 플레이 기록](https://huggingface.co/datasets/EpicPinkPenguin/procgen) | 16게임에서 train shard 34개, **278.91 GB** | PPO 전문가의 화면·행동·보상·종료 신호. 게임별 첫 shard를 먼저 선정한 뒤 추가 shard를 순환 선택한다. 전체 755 GB 중 일부이며 OpenAI가 직접 배포한 데이터셋은 아니다. |
+| [CoinRun / Jasmine](https://huggingface.co/datasets/p-doom/coinrun-dataset) | train ArrayRecord와 메타데이터 3,858파일, **39.99 GB** | **무작위 정책**의 화면·행동 기록. 물리·동작 결과 학습용이며 전문가 시연으로 취급하지 않는다. 원본 전체 5천만 프레임 중 일부만 선택했다. |
+| [Small Worlds 원본](https://huggingface.co/datasets/maxmill/small-worlds-pixel-platformer) | 전체 434파일, 약 0.98 GB | 합성 2D 플랫폼 게임의 프레임·행동·보상·에피소드 경계. train/val/test/probe_ledge 분리 보존. train 약 202만 프레임은 제공자의 설명이며 현지 검증 결과와 구분한다. |
+| [ABA Games v1.0](https://github.com/abagames/crisp-game-lib-games), [v1.1](https://github.com/abagames/crisp-game-lib-11-games) | 고정 커밋 ZIP | 브라우저 게임 환경. 플레이 기록이 아니며, 추후 실행 환경과 정책을 연결해 기록을 생성해야 한다. |
+| [WebGames](https://github.com/convergence-ai/webgames), 2048, Hextris, Clumsy Bird, JavaScript Racer/Tetris/Breakout | 고정 커밋 ZIP | 추가 게임 환경. 라이선스 원문 보존. 코드 실행·의존성 설치는 수행하지 않는다. |
+| [ABA Games v1.2–1.5](https://github.com/abagames/crisp-game-lib-12-games), agentic-gamedev-games, crisp-game-lib, [100-games](https://github.com/NnopponS/100-games), Procgen, Crafter, MiniWoB++ | 추가 고정 커밋 ZIP 7개 | 브라우저 게임, 절차적 게임 및 마우스·키보드 조작 환경. 기존 게임과 중복될 수 있으므로 인덱스에서 소스 해시를 함께 기록한다. |
+| [Jasmine](https://github.com/p-doom/jasmine) | 포맷 처리 참고 코드 ZIP | CoinRun ArrayRecord 로더 참고용. 게임 환경이나 플레이 데이터로 집계하지 않는다. |
+| [Gameplay Captions](https://huggingface.co/datasets/asgaardlab/GameplayCaptions) | 전체 139 Parquet + README, **66.66 GB** | 제공자 기준 75,979개 게임 화면과 모델별 설명. 행동 라벨은 없다. 원본 `validation` split을 보존한다. |
+| [Gameplay Images](https://huggingface.co/datasets/Bingsu/Gameplay_Images) | 이미지·라벨과 메타데이터 6파일, **2.69 GB** | 제공자 기준 10게임 × 1,000장. 화면 분류용으로 행동 시연과 구분한다. CC-BY-4.0 출처 고지를 유지한다. |
+| [Gameplay Walkthrough QA](https://huggingface.co/datasets/taesiri/Gameplay-Walkthrough-QA) | train 5 Parquet + README, **0.85 GB** | 텍스트 Q&A와 영상 참조 정보. 원본 영상은 받지 않는다. `bad_jsons` split 제외. |
+| [Competitive Game Dataset](https://huggingface.co/datasets/yyyyyyjjjjzzz/competitive-game-dataset) | Arrow 및 메타데이터 24파일, **7.54 GB** | 체스·커넥트포·틱택토의 모델 생성 행동/설명/엔진 평가 기록. 화면·키보드 행동 시연이 아닌 전략 학습 보조 자료. |
+| [Playable](https://huggingface.co/datasets/playable/playable-05) | JSONL + README, 약 **3.3 MB** | 게임 코드 작성 예제. 코드를 데이터로만 저장하고 실행하지 않는다. |
+| GameZone, sausi-7/games, web-games, html-minigames, playable-data, tower_game, HTML5-Asteroids, AI GameStore | 추가 고정 커밋 ZIP 8개 | 라이선스 검증 후 선정한 게임 환경과 코드. 중복 HTML은 해시를 기록하며 실제 실행 가능 여부는 아직 검증하지 않았다. |
+
+2026-12-07 세 번째 추가 요청으로 **약 460 GB / 4,681파일**까지 확대했다(일부 GitHub ZIP 최종 크기는 다운로드 완료 후 확정). 직전 380.4 GB 계획보다 약 80 GB가 추가됐다. 상한은 **465 GB**, 최소 디스크 여유 공간은 **80 GB**, 동시 다운로드는 4개다. GitHub는 총 **25개 저장소**, Hugging Face는 **9개 데이터셋**이다. GitHub 중 Jasmine은 로더 참고 코드다. 설정은 `config/sources.json`에서 변경한다. 같은 디스크에 저장하므로 정전 후 재개에는 도움이 되지만 디스크 고장에 대한 별도 백업은 아니다. 각 확대 전 DB·설정 스냅샷은 `data/state/backups/`에 있다. 디스크 여유가 부족해지면 대기열을 지우지 않고 일시 중단한다.
+
+라이선스 `other`만 표시된 GameWorld 기록, 비상업 조건의 D2E, 게임패드 모델인 NitroGen은 이번 다운로드에서 제외했다. 대회 비공개 게임 탐색이나 평가 데이터 수집은 하지 않는다. 저장소 라이선스와 개별 에셋의 권리는 다를 수 있으므로 원래 고지와 라이선스를 유지한다.
+
+## 실행과 중단
+
+전수 검사와 수정은 다음 명령으로 재개한다. 기존 검사 프로세스가 실행 중이면 중복 시작하지 않는다. `-Follow`는 이후 다운로드 완료 파일까지 이어서 검사한다. `data/audit/completion_summary.json`의 `snapshot_audit_and_repairs_complete`가 현재 스냅샷의 완료 여부이고, 다운로드 전체 완료 여부와는 다르다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-Audit.ps1 -Resume -Follow
+```
+
+검사에 사용한 Windows 패키지는 `requirements-audit-windows.txt`, WSL ArrayRecord 패키지는 `requirements-audit-linux.txt`에 고정했다. 현재 `.venv`와 `.venv-audit-linux`에 설치돼 있다. 공식 정적 검증기는 `py -3.11`을 사용한다. `data/audit/STOP`을 만들면 후속 반복 검사와 다음 로그인 시 자동 재개를 중단한다(현재 검사 중인 파일을 즉시 취소하는 명령은 아니다).
+
+프로젝트 폴더에서 PowerShell로 실행한다. Python 3.9 이상, Git, Windows 기본 `curl.exe`를 사용하며 다운로드에는 외부 Python 패키지가 필요 없다. GitHub ZIP은 Windows 인증서 저장소를 사용하는 curl로 내려받는다. TLS 검증을 비활성화하지 않는다.
+
+```powershell
+# 백그라운드 시작 / 사용자 중단 해제 후 재개
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-Collector.ps1 -Resume
+
+# 진행 상황
+python .\scripts\collect.py status
+
+# 안전하게 중단. 자동 로그인 재시작도 중단 상태를 존중한다.
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Stop-Collector.ps1
+
+# 재시도 횟수를 소진한 파일 재시도 (수집기 종료 후)
+python .\scripts\collect.py retry
+
+# 다운로드한 게임 소스 인덱스 갱신
+python .\scripts\inventory.py
+>>>>>>> Stashed changes
 ```
 
 공식 대회 파일은 그대로 두고 `submission/`, `training/`에서 구현합니다.

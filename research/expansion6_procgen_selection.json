@@ -1,0 +1,64 @@
+{
+  "old": [
+    "bigfish/train-00000-of-00006.parquet",
+    "bigfish/train-00001-of-00006.parquet",
+    "bigfish/train-00002-of-00006.parquet",
+    "bossfight/train-00000-of-00007.parquet",
+    "bossfight/train-00001-of-00007.parquet",
+    "caveflyer/train-00000-of-00005.parquet",
+    "caveflyer/train-00001-of-00005.parquet",
+    "chaser/train-00000-of-00006.parquet",
+    "chaser/train-00001-of-00006.parquet",
+    "climber/train-00000-of-00003.parquet",
+    "climber/train-00001-of-00003.parquet",
+    "coinrun/train-00000-of-00002.parquet",
+    "coinrun/train-00001-of-00002.parquet",
+    "dodgeball/train-00000-of-00007.parquet",
+    "dodgeball/train-00001-of-00007.parquet",
+    "fruitbot/train-00000-of-00006.parquet",
+    "fruitbot/train-00001-of-00006.parquet",
+    "heist/train-00000-of-00006.parquet",
+    "heist/train-00001-of-00006.parquet",
+    "jumper/train-00000-of-00003.parquet",
+    "jumper/train-00001-of-00003.parquet",
+    "leaper/train-00000-of-00005.parquet",
+    "leaper/train-00001-of-00005.parquet",
+    "maze/train-00000-of-00005.parquet",
+    "maze/train-00001-of-00005.parquet",
+    "miner/train-00000-of-00005.parquet",
+    "miner/train-00001-of-00005.parquet",
+    "miner/train-00002-of-00005.parquet",
+    "ninja/train-00000-of-00003.parquet",
+    "ninja/train-00001-of-00003.parquet",
+    "plunder/train-00000-of-00006.parquet",
+    "plunder/train-00001-of-00006.parquet",
+    "starpilot/train-00000-of-00006.parquet",
+    "starpilot/train-00001-of-00006.parquet"
+  ],
+  "additional": [
+    {
+      "type": "file",
+      "oid": "203446eac7d31fbc31cd94eb306c1ee8eac81a57",
+      "size": 9592475926,
+      "lfs": {
+        "oid": "c8fbdf12ecece4177650f83e167d7956305eb3d6037d793927df93c06d7f3179",
+        "size": 9592475926,
+        "pointerSize": 135
+      },
+      "xetHash": "67c2b967e3a9cff0832ac128b9c1e6e6af83770d6e89289a46a247fe8fc947f9",
+      "path": "bossfight/train-00002-of-00007.parquet"
+    },
+    {
+      "type": "file",
+      "oid": "2cf70653ab66a3fbdedf5f3271ed5126714a230f",
+      "size": 8680408768,
+      "lfs": {
+        "oid": "cfafe06484a03b1a84328338884e0dfc12be605a7301092896af8f9995c5c0e8",
+        "size": 8680408768,
+        "pointerSize": 135
+      },
+      "xetHash": "0de5c415b1646c60ed3bc274ae2fc2c767ee611fbcdd5668219fdcd3739d3d84",
+      "path": "caveflyer/train-00002-of-00005.parquet"
+    }
+  ]
+}

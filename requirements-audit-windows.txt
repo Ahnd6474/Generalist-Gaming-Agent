@@ -1,0 +1,6 @@
+# Validated with the existing project .venv, Python 3.9.5 on Windows.
+numpy==2.0.2
+pyarrow==21.0.0
+Pillow==11.3.0
+msgpack==1.1.2
+opencv-python-headless==5.1.0.95

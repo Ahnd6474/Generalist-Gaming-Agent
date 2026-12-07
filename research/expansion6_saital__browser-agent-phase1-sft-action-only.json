@@ -1,0 +1,117 @@
+{
+  "metadata": {
+    "_id": "69bbaf03eb55951031edadd2",
+    "id": "saital/browser-agent-phase1-sft-action-only",
+    "author": "saital",
+    "sha": "dd7aa1bdf86f0aed911e33c6f6faae26d67b1482",
+    "lastModified": "2026-03-19T08:41:14.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "task_categories:text-generation",
+      "language:en",
+      "license:mit",
+      "size_categories:1K<n<10K",
+      "format:parquet",
+      "format:optimized-parquet",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us",
+      "browser-agents",
+      "browsergym",
+      "miniwob",
+      "synthetic-data",
+      "sft",
+      "imitation-learning"
+    ],
+    "description": "\n\t\n\t\t\n\t\n\t\n\t\tBrowser Agent Phase 1 SFT Action-Only\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tWhat this is\n\t\n\nAction-only step-level chat SFT data for browser-agent training.\nEach example teaches the model to predict the next BrowserGym action from:\n\nthe original generation-time system prompt used for data collection\ntask goal and URL\nshort recent history\ncurrent observation text and diagnostics\n\nAssistant targets contain only the next action.\n\n\t\n\t\t\n\t\n\t\n\t\tWhy this format\n\t\n\nThis is the primary training format for… See the full description on the dataset page: https://huggingface.co/datasets/saital/browser-agent-phase1-sft-action-only.",
+    "downloads": 68,
+    "likes": 1,
+    "cardData": {
+      "language": [
+        "en"
+      ],
+      "license": "mit",
+      "task_categories": [
+        "text-generation"
+      ],
+      "tags": [
+        "browser-agents",
+        "browsergym",
+        "miniwob",
+        "synthetic-data",
+        "sft",
+        "imitation-learning"
+      ],
+      "size_categories": [
+        "1K<n<10K"
+      ],
+      "pretty_name": "Browser Agent Phase 1 SFT Action-Only"
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "data/train-00000-of-00001.parquet"
+      },
+      {
+        "rfilename": "data/val-00000-of-00001.parquet"
+      }
+    ],
+    "createdAt": "2026-03-19T08:08:35.000Z",
+    "usedStorage": 44474347
+  },
+  "tree_first_page": [
+    {
+      "type": "directory",
+      "oid": "582ebffd906b681429ad6bfc91479db8c5bedaea",
+      "size": 0,
+      "path": "data"
+    },
+    {
+      "type": "file",
+      "oid": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+      "size": 2504,
+      "path": ".gitattributes"
+    },
+    {
+      "type": "file",
+      "oid": "b64a5ecc05b79691e18d1be21f74ffd30af622ee",
+      "size": 2147,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "ee486ad9c856673b61357a121f1058d76aabbe66",
+      "size": 14232648,
+      "lfs": {
+        "oid": "06bb0202a377b3b48d23f8ecc8808374cdff5239a70bfbdd6c05a6f66d65c890",
+        "size": 14232648,
+        "pointerSize": 133
+      },
+      "xetHash": "5558f1d38d13df5eac9eeb0f75b1964571cb75562c786feb71c061ada1add075",
+      "path": "data/train-00000-of-00001.parquet"
+    },
+    {
+      "type": "file",
+      "oid": "3b338eeeb00284567b7264b93b3f3b4911dddff8",
+      "size": 547540,
+      "lfs": {
+        "oid": "a00d6f903b72c204347ae928eb9b66faf550a5f81b1d41e27645e8d200e5abf1",
+        "size": 547540,
+        "pointerSize": 131
+      },
+      "xetHash": "405dec621f3efd85524adcfc9b2f6a06204ad2420a0bf466dfc1b9c4c1de57b3",
+      "path": "data/val-00000-of-00001.parquet"
+    }
+  ],
+  "card": "---\nlanguage:\n- en\nlicense: mit\ntask_categories:\n- text-generation\ntags:\n- browser-agents\n- browsergym\n- miniwob\n- synthetic-data\n- sft\n- imitation-learning\nsize_categories:\n- 1K<n<10K\npretty_name: Browser Agent Phase 1 SFT Action-Only\n---\n\n# Browser Agent Phase 1 SFT Action-Only\n\n## What this is\n\nAction-only step-level chat SFT data for browser-agent training.\n\nEach example teaches the model to predict the next BrowserGym action from:\n- the original generation-time system prompt used for data collection\n- task goal and URL\n- short recent history\n- current observation text and diagnostics\n\nAssistant targets contain only the next action.\n\n## Why this format\n\nThis is the primary training format for small-model SFT because it is cleaner than reasoning-heavy supervision and better aligned with next-action prediction.\n\n## Collection details\n\nThis dataset contains step-level browser-agent trajectories exported from the browser-agent research project.\n\nSource:\n- BrowserGym / MiniWoB tasks\n- teacher: local Qwen3.5-9B served with vLLM on an RTX 4090\n- collection setup: repeated seed-offset production runs over a curated 30-task production subset\n\nPrompting note:\n- the export reuses the original generation-time teacher system prompt from each rollout's `resolved_config.yaml`\n- the action-only variant appends a short final instruction to output only the action\n- the reasoning+action variant appends a short final instruction to reason first, then output the action\n\nExport policy:\n- successful episodes only\n- max action errors: 0\n- max repeated loops: 0\n- max sparse observations: 2\n- max root-only observations: 0\n- max fallback count: 0\n- split by run ID\n\nCorpus counts:\n- episodes seen: 4200\n- episodes kept: 3415\n- train rows: 6508\n- validation rows: 240\n\nFields:\n- `messages`: chat-format training conversation\n- `metadata`: task, episode, run, seed, step index, teacher model, fallback flag\n\n\n## Limitations\n\n- synthetic web-task distribution rather than open-web browsing\n- filtered for clean successful trajectories, so it under-represents recovery behavior\n- optimized for a narrow research setup, not broad benchmark claims\n"
+}

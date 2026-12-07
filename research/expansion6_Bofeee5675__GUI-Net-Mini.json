@@ -1,0 +1,622 @@
+{
+  "metadata": {
+    "_id": "67ebb1e659b91a0b20aefe02",
+    "id": "Bofeee5675/GUI-Net-Mini",
+    "author": "Bofeee5675",
+    "sha": "7c1ed0cd8fea76d5eba868114d2d6374d4370a12",
+    "lastModified": "2025-04-17T13:16:29.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "task_categories:visual-question-answering",
+      "language:en",
+      "language:zh",
+      "license:apache-2.0",
+      "size_categories:100K<n<1M",
+      "region:us",
+      "computer-use",
+      "VLM"
+    ],
+    "description": "\n\t\n\t\t\n\t\n\t\n\t\tTongUI-143K\n\t\n\nTraining dataset for TongUI: Building Generalized GUI Agents by Learning from Multimodal Web Tutorials\n\n\t\n\t\t\nDataset\nNumber\n\n\n\t\t\nTongUI Collected\n143 K\n\n\nOther\n237 K\n\n\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Introduction\n\t\n\nThe datasets contains two types of files:\n\n*.json files which is the instructional following data for GUI Task.\n*.zip.part file which are GUI screenshots.\n\nFor ease of training, this *.json files follow the dataset settings of LLaMA-Factory.\nThere are two types of… See the full description on the dataset page: https://huggingface.co/datasets/Bofeee5675/GUI-Net-Mini.",
+    "downloads": 935,
+    "likes": 2,
+    "cardData": {
+      "license": "apache-2.0",
+      "task_categories": [
+        "visual-question-answering"
+      ],
+      "language": [
+        "en",
+        "zh"
+      ],
+      "tags": [
+        "computer-use",
+        "VLM"
+      ],
+      "size_categories": [
+        "100K<n<1M"
+      ]
+    },
+    "siblings": [
+      {
+        "rfilename": ".gitattributes"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "aitw-hf_train_v2.json"
+      },
+      {
+        "rfilename": "amex-hf_train_ele.json"
+      },
+      {
+        "rfilename": "amex-hf_train_func.json"
+      },
+      {
+        "rfilename": "baidu_jingyan_train_filtered_v2.json"
+      },
+      {
+        "rfilename": "gui_video_data_50k_filtered_v2.json"
+      },
+      {
+        "rfilename": "guiact-hf_train_smartphone_with_thoughts.json"
+      },
+      {
+        "rfilename": "guiact-hf_train_web-multi_with_thoughts.json"
+      },
+      {
+        "rfilename": "guiact-hf_train_web-single_with_thoughts.json"
+      },
+      {
+        "rfilename": "images.zip.part_aa"
+      },
+      {
+        "rfilename": "images.zip.part_ab"
+      },
+      {
+        "rfilename": "images.zip.part_ac"
+      },
+      {
+        "rfilename": "images.zip.part_ad"
+      },
+      {
+        "rfilename": "images.zip.part_ae"
+      },
+      {
+        "rfilename": "images.zip.part_af"
+      },
+      {
+        "rfilename": "images.zip.part_ag"
+      },
+      {
+        "rfilename": "images.zip.part_ah"
+      },
+      {
+        "rfilename": "images.zip.part_ai"
+      },
+      {
+        "rfilename": "images.zip.part_aj"
+      },
+      {
+        "rfilename": "images.zip.part_ak"
+      },
+      {
+        "rfilename": "images.zip.part_al"
+      },
+      {
+        "rfilename": "images.zip.part_am"
+      },
+      {
+        "rfilename": "images.zip.part_an"
+      },
+      {
+        "rfilename": "images.zip.part_ao"
+      },
+      {
+        "rfilename": "images.zip.part_ap"
+      },
+      {
+        "rfilename": "images.zip.part_aq"
+      },
+      {
+        "rfilename": "images.zip.part_ar"
+      },
+      {
+        "rfilename": "images.zip.part_as"
+      },
+      {
+        "rfilename": "images.zip.part_at"
+      },
+      {
+        "rfilename": "images.zip.part_au"
+      },
+      {
+        "rfilename": "images.zip.part_av"
+      },
+      {
+        "rfilename": "images.zip.part_aw"
+      },
+      {
+        "rfilename": "images.zip.part_ax"
+      },
+      {
+        "rfilename": "mind2web-hf_train_v2.json"
+      },
+      {
+        "rfilename": "miniwob-hf_train_v2.json"
+      },
+      {
+        "rfilename": "showui-desktop-augment-hf_train.json"
+      },
+      {
+        "rfilename": "showui-web-hf_train.json"
+      },
+      {
+        "rfilename": "wikihow_trajectories_qwen_v2_filtered.json"
+      }
+    ],
+    "createdAt": "2025-04-01T09:29:10.000Z",
+    "usedStorage": 255649774451
+  },
+  "tree_first_page": [
+    {
+      "type": "file",
+      "oid": "a78d3d33a87256eb1a419466bb131511463a564b",
+      "size": 4684,
+      "path": ".gitattributes"
+    },
+    {
+      "type": "file",
+      "oid": "07f1f38d5749874b5143ea6783af1494bdd4393b",
+      "size": 2149,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "8c29a2d2387b02adad402cf4babc7c2d2fd8031c",
+      "size": 51022934,
+      "lfs": {
+        "oid": "2e44ba223946a91165acf69c4e12f8b166a882ea3a1dfdff58013da869b2928b",
+        "size": 51022934,
+        "pointerSize": 133
+      },
+      "xetHash": "5c9950bf46f76e87243f705ec5aee3395645dd4f15468a293ec5f34201502d17",
+      "path": "aitw-hf_train_v2.json"
+    },
+    {
+      "type": "file",
+      "oid": "e3817e308d91a37ea6d15e032bebb8b0f93ba4cc",
+      "size": 224250504,
+      "lfs": {
+        "oid": "2d9bf66c748a04bbe28be2dd89dc0f48bda2d3749ea49f3369f6577fa45160ca",
+        "size": 224250504,
+        "pointerSize": 134
+      },
+      "xetHash": "da8643f6543861756fa0e44ae68705446e3418b4f9788b128ade22b6f3b294ab",
+      "path": "amex-hf_train_ele.json"
+    },
+    {
+      "type": "file",
+      "oid": "f4e6b6ae0723a7e163ada2e152bf32293ab36473",
+      "size": 50560466,
+      "lfs": {
+        "oid": "7f9a84cb7ac858609322cfc13432fb3c61cc1372ac66905b8e7921148b544662",
+        "size": 50560466,
+        "pointerSize": 133
+      },
+      "xetHash": "358a94def7d6dc540f6deab70d0d48b63a784b7218ebca708fc87da4582ae54d",
+      "path": "amex-hf_train_func.json"
+    },
+    {
+      "type": "file",
+      "oid": "c33ed0e173ca17db48415b629d75333c679b2ae4",
+      "size": 170305747,
+      "lfs": {
+        "oid": "46d6bf7bb65bf96dd52fd876356a2847cc38db3eb10e52e8e5e9984a24307fe2",
+        "size": 170305747,
+        "pointerSize": 134
+      },
+      "xetHash": "ca78a1301b7146331eb7e8af0e752a52b2b5ad5ec1aaeb91aa0c22a1ece89bbc",
+      "path": "baidu_jingyan_train_filtered_v2.json"
+    },
+    {
+      "type": "file",
+      "oid": "2e54d4403622f5492f1c8986f61fa59fa888732b",
+      "size": 174342952,
+      "lfs": {
+        "oid": "f368afb8b0012c0ba3e6c883001d1bd323f5eeb2376939b649689611297df049",
+        "size": 174342952,
+        "pointerSize": 134
+      },
+      "xetHash": "0a6b5784bf77ec8f4712459c2f83d2b210f1758178f877a169f46e60ad4924bd",
+      "path": "gui_video_data_50k_filtered_v2.json"
+    },
+    {
+      "type": "file",
+      "oid": "0469c09bbdbeba0336c826bfe04092bf65c96bdf",
+      "size": 156019551,
+      "lfs": {
+        "oid": "465adac9a5b7da8859c2432238280130d6175590c5ef4be1b768e41e54dd46b9",
+        "size": 156019551,
+        "pointerSize": 134
+      },
+      "xetHash": "092025f7f3a2231bf166956c4e863fa9ac3dd19d719be5644c7440812d1dc4cb",
+      "path": "guiact-hf_train_smartphone_with_thoughts.json"
+    },
+    {
+      "type": "file",
+      "oid": "2310ba9ddac02ca7c6f1842883ea7a5be60da6cb",
+      "size": 129302816,
+      "lfs": {
+        "oid": "bbfd67364747ae06676473109b677a5b32ada829fdc7e1a901d6a81d3a5dfbe1",
+        "size": 129302816,
+        "pointerSize": 134
+      },
+      "xetHash": "68500cb811d436baa9f4568c7f319510d32acbf554107256f811c91bb7902921",
+      "path": "guiact-hf_train_web-multi_with_thoughts.json"
+    },
+    {
+      "type": "file",
+      "oid": "5cdac75731193948feb3306c2a9fdb9164592d70",
+      "size": 152800302,
+      "lfs": {
+        "oid": "4bfd4ab913edb24e70c936427e113a2b0fef5de406cabf3c23c3c94dda68e919",
+        "size": 152800302,
+        "pointerSize": 134
+      },
+      "xetHash": "be7196199b05d16b4e7585cd6f586e29ccbd0bb7b669f1c9c0f850c02d739045",
+      "path": "guiact-hf_train_web-single_with_thoughts.json"
+    },
+    {
+      "type": "file",
+      "oid": "4e981f1bf51bc4882984aec646261485e384cd71",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "d621e1d71a8bc32c1d0eb90ff137a477882c65662276246bb2812612095b9fb3",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "d9d2d6efb20dec213594dd22cbe0aea242adb64c52d6bc3882a97a960cb934b9",
+      "path": "images.zip.part_aa"
+    },
+    {
+      "type": "file",
+      "oid": "b32b6854b9861e4c79be5f4641330e9fbd42fc20",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "097bd0db6f45e0d3fcf447e3b1f5ff501fe9bbcf8ccbde7f5130f77120611efb",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "d8db07fd4a27113aa9ddafe8773527404d2271bbf29c4fd3d1fe6a45687b133f",
+      "path": "images.zip.part_ab"
+    },
+    {
+      "type": "file",
+      "oid": "19bad5fb472807aaf06611f016b8ad624b60fb28",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "1c99e591199cba81d93b2388275061ff4990c75c4cec19f7d57fe7e8c0b5481a",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "54c50e4aa87825b97ba1fccdf8b5dbafc5dda26abc2c298769d91093f193b659",
+      "path": "images.zip.part_ac"
+    },
+    {
+      "type": "file",
+      "oid": "60b93e94451ab19c1163c2c5a949105f35a5fc9b",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "6492d9de88663075c858e48731ca885f0d1fdf1457bab2e1bb82675a9ea592f1",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "4d73600935e42c34c85bb37ebc888d39de1c1bd0001b26867f56b6ded9cb97d9",
+      "path": "images.zip.part_ad"
+    },
+    {
+      "type": "file",
+      "oid": "d419a3cbd8e6aa38451b569a635660f23d79242e",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "02e2999410d882ad90a867ac991defd557875224638799a8c6655d5b9fe0f414",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "3f2a87592dd49cf64a5c91c0019cc6ef71670c1e5db64960f1092afb925c7114",
+      "path": "images.zip.part_ae"
+    },
+    {
+      "type": "file",
+      "oid": "ab60938ce473034a548f3c386002d53082fa48cc",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "f3273a7973778483795450ca0bef120c6bea43191655ff3c91eee370a1741f23",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "530f9fe7594350d1f5a22517d8ce714dfbcbe4429d5dfccdfabbff6e6a1b9f99",
+      "path": "images.zip.part_af"
+    },
+    {
+      "type": "file",
+      "oid": "6ed9bd4b753be1a7fb4fed875543e94e782e3d1d",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "11c5da54f78a633a0dc9c3e64b276b78b5215ff43c28c200cc106dbc03bd7ddc",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "49f3e2fef96318825547b59042d808129828d1b59de320170bfcb6c0153e9b3f",
+      "path": "images.zip.part_ag"
+    },
+    {
+      "type": "file",
+      "oid": "d29f5fd2340f3afd4b1ed852c931e5aca8361cfd",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "f61afe5c3b859fe91b1dd4f67e2f9eeb48d9e51967c55f070782cefeb1a27302",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "d0ce4d75a39af881d7dd28482c492099e0ebd71db4b7d436f762bc9c380da887",
+      "path": "images.zip.part_ah"
+    },
+    {
+      "type": "file",
+      "oid": "05129784cb061bbb127b83d58a55fb582ae049b3",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "7a7c75bf27d121e34f87393a1c52d822822e4a6b9972716c476a9aaa524a4fd0",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "a3e7e9c06fc85829e35798dea04408cfcdd0b4abfe822463a96faba2a33cb0ba",
+      "path": "images.zip.part_ai"
+    },
+    {
+      "type": "file",
+      "oid": "804ac7e0117042537c7b3a09e11faff9008fbc38",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "1accdfbedc1f7abf709873fad8db002104ca52dd1f37e4784c62ff6758eed3e4",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "4d5e38a22773e35073572f69d5e79949be3e73d4fbf536c8fb8e11cca0eef730",
+      "path": "images.zip.part_aj"
+    },
+    {
+      "type": "file",
+      "oid": "9da833d4ef806eb56585c446e603ffaff7d4c33b",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "66ec83dc48f73aa6b1e4a2c0c5f03cf3de40bacbf71f441e4fb4d1f2e47d371a",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "bb187d9262ea670a8ee735f83f3e2aadcc951da83a46ded6e107bbdd458bab74",
+      "path": "images.zip.part_ak"
+    },
+    {
+      "type": "file",
+      "oid": "04ef31c184ace487bfaf7b859a58d4bc9631d9f3",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "ce9e98933ee0bceaf3ab6330d933e409582faabb8f97d5d37ca80738827f7abc",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "b197acc412760390923324bfe72c5f4cfbb3dc5c84c886c7f223955cbe0468ab",
+      "path": "images.zip.part_al"
+    },
+    {
+      "type": "file",
+      "oid": "e80f7bc429efcc416c208d4c1a8635e81139e568",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "328c27df5f38e30f928ddbf72420ac8457133571c951be3317c666781570e43e",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "ea986dc93282cb08703ca75303b5654a1038eaa50eefa8be1adae24e63995d14",
+      "path": "images.zip.part_am"
+    },
+    {
+      "type": "file",
+      "oid": "d7076440dea5bfb6b71f2572da5e2e35eacf65a2",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "c3d17fb603d78e89c490229eab5384af4fb73cf2020e3ae3a9113b0b1b68159a",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "89d855a38513b5e8f388c342d51fd3df3602c7e829d065bc4f4d7e5daf17061e",
+      "path": "images.zip.part_an"
+    },
+    {
+      "type": "file",
+      "oid": "bddea2cc74c46091bc7c7773910ff8bfc42a8626",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "156723d686153b4dde24bc21a8afe348214e4739cc0aac81bc5739e64f60cfcb",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "93d3bf4d1f9829837372916bee8a69fde8d21d10fa142911793a0011974558bc",
+      "path": "images.zip.part_ao"
+    },
+    {
+      "type": "file",
+      "oid": "5e9264ea27542beb2e387b9386e5d15977243184",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "da14dc82e40c54fad874d837e4c5e6011045ec3093973f540ac875cd1daf2baa",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "2a1db284069631f1ba416aa2d7508cbd37162d043533ddd3ee61d23f72614581",
+      "path": "images.zip.part_ap"
+    },
+    {
+      "type": "file",
+      "oid": "7190ebd74104a163cdea08eaf1649347419c263f",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "babf2c2ee412bc87e1cba213e7bfd9e850928e8f66c5a1c0cb64c7236484b9fb",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "3ae536849ff74b2908ba9344d66697c4f20f279c3f8b1a14571ca3a224e4a9dd",
+      "path": "images.zip.part_aq"
+    },
+    {
+      "type": "file",
+      "oid": "88af4f45e2be209f4cc025a24c0b9b6be385129e",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "cfabc7ccaf56d1e4e716dc816fdd2284c2fd1953222d0253081dd1007bedaf69",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "b0b8064a345137c8e589494e5e7ea38687ee2809803a51cec7be394498b16086",
+      "path": "images.zip.part_ar"
+    },
+    {
+      "type": "file",
+      "oid": "5dec208ef3f307f98b5ee4b6e588e19d52ed3205",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "28a562a9d156b2d41ee93973037bb670cfde70575b679e32fa74f6225c09e63a",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "d14dbda9b9dd2002f564c0fe87db31a065a6fe062176253ef0032f885c4081ab",
+      "path": "images.zip.part_as"
+    },
+    {
+      "type": "file",
+      "oid": "5c0ac3728efad386b16c1b3199821eb5fbb2f4b8",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "96e7b2c5dd8554daa095a60ef4a0d7980248e8b565b30632bf90ca336b198aef",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "a3aa0fd4ec9c3b3efe2812d3f4c60f818c479561c6580e8d270b484266b53bab",
+      "path": "images.zip.part_at"
+    },
+    {
+      "type": "file",
+      "oid": "4abab8b0e190e7dadc07751f6ed73b83fb20e669",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "d20c84abeda818c94c4a0f150063a337d9b5697f6d273873083753c2d9f736dd",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "f8e65a9a2edcb3e5a7d5f44e62c2774ae5358d796d8205f5a33f4f225a575c0f",
+      "path": "images.zip.part_au"
+    },
+    {
+      "type": "file",
+      "oid": "d04f48cf121c907e5c7a94c1c16d7af1bf549896",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "dc8dbf5e662c5dcd239a42cebcc0bb819dcb06189e16645021ebee2f84200559",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "a53fb9531e295aa5ccca72d3322346ad6efe14256ea61733f6667461a2382ce5",
+      "path": "images.zip.part_av"
+    },
+    {
+      "type": "file",
+      "oid": "4a10c861e78cc63389665c5853d147853bf246eb",
+      "size": 10737418240,
+      "lfs": {
+        "oid": "e9675cac07d997b0c2ff8fda907ccc019c80089acea0496b0d80bcb6b06c7a42",
+        "size": 10737418240,
+        "pointerSize": 136
+      },
+      "xetHash": "5ac447de50be0a4db1ec213bfe98100eac2548656f5a46d3fa5e3ddaea890f3f",
+      "path": "images.zip.part_aw"
+    },
+    {
+      "type": "file",
+      "oid": "f027f3524a00a1fac9df421828e7645522f1420d",
+      "size": 7132710072,
+      "lfs": {
+        "oid": "67df55ab7a088bb79bf57fa3b2e6f7bc3b7c3c0564d73db549effbfceab03b27",
+        "size": 7132710072,
+        "pointerSize": 135
+      },
+      "xetHash": "80ad8dbca09e31df57f12ceaf8a25fde5a838c962483f2a064ec25e85d156129",
+      "path": "images.zip.part_ax"
+    },
+    {
+      "type": "file",
+      "oid": "c62436320df1fbe68e2d6f5bca0db5a573f75364",
+      "size": 16338805,
+      "lfs": {
+        "oid": "19ebd43de77c199671412f05006cf04033aaf565d4d13af1c775028babe14f4d",
+        "size": 16338805,
+        "pointerSize": 133
+      },
+      "xetHash": "dcb1f88f2a137fee85cd547593b68301927908a4ba436c2e1654622d6a26d0cf",
+      "path": "mind2web-hf_train_v2.json"
+    },
+    {
+      "type": "file",
+      "oid": "0524d1138c3a3a8a2e3044e7df1af7c6a3e9daa5",
+      "size": 15726827,
+      "lfs": {
+        "oid": "0f260dae62637b9cbb5050ffca93e94d9030887bd4e13d4839a61463bb243aea",
+        "size": 15726827,
+        "pointerSize": 133
+      },
+      "xetHash": "f2e95a0b759b1f958d729ee811cee288353b038006cbfdb260ffe25fd7234317",
+      "path": "miniwob-hf_train_v2.json"
+    },
+    {
+      "type": "file",
+      "oid": "4492c6330d70dfdfbc75c2884ea92f3aa0bcb10a",
+      "size": 53226914,
+      "lfs": {
+        "oid": "ac01511a96b0890b2ae1ddc79095ab7fc02f8ef5f7bfbea5b0b7fe7224e1a89c",
+        "size": 53226914,
+        "pointerSize": 133
+      },
+      "xetHash": "cd40da931e5fe5bedec638af853a4265c52d321f16ac41fa670a1dc0b2146684",
+      "path": "showui-desktop-augment-hf_train.json"
+    },
+    {
+      "type": "file",
+      "oid": "84c8cc9c066f9769ca4a58e6c5a2797be4538e6c",
+      "size": 233385741,
+      "lfs": {
+        "oid": "c8c45affc08cc5674b7ae30aaf8a7384fa2d777a434e2f2e5723bbd2cb2114b1",
+        "size": 233385741,
+        "pointerSize": 134
+      },
+      "xetHash": "e31b861b89f0a3be8a019f0e5a14b3a5520bf80037774f9d4f92ffddbe7aea48",
+      "path": "showui-web-hf_train.json"
+    },
+    {
+      "type": "file",
+      "oid": "94ccdb2e0c52341733d306142701f0dab4ad1846",
+      "size": 129161300,
+      "lfs": {
+        "oid": "d9faf8d0124e17e3fcc321c90657be3e64194b4d3d1da543e4b7b3cb5891c1d5",
+        "size": 129161300,
+        "pointerSize": 134
+      },
+      "xetHash": "ac90e7ceb7435742b8c7d3cf45607735dadf8d7a3f7b348596bab81a58ccea1d",
+      "path": "wikihow_trajectories_qwen_v2_filtered.json"
+    }
+  ],
+  "card": "---\nlicense: apache-2.0\ntask_categories:\n- visual-question-answering\nlanguage:\n- en\n- zh\ntags:\n- computer-use\n- VLM\nsize_categories:\n- 100K<n<1M\n---\n\n# TongUI-143K\n\nTraining dataset for **TongUI: Building Generalized GUI Agents by Learning from Multimodal Web Tutorials**\n\n|  Dataset         |   Number  |\n|------------------|-----------|\n| TongUI Collected |   143 K   |\n| Other            |   237 K   |\n## Dataset Introduction\n\nThe datasets contains two types of files:\n1. `*.json` files which is the instructional following data for GUI Task.\n2. `*.zip.part` file which are GUI screenshots.\n\nFor ease of training, this `*.json` files follow the dataset settings of [LLaMA-Factory](https://github.com/hiyouga/LLaMA-Factory/tree/main?tab=readme-ov-file).\nThere are two types of GUI task data including grounding and navigation tasks.\n1. Grounding Task\nThe first part contains visual grounding data where the model learns to predict precise coordinates on GUI screenshot. Here's the structure:\n```json\n{\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"<instruction with image>\",\n        },{\n            \"role\": \"assistant\",\n            \"content\": \"[x, y]\"  // Coordinate prediction\n        }\n        // ... more interactions\n    ],\n    \"images\": [\n        \"path/to/image.png\"\n    ]\n}\n```\n2. Navigation Task\nThe second part is GUI navigation task, in which model will receive interleaved history and predict action with parameters.\n```json\n{\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"<task instruction with action space>\"\n        },{\n            \"role\": \"assistant\",\n            \"content\": \"Thought: <reasoning>\\nAction: <action JSON>\"\n        }\n    ],\n    \"images\": [\n        \"path/to/navigation/images\"\n    ],\n    \"custom_id\": \"<id>\",\n    \"raw_link\": \"<source_url>\"\n}\n```\n\n## Image pre-processing\nImage are splited into multiple parts such as `images.zip.part_*`. To merge them into single one, do\n```bash\ncat images.zip.part_* > images.zip\nunzip images.zip\n```\nIt will unzip data into a folder `training_data`. The relative path shuold be same to the `images` field of dataset."
+}
