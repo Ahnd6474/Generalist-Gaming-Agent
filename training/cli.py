@@ -13,6 +13,7 @@ from gga.protocol import Action
 from . import ROOT
 from .dataset import EpisodeWriter, iter_sequences
 from .env import BrowserEnv
+from .learn_cli import add_commands
 from .registry import DEFAULT_STORE, fetch_zip, get_game, import_game, list_games
 
 
@@ -176,6 +177,7 @@ def main(argv=None):
     )
     check.add_argument("path", type=Path)
     check.add_argument("--split")
+    add_commands(commands)
     args = parser.parse_args(argv)
     try:
         if args.command == "list":
@@ -203,10 +205,22 @@ def main(argv=None):
             print(fetch_zip(args.url, args.output, args.sha256))
         elif args.command == "collect":
             return _collect(args)
+        elif args.command in {"train-offline", "train-online", "evaluate"}:
+            try:
+                from .loops import evaluate, train_offline, train_online
+            except ModuleNotFoundError as error:
+                if error.name == "torch":
+                    parser.exit(1, "PyTorch is required: uv sync --extra learn\n")
+                raise
+            return {
+                "train-offline": train_offline,
+                "train-online": train_online,
+                "evaluate": evaluate,
+            }[args.command](args)
         else:
             count = sum(1 for _ in iter_sequences(args.path, 1, split=args.split))
             print(json.dumps({"verified_transitions": count}))
-    except (ValueError, OSError, RuntimeError) as error:
+    except (TypeError, ValueError, OSError, RuntimeError) as error:
         parser.exit(1, f"{type(error).__name__}: {error}\n")
     return 0
 

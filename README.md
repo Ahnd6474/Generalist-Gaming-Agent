@@ -3,6 +3,7 @@
 Kaggle Generalist Gaming Agent 대회를 위한 게임 에이전트와 학습 기반 코드입니다.
 LLM/VLM 행동 인터페이스, 공개 게임 4개의 로컬 점수 판독기, 외부 웹 게임 등록,
 화면·행동·보상 수집 및 월드 모델용 시퀀스 로더를 제공합니다.
+저장 데이터로 학습하는 offline 학습기와 경험을 모으며 갱신하는 online 학습기도 포함합니다.
 
 ## 폴더 구성
 
@@ -68,6 +69,37 @@ uv run python -m training check-dataset data/trajectories
 로컬 점수 판독기는 비공개 공식 판독기와 별도로 구현했습니다.
 
 자세한 API와 시퀀스 로더 사용법: [학습 기반 사용법](docs/training.md).
+
+## Offline / online 학습
+
+학습 의존성을 추가로 설치합니다. 기본 PyTorch 빌드는 CPU용입니다.
+
+```powershell
+uv sync --extra learn --locked
+```
+
+offline 학습은 저장한 `train` split의 경험으로 가중치를 갱신합니다.
+online 학습은 같은 모델을 브라우저 환경·replay buffer에 연결합니다.
+
+```powershell
+# 저장 데이터로 학습
+uv run --extra learn python -m training train-offline --data data/trajectories --updates 1000 --output runs/offline
+
+# 외부 게임을 플레이하며 이어 학습 (등록된 train 게임 필요)
+uv run --extra learn python -m training train-online --games train --resume runs/offline/latest.pt --steps 10000 --output runs/online
+
+# 저장한 정책을 갱신 없이 평가 (등록된 validation 게임 필요)
+uv run --extra learn python -m training evaluate --checkpoint runs/online/latest.pt --games validation --output runs/evaluation
+```
+
+공개 게임 데이터로 시험하려면 수집 시 `--games off_line`, offline 학습 시
+`--split sample`, online 학습·평가 시 `--games off_line`을 사용합니다.
+학습 결과에는 `latest.pt`, `actions.json`, `metrics.jsonl`, `summary.json`이 생성됩니다.
+
+현재 학습기는 **이산 행동 기반 IQL 정책·가치망 + 잠재 상태 예측 보조 학습**입니다.
+2개 관측의 화면과 조작 상태를 입력으로 작은 CNN을 학습하며, 정책 갱신에는 실제 경험을
+사용합니다. 월드 모델은 다음 잠재 상태·화면·보상·종료를 예측합니다.
+학습 명령·설정·재개와 행동 어휘의 범위는 [학습기 사용법](docs/learning.md)에 정리했습니다.
 
 ## LLM 에이전트 실행
 

@@ -5,6 +5,20 @@ description = "Local browser game score readers and trajectory collection for GG
 requires-python = ">=3.11"
 dependencies = ["playwright>=1.60,<2", "pillow>=11,<14"]
 
+[project.optional-dependencies]
+learn = ["torch>=2.6,<3", "numpy>=2,<3"]
+
+[dependency-groups]
+dev = ["ruff>=0.17,<1"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", extra = "learn" }
+
 [project.scripts]
 gga-train = "training.cli:main"
 
