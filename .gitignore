@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+runs/
+.tools/
+data/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+generalist-gaming-agent/assets/
+generalist-gaming-agent/kit/
+external_games/*
+!external_games/README.md

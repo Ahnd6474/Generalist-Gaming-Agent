@@ -1,0 +1,17 @@
+[project]
+name = "generalist-gaming-training"
+version = "0.1.0"
+description = "Local browser game score readers and trajectory collection for GGA"
+requires-python = ">=3.11"
+dependencies = ["playwright>=1.60,<2", "pillow>=11,<14"]
+
+[project.scripts]
+gga-train = "training.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["training*", "submission*"]
+namespaces = true
