@@ -1,95 +1,177 @@
-# Generalist Gaming Agent 공개 데이터 수집
+# Generalist-Gaming-Agent
 
-프로젝트 위치: **`D:\files\github\Generalist-Gaming-Agent`**. 기존 폴더의 코드·데이터·상태·가상환경을 모두 이동했고 자동 이어받기 경로도 갱신했다. 대상 저장소의 원래 README는 `README.repository-original.md`에 보존했다.
+Kaggle Generalist Gaming Agent 대회를 위한 게임 에이전트와 학습 기반 코드입니다.
+LLM/VLM 행동 인터페이스, 공개 게임 4개의 로컬 점수 판독기, 외부 웹 게임 등록,
+화면·행동·보상 수집 및 월드 모델용 시퀀스 로더를 제공합니다.
 
-2026-12-07 시작. 공식 대회 안내에서 **무료·공개 외부 데이터 및 사전학습 모델 사용 허용**을 확인했다. 공식 페이지 사본은 `research/overview.md`, `research/data.md`, `research/rules.md`에 보관한다.
+## 폴더 구성
 
-## 현재 수집 범위
-
-**5차 추가분 저장 완료:** 신규 GitHub 183개 ZIP + ARACHNID 6파일, 총 **189파일 / 114.74 MB**를 실제 저장했다. ARACHNID **2,831행**의 상태·행동·보상 구조를 전체 검사했다. 전체 수집 대상의 확정 크기는 **463.313 GB / 5,244파일**이며 완료량과는 다르다. 나머지는 계속 수집 중이다. 신규 소스 라이선스·커밋·파일 검증과 기존 완료 970파일 보존 결과는 `data/state/expansion5_report.json`에 저장했다. 게임 ZIP은 환경 코드이며 전문가 플레이 시연으로 집계하지 않는다.
-
-**5차 확대가 최신:** 게임 저장소 **183개**와 ARACHNID 상태·행동 데이터 **6파일**을 추가해 총 **5,244파일**, GitHub **256개 저장소** + Hugging Face **10개 데이터셋**으로 늘렸다. ARACHNID는 이미지가 없는 게임 상태 전이 자료이며 제공자의 인간 플레이 수집 설명은 독립적으로 입증하지 않았다. 기존 이미지 시연과 구별해 저장한다. 최신 완료량·보존 검증·추가 데이터 검사는 `data/state/expansion5_report.json`, 실시간 진행은 `data/state/status.json`을 참고한다. 아래 4차까지의 용량과 수치는 이전 이력이다. 상한 465 GB / 최소 여유 80 GB / 로그인 후 자동 이어받기는 유지한다.
-
-**4차 확대 반영:** 총 수집 대상은 **5,055파일 / 463.198 GB**, GitHub **73개 저장소** + Hugging Face **9개 데이터셋**이다. 아래 표의 자료에 **JAT BabyAI 39종 과제의 train 326파일(2.392 GB)**과 MIT 라이선스 게임 저장소 **48개**를 추가했다. BabyAI는 지시문·상징 관측·행동·보상 기록이며 이미지 시연과 별도로 분류한다. GitHub 신규 ZIP 48개는 다운로드 완료했다. 전체 완료량은 `data/state/status.json`, 이번 추가·기존 파일 보존 검증은 `data/state/expansion4_report.json`에서 확인한다. 전체 계획량을 다운로드 완료량으로 해석하지 않는다.
-
-상한 465 GB와 디스크 여유 80 GB를 유지한다. 현재 대기열 완료 후 예상 여유는 약 82 GB다. 모든 새 자료의 라이선스·고정 리비전·완료 체크포인트를 저장하며, 로그인 후 자동 이어받기도 유지한다. 아래 3차 확대의 460 GB / 25개 저장소 수치는 이전 이력이다.
-
-4차 추가분 **374파일 / 2.427 GB 전부 저장 완료**. BabyAI 326개 전체의 footer와 행동 배열 길이를 집계한 결과 **372만 에피소드 행 / 122,924,780 행동 단계**다(중복 제거 전 원본 기록 수). 39종 과제 모두 관측·행동·보상 길이 표본 검사를 통과했다. 전체 대기열의 나머지 파일은 백그라운드에서 계속 수집한다. 검사 결과: `data/state/babyai_validation.json`.
-
-| 출처 | 저장 대상 | 용도와 한계 |
-|---|---|---|
-| [JAT](https://huggingface.co/datasets/jat-project/jat-dataset) | Atari 57게임의 train shard **152개 전체**, 약 **60.17 GB** | 화면·행동·보상이 있는 전문가 시연. Atari와 BabyAI의 train만 수집하며 test는 제외한다. Atari 동작은 대회 키보드/마우스 규격으로 변환이 필요하다. |
-| JAT BabyAI | **39종 과제 / train 326파일 / 2.392 GB** | 봇의 지시문·상징 관측·이산 행동·보상 기록. 화면 데이터가 아니며 별도 purpose로 구분한다. |
-| [Procgen 플레이 기록](https://huggingface.co/datasets/EpicPinkPenguin/procgen) | 16게임에서 train shard 34개, **278.91 GB** | PPO 전문가의 화면·행동·보상·종료 신호. 게임별 첫 shard를 먼저 선정한 뒤 추가 shard를 순환 선택한다. 전체 755 GB 중 일부이며 OpenAI가 직접 배포한 데이터셋은 아니다. |
-| [CoinRun / Jasmine](https://huggingface.co/datasets/p-doom/coinrun-dataset) | train ArrayRecord와 메타데이터 3,858파일, **39.99 GB** | **무작위 정책**의 화면·행동 기록. 물리·동작 결과 학습용이며 전문가 시연으로 취급하지 않는다. 원본 전체 5천만 프레임 중 일부만 선택했다. |
-| [Small Worlds 원본](https://huggingface.co/datasets/maxmill/small-worlds-pixel-platformer) | 전체 434파일, 약 0.98 GB | 합성 2D 플랫폼 게임의 프레임·행동·보상·에피소드 경계. train/val/test/probe_ledge 분리 보존. train 약 202만 프레임은 제공자의 설명이며 현지 검증 결과와 구분한다. |
-| [ABA Games v1.0](https://github.com/abagames/crisp-game-lib-games), [v1.1](https://github.com/abagames/crisp-game-lib-11-games) | 고정 커밋 ZIP | 브라우저 게임 환경. 플레이 기록이 아니며, 추후 실행 환경과 정책을 연결해 기록을 생성해야 한다. |
-| [WebGames](https://github.com/convergence-ai/webgames), 2048, Hextris, Clumsy Bird, JavaScript Racer/Tetris/Breakout | 고정 커밋 ZIP | 추가 게임 환경. 라이선스 원문 보존. 코드 실행·의존성 설치는 수행하지 않는다. |
-| [ABA Games v1.2–1.5](https://github.com/abagames/crisp-game-lib-12-games), agentic-gamedev-games, crisp-game-lib, [100-games](https://github.com/NnopponS/100-games), Procgen, Crafter, MiniWoB++ | 추가 고정 커밋 ZIP 7개 | 브라우저 게임, 절차적 게임 및 마우스·키보드 조작 환경. 기존 게임과 중복될 수 있으므로 인덱스에서 소스 해시를 함께 기록한다. |
-| [Jasmine](https://github.com/p-doom/jasmine) | 포맷 처리 참고 코드 ZIP | CoinRun ArrayRecord 로더 참고용. 게임 환경이나 플레이 데이터로 집계하지 않는다. |
-| [Gameplay Captions](https://huggingface.co/datasets/asgaardlab/GameplayCaptions) | 전체 139 Parquet + README, **66.66 GB** | 제공자 기준 75,979개 게임 화면과 모델별 설명. 행동 라벨은 없다. 원본 `validation` split을 보존한다. |
-| [Gameplay Images](https://huggingface.co/datasets/Bingsu/Gameplay_Images) | 이미지·라벨과 메타데이터 6파일, **2.69 GB** | 제공자 기준 10게임 × 1,000장. 화면 분류용으로 행동 시연과 구분한다. CC-BY-4.0 출처 고지를 유지한다. |
-| [Gameplay Walkthrough QA](https://huggingface.co/datasets/taesiri/Gameplay-Walkthrough-QA) | train 5 Parquet + README, **0.85 GB** | 텍스트 Q&A와 영상 참조 정보. 원본 영상은 받지 않는다. `bad_jsons` split 제외. |
-| [Competitive Game Dataset](https://huggingface.co/datasets/yyyyyyjjjjzzz/competitive-game-dataset) | Arrow 및 메타데이터 24파일, **7.54 GB** | 체스·커넥트포·틱택토의 모델 생성 행동/설명/엔진 평가 기록. 화면·키보드 행동 시연이 아닌 전략 학습 보조 자료. |
-| [Playable](https://huggingface.co/datasets/playable/playable-05) | JSONL + README, 약 **3.3 MB** | 게임 코드 작성 예제. 코드를 데이터로만 저장하고 실행하지 않는다. |
-| GameZone, sausi-7/games, web-games, html-minigames, playable-data, tower_game, HTML5-Asteroids, AI GameStore | 추가 고정 커밋 ZIP 8개 | 라이선스 검증 후 선정한 게임 환경과 코드. 중복 HTML은 해시를 기록하며 실제 실행 가능 여부는 아직 검증하지 않았다. |
-
-2026-12-07 세 번째 추가 요청으로 **약 460 GB / 4,681파일**까지 확대했다(일부 GitHub ZIP 최종 크기는 다운로드 완료 후 확정). 직전 380.4 GB 계획보다 약 80 GB가 추가됐다. 상한은 **465 GB**, 최소 디스크 여유 공간은 **80 GB**, 동시 다운로드는 4개다. GitHub는 총 **25개 저장소**, Hugging Face는 **9개 데이터셋**이다. GitHub 중 Jasmine은 로더 참고 코드다. 설정은 `config/sources.json`에서 변경한다. 같은 디스크에 저장하므로 정전 후 재개에는 도움이 되지만 디스크 고장에 대한 별도 백업은 아니다. 각 확대 전 DB·설정 스냅샷은 `data/state/backups/`에 있다. 디스크 여유가 부족해지면 대기열을 지우지 않고 일시 중단한다.
-
-라이선스 `other`만 표시된 GameWorld 기록, 비상업 조건의 D2E, 게임패드 모델인 NitroGen은 이번 다운로드에서 제외했다. 대회 비공개 게임 탐색이나 평가 데이터 수집은 하지 않는다. 저장소 라이선스와 개별 에셋의 권리는 다를 수 있으므로 원래 고지와 라이선스를 유지한다.
-
-## 실행과 중단
-
-프로젝트 폴더에서 PowerShell로 실행한다. Python 3.9 이상, Git, Windows 기본 `curl.exe`를 사용하며 다운로드에는 외부 Python 패키지가 필요 없다. GitHub ZIP은 Windows 인증서 저장소를 사용하는 curl로 내려받는다. TLS 검증을 비활성화하지 않는다.
-
-```powershell
-# 백그라운드 시작 / 사용자 중단 해제 후 재개
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-Collector.ps1 -Resume
-
-# 진행 상황
-python .\scripts\collect.py status
-
-# 안전하게 중단. 자동 로그인 재시작도 중단 상태를 존중한다.
-powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Stop-Collector.ps1
-
-# 재시도 횟수를 소진한 파일 재시도 (수집기 종료 후)
-python .\scripts\collect.py retry
-
-# 다운로드한 게임 소스 인덱스 갱신
-python .\scripts\inventory.py
+```text
+external_games/             # 외부에서 모은 게임 원본·웹 빌드·출처·판독기
+generalist-gaming-agent/    # 공식 대회 데이터와 실행 코드
+submission/                # LLM/VLM 행동 인터페이스와 제출 에이전트
+training/                  # 점수 판독기·게임 등록·학습 환경·데이터 수집
+data/games/                # 등록 후 해시를 고정한 외부 게임 복사본 (자동 생성)
+data/trajectories/          # 수집한 화면·행동·보상 데이터 (자동 생성)
+examples/tiny_runner/      # 외부 게임 등록을 검증하는 작은 예제
+docs/training.md           # 학습 기반 상세 사용법
+tests/                     # 인터페이스·수집·브라우저 통합 테스트
 ```
 
-Windows 시작 프로그램에 `GGA Data Collector.lnk`를 등록했다. **컴퓨터를 켜고 LG 계정으로 로그인하면** 숨김 창으로 자동 재개한다. 컴퓨터가 꺼진 동안에는 다운로드할 수 없다. 로그인 없이 부팅 시 실행하는 서비스는 아니다. 등록 경로는 `data/state/autostart-path.txt`에 있다. 자동 실행을 해제하려면 해당 바로가기를 삭제한다.
+공식 대회 파일은 그대로 두고 `submission/`, `training/`에서 구현합니다.
 
-## 저장 구조와 복구
+## 준비
 
-- `data/raw/github/`: 원본 저장소 ZIP, 커밋 고정.
-- `data/raw/huggingface/`: 원본 NPZ/Parquet/JSON, 데이터셋 리비전 고정.
-- `data/provenance/`: 라이선스, 데이터 카드, 전체 파일 목록, 출처 메타데이터.
-- `data/state/manifest.sqlite3`: 파일별 대기열·시도 횟수·용량·SHA256·오류. WAL 및 FULL 동기화.
-- `data/state/status.json`: 2초 간격 진행 스냅샷. `updated_utc`가 오래되었다면 프로세스 종료 여부를 확인한다.
-- `data/state/manifest.json`: 사람이 읽을 수 있는 대기열 사본.
-- `data/state/collector.stdout.log`, `collector.stderr.log`: 실행 로그.
-- `data/state/environment_inventory.json`: 소스 파일 후보 목록. 실제 플레이 가능 여부를 검증한 목록은 아니다.
+Python 3.11 이상에서 저장소 루트 기준으로 실행합니다.
 
-Hugging Face 다운로드는 `.part` 파일에 8 MiB 블록마다 flush/fsync한다. GitHub ZIP은 curl의 부분 파일에 저장하고 완료 시 fsync한다. 중단 후 HTTP Range가 지원되면 이어받고, 서버가 무시하면 해당 파일만 처음부터 다시 받는다. 완료 전 파일 크기와 Hugging Face LFS SHA256을 검사한다. GitHub ZIP은 ZIP CRC 검사와 현지 SHA256을 기록한다. 완료 파일을 원자적으로 이름 변경한 후 DB에 완료 표시한다. 중복 프로세스는 OS 파일 잠금으로 막는다. 네트워크 오류는 최대 8회, 지수적으로 간격을 늘려 재시도한다. 소스 설정이 바뀌면 고정 리비전에서 추가 파일을 찾아 대기열에 넣고 기존 완료 기록은 보존한다.
+```powershell
+uv sync --locked
+uv run python -m playwright install chromium
+uv run python -m training list
+```
 
-NPZ는 `numpy.load(path, allow_pickle=False)`로 읽는다. Parquet는 별도 환경의 PyArrow/Datasets 등으로 읽는다. Atari는 train 파일만 수집하며, 자체 일반화 검증을 만들 때는 프레임 무작위 분할 대신 **게임 단위**로 학습/검증을 분리한다. Small Worlds의 test와 probe는 학습에 섞지 않는다. 게임 소스 파일 수, 에피소드 수, 프레임 수는 서로 다른 단위다.
+## 외부 게임 모으기
 
-Procgen도 train만 수집한다. CoinRun은 Procgen에 포함되는 게임이므로 별도의 새 게임으로 중복 집계하지 않는다. CoinRun은 ArrayRecord 포맷이며 Jasmine 저장소의 로더와 지원 실행 환경이 필요하다. 현재 대회 학습용 통합 포맷 변환은 수행하지 않았다.
+가져온 게임은 **`external_games/<게임명>/`** 아래에 모으면 됩니다.
+웹 빌드와 점수 판독기를 다음처럼 두세요.
 
-새 보조 데이터는 용도별 `purpose` 필드로 구분한다. 화면 분류·캡션, 텍스트 공략, 보드게임 전략, 게임 코드 예제를 시각적 행동 시연으로 합산하지 않는다. Gameplay Captions의 원본 `validation` 이름과 보드게임의 원본 게임별 구분을 유지한다. 이미지 수준 중복 제거와 학습 품질 필터링은 아직 수행하지 않았다.
+```text
+external_games/my_game/
+  web_build/       # index.html과 실행에 필요한 JS/WASM/이미지 등
+  reader.js        # 현재 점수·게임 상태를 반환하는 판독기
+  SOURCE.md        # 원본 URL, 버전/커밋, 라이선스, 조작법
+  LICENSE          # 원본 라이선스 파일
+```
+
+게임 원본과 생성 데이터는 기본적으로 Git에서 제외하고 폴더 안내만 추적합니다.
+등록할 때 빌드를 `data/games/`로 복사하고 출처·파일 해시·분할을 저장합니다.
+
+```powershell
+uv run python -m training import --source external_games/my_game/web_build --id my_game_v1 --reader external_games/my_game/reader.js --description "Game objective" --controls "Arrow keys" --license MIT --source-url "https://example.org/my-game" --reference 100 --family my_game --split train
+```
+
+`--license`, `--reference`, 설명·조작법은 실제 게임에 맞게 지정합니다.
+관련 버전은 같은 `--family`로 묶어 학습/검증 분할에 섞이지 않게 합니다.
+판독기 형식과 ZIP 다운로드 방법은 [상세 사용법](docs/training.md)을 참고하세요.
+
+## 학습 데이터 수집
+
+```powershell
+uv run python -m training collect --games off_line --agent random --seconds 30
+uv run python -m training collect --games train --agent random --episodes 2 --seconds 30
+uv run python -m training check-dataset data/trajectories
+```
+
+`--games train`은 외부 게임을 등록한 뒤 사용할 수 있습니다. 화면·행동·입력 스케줄·
+점수 변화량·종료 신호가 저장됩니다. 학습 환경은 호출 사이에 정지하는 fixed-step
+방식이며, 대회 실시간 성능은 공식 하네스로 별도 평가합니다.
+로컬 점수 판독기는 비공개 공식 판독기와 별도로 구현했습니다.
+
+자세한 API와 시퀀스 로더 사용법: [학습 기반 사용법](docs/training.md).
+
+## LLM 에이전트 실행
+
+이미지를 받을 수 있는 로컬 Chat Completions 호환 모델 서버를 먼저 실행합니다.
+서버 모델 이름과 주소를 설정한 뒤, 저장소 루트에서 아래 명령을 실행하세요.
+별도 Python 클라이언트 패키지는 필요하지 않으며 게임 실행 의존성은 공식 하네스가 요구합니다.
+
+```powershell
+$env:GGA_LLM_MODEL = "your-served-vision-model"
+$env:GGA_LLM_BASE_URL = "http://127.0.0.1:8000/v1"
+Set-Location generalist-gaming-agent
+python -m gga.runner --game off_line --agent ../submission/agent.py --minutes 1
+```
+
+로컬 학습 환경에 연결할 때는 저장소 루트에서 다음과 같이 실행합니다.
+
+```powershell
+uv run python -m training collect --games off_line --agent llm --seconds 30
+```
+
+번들 Chromium은 Linux용입니다. Windows에서 게임을 실행하려면 공식 하네스에
+필요한 Playwright 및 Windows용 Chromium을 별도로 준비하거나, Linux 환경을 사용하세요.
+모델 이름을 지정하지 않으면 초기화 시 오류를 표시합니다.
+서버 실행과 모델 다운로드는 이 인터페이스가 수행하지 않습니다.
+
+## 동작
+
+- 게임 설명·조작법, 화면, 실제 입력 상태, 직전 입력 결과를 모델에 전달합니다.
+- 최근 프레임은 기본 2장으로 제한하고 원본 크기를 유지합니다. 좌표는 원본 화면 픽셀입니다.
+- 모델 응답은 다음 JSON 한 개입니다. 선택 가능한 도구와 인자 스키마도 프롬프트에 포함됩니다.
+
+```json
+{
+  "tool": "sequence",
+  "params": {
+    "steps": [
+      {"keys": ["ArrowRight"], "duration_ms": 200},
+      {"keys": [], "buttons": [], "duration_ms": 0}
+    ]
+  },
+  "memory": "오른쪽으로 이동 중. 다음 관측에서 장애물 확인.",
+  "lesson": "생각하는 동안에도 게임이 진행되므로 짧은 행동 후 재관측한다."
+}
+```
+
+`memory`는 최대 2,000자로 현재 게임 안에서 유지합니다. 생략하면 기존 내용을
+유지하고 새 게임에서는 초기화합니다. 선택적 `lesson`은 최대 500자씩 4개를 게임 간
+유지합니다. 최근 행동 요청은 6개까지만 보관하며, 실행 성공 여부는 항상
+하네스의 `last_action`, `held`, `program`을 기준으로 판단합니다.
+
+응답은 공식 `gga.protocol.validate`로 좌표·키·시퀀스·지속 시간을 검증합니다.
+실제 적용 시점의 키 상태에 따른 거부는 다음 관측에서 확인합니다.
+잘못된 응답이나 서버 오류에는 `skip`을 반환하고 메타데이터에 오류와 지연 시간을
+기록합니다. `skip`은 현재 실행 중인 입력을 유지합니다.
+
+현재는 동기식 기준 구현으로, 매 관측마다 모델을 한 번 호출합니다.
+백그라운드 전략 모듈과 빠른 제어기는 아직 포함하지 않습니다.
+
+## 설정
+
+| 환경 변수 | 기본값 | 설명 |
+|---|---|---|
+| `GGA_LLM_MODEL` | 필수 | 서버가 제공하는 비전 모델 이름 |
+| `GGA_LLM_BASE_URL` | `http://127.0.0.1:8000/v1` | API 기본 주소 |
+| `GGA_LLM_API_KEY` | 없음 | 서버가 인증을 요구할 때 사용 |
+| `GGA_LLM_TIMEOUT_S` | `3` | 소켓 연결·읽기 타임아웃, 최대 30초 |
+| `GGA_LLM_MAX_TOKENS` | `512` | 출력 토큰 상한 |
+| `GGA_LLM_MAX_IMAGES` | `2` | 요청당 화면 수, 1~4장 |
+| `GGA_LLM_RESPONSE_MODE` | `json` | `json` 또는 네이티브 함수 호출 `tools` |
+
+재시도는 하지 않습니다. 소켓 타임아웃은 요청 전체의 엄격한 시간 제한이 아니므로,
+서버도 출력·처리 시간을 제한하고 대회 하네스의 90초 제한보다 일찍 반환하도록 구성하세요.
+`tools` 모드는 서버/모델의 도구 호출 지원 및 파서 설정이 필요합니다.
+이미지 수 제한 역시 서버에서 설정한 멀티모달 한도와 맞춰야 합니다.
+참고: [vLLM 멀티모달 입력](https://docs.vllm.ai/en/latest/features/multimodal_inputs/).
+
+Kaggle 제출 시 `submission/agent.py`, `submission/llm_interface.py` 두 파일을
+`/kaggle/working/`에 함께 복사하고, 오프라인에서 로컬 모델 서버를 먼저 준비하세요.
+실제 대회 실행은 제공된 추론 서버와 제출 노트북 절차를 사용합니다.
 
 ## 검증
 
+저장소 루트에서 모델이나 GPU 없이 인터페이스 테스트를 실행할 수 있습니다.
+
 ```powershell
-python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -v
 ```
 
-Range 재개, Range 무시 서버, 잘못된 Content-Range, 손상 파일 격리, 쓰기 후 강제 예외로 인한 중단·재개를 로컬 HTTP 서버로 검증한다.
+실제 Chromium 통합 테스트는 `GGA_RUN_BROWSER_TESTS=1`로 활성화합니다.
 
-세 번째 확대 후 총 **12개 테스트** 통과: 네이티브 curl 이어받기, 완료 ZIP 복구, 게임별 균형 선택, 용량 확대 시 추가 선택, 라이선스 리스트 처리, 원본 validation/test 분리도 포함한다. 두 번째 확대 전 완료 파일 480개의 기록·해시 보존은 `data/state/expansion_report.json`, 세 번째 확대 전 보존 검증은 `data/state/expansion3_report.json`에 기록한다.
+다른 추론 엔진을 연결하려면 `complete(request) -> Chat Completions 응답 dict`를
+구현하고 `Agent(backend=..., config=LLMConfig(model="..."))`로 주입하면 됩니다.
 
-실제 샤드 내용의 표본 검증은 `scripts/inspect_samples.py`가 담당한다. 선택적 의존성은 `requirements-inspect.txt`에 있으며 수집기에는 필요 없다. 결과는 `data/state/sample_validation.json`에 저장된다. 데이터 카드의 자료형을 가정하지 말고 실제 스키마를 따른다.
+## 공개 데이터 수집 상태 및 운영
 
-세 번째 확대 데이터 표본은 `.venv/Scripts/python.exe scripts/inspect_expansion.py`로 확인한다. 원본 코드 실행 없이 Parquet/Arrow 스키마와 최대 4행, JSONL 구문을 검사하고 `data/state/expansion3_sample_validation.json`에 결과를 저장한다. 전체 파일 SHA256 검증과 표본 내용 검증은 별개다.
+2026-12-07 기준, 수집 대상은 **5,244파일 / 463.313 GB**이며 완료량과는 다릅니다. 5차 추가분 189파일(신규 GitHub ZIP 183개 및 ARACHNID 파일 6개, 114.74 MB)은 저장 완료했습니다. 전체 진행은 `data/state/status.json`, 추가분·보존 검증은 `data/state/expansion5_report.json`을 참고하세요. 게임 ZIP은 환경 코드이며 전문가 시연으로 집계하지 않습니다.
+
+수집기에는 Python 3.9 이상, Git, Windows 기본 `curl.exe`가 필요합니다. 백그라운드 시작·재개와 안전한 중단은 다음 명령으로 수행합니다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Start-Collector.ps1 -Resume
+python .\scripts\collect.py status
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Stop-Collector.ps1
+python .\scripts\collect.py retry
+```
+
+`retry`는 수집기를 종료한 뒤 실행합니다. 자세한 파일별 진행·체크포인트·복구 정보는 `data/state/`에 보존됩니다. 디스크 여유가 부족하면 대기열을 삭제하지 않고 수집을 일시 중단합니다.
