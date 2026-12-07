@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "_id": "69601eb52ec87e9c215901fd",
+    "id": "webxos/arachnid_RL",
+    "author": "webxos",
+    "sha": "1b92ff0e06c77e9271e75c3f562d73edf2e665b8",
+    "lastModified": "2026-02-21T04:30:15.000Z",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "tags": [
+      "task_categories:reinforcement-learning",
+      "task_categories:tabular-classification",
+      "task_categories:tabular-to-text",
+      "language:en",
+      "license:mit",
+      "size_categories:1K<n<10K",
+      "format:json",
+      "modality:tabular",
+      "modality:text",
+      "library:datasets",
+      "library:pandas",
+      "library:polars",
+      "library:mlcroissant",
+      "region:us",
+      "human-demonstrations",
+      "atari-like",
+      "browser-game",
+      "rl-dataset",
+      "games",
+      "gym",
+      "reinforcement-learning",
+      "robotics",
+      "atari",
+      "2d",
+      "RLHF",
+      "RL",
+      "video-game"
+    ],
+    "description": "\n\n\n\n\n          ___           ___           ___           ___           ___           ___                               \n     /\\  \\         /\\  \\         /\\  \\         /\\__\\         /\\  \\         /\\  \\                     _____    \n    /::\\  \\       /::\\  \\       /::\\  \\       /:/  /         \\:\\  \\        \\:\\  \\       ___         /::\\  \\   \n   /:/\\:\\  \\     /:/\\:\\__\\     /:/\\:\\  \\     /:/  /           \\:\\  \\        \\:\\  \\     /\\__\\       /:/\\:\\  \\  \n  /:/ /::\\  \\   /:/ /:/  /    /:/ /::\\  \\… See the full description on the dataset page: https://huggingface.co/datasets/webxos/arachnid_RL.",
+    "downloads": 119,
+    "likes": 2,
+    "cardData": {
+      "language": [
+        "en"
+      ],
+      "task_categories": [
+        "reinforcement-learning",
+        "tabular-classification",
+        "tabular-to-text"
+      ],
+      "tags": [
+        "human-demonstrations",
+        "atari-like",
+        "browser-game",
+        "rl-dataset",
+        "games",
+        "gym",
+        "reinforcement-learning",
+        "robotics",
+        "atari",
+        "2d",
+        "RLHF",
+        "RL",
+        "video-game"
+      ],
+      "license": "mit",
+      "pretty_name": "ARACHNID RL Dataset",
+      "size_categories": [
+        "n<1K"
+      ],
+      "config_name": "default"
+    },
+    "siblings": [
+      {
+        "rfilename": "LICENSE"
+      },
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "card.png"
+      },
+      {
+        "rfilename": "data/train.jsonl"
+      },
+      {
+        "rfilename": "dataset.csv"
+      },
+      {
+        "rfilename": "dataset_infos.json"
+      },
+      {
+        "rfilename": "gym/arachnid_RL_gym_webXOS.html"
+      },
+      {
+        "rfilename": "metadata.json"
+      }
+    ],
+    "createdAt": "2026-01-08T21:16:37.000Z",
+    "usedStorage": 143386
+  },
+  "tree_first_page": [
+    {
+      "type": "directory",
+      "oid": "94dc869f07b027deb38cda604b0622e49f073cfc",
+      "size": 0,
+      "path": "data"
+    },
+    {
+      "type": "directory",
+      "oid": "aeb42ba90aacb9d99fdd5968e71d843953463406",
+      "size": 0,
+      "path": "gym"
+    },
+    {
+      "type": "file",
+      "oid": "92af4dde8369e3778824faa97b0c0198d7cd258f",
+      "size": 1071,
+      "path": "LICENSE"
+    },
+    {
+      "type": "file",
+      "oid": "99ccc32fd05dfe6792873529d6004d1ec38e5f10",
+      "size": 4394,
+      "path": "README.md"
+    },
+    {
+      "type": "file",
+      "oid": "d5dc20da8502a502296988004ffbf75cabf4be09",
+      "size": 8018,
+      "path": "card.png"
+    },
+    {
+      "type": "file",
+      "oid": "4b918757c99d3a3dd0f6180993e5a9c1b449dfdb",
+      "size": 1829758,
+      "path": "data/train.jsonl"
+    },
+    {
+      "type": "file",
+      "oid": "adb4d9ae70287d76de918305f5c36d90138d5d16",
+      "size": 325505,
+      "path": "dataset.csv"
+    },
+    {
+      "type": "file",
+      "oid": "1212c32df4afe7d90395cbeda7854fcd832ef320",
+      "size": 1336,
+      "path": "dataset_infos.json"
+    },
+    {
+      "type": "file",
+      "oid": "d394ac828781134f4a8e6cef65c0df6addf252f4",
+      "size": 49485,
+      "path": "gym/arachnid_RL_gym_webXOS.html"
+    },
+    {
+      "type": "file",
+      "oid": "f3522168408f41bd516d73dddf2be67befadfbcc",
+      "size": 328,
+      "path": "metadata.json"
+    }
+  ],
+  "card": "---\nlanguage:\n- en\ntask_categories:\n- reinforcement-learning\n- tabular-classification\n- tabular-to-text\ntags:\n- human-demonstrations\n- atari-like\n- browser-game\n- rl-dataset\n- games\n- gym\n- reinforcement-learning\n- robotics\n- atari\n- 2d\n- RLHF\n- RL\n- video-game\nlicense: mit\npretty_name: ARACHNID RL Dataset\nsize_categories:\n- n<1K\nconfig_name: default\n---\n\n[![Website](https://img.shields.io/badge/webXOS.netlify.app-Explore_Apps-00d4aa?style=for-the-badge&logo=netlify&logoColor=white)](https://webxos.netlify.app)\n[![GitHub](https://img.shields.io/badge/GitHub-webxos/webxos-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/webxos/webxos)\n[![Hugging Face](https://img.shields.io/badge/Hugging_Face-🤗_webxos-FFD21E?style=for-the-badge&logo=huggingface&logoColor=white)](https://huggingface.co/webxos)\n[![Follow on X](https://img.shields.io/badge/Follow_@webxos-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](https://x.com/webxos)\n\n<div style=\"\n    background: #00FF00;\n    border-left: 4px solid #00FF00;\n    padding: 1.5rem;\n    margin: 2rem 0;\n    font-family: 'Fira Code', 'Courier New', monospace;\n    color: #00FF00;\n    border-radius: 0 8px 8px 0;\n\">\n    <pre style=\"\n        font-size: 8px;\n        line-height: 1.2;\n        margin: 0;\n        overflow-x: auto;\n        color: #00FF00;\n    \">\n      ___           ___           ___           ___           ___           ___                               \n     /\\  \\         /\\  \\         /\\  \\         /\\__\\         /\\  \\         /\\  \\                     _____    \n    /::\\  \\       /::\\  \\       /::\\  \\       /:/  /         \\:\\  \\        \\:\\  \\       ___         /::\\  \\   \n   /:/\\:\\  \\     /:/\\:\\__\\     /:/\\:\\  \\     /:/  /           \\:\\  \\        \\:\\  \\     /\\__\\       /:/\\:\\  \\  \n  /:/ /::\\  \\   /:/ /:/  /    /:/ /::\\  \\   /:/  /  ___   ___ /::\\  \\   _____\\:\\  \\   /:/__/      /:/  \\:\\__\\ \n /:/_/:/\\:\\__\\ /:/_/:/__/___ /:/_/:/\\:\\__\\ /:/__/  /\\__\\ /\\  /:/\\:\\__\\ /::::::::\\__\\ /::\\  \\     /:/__/ \\:|__|\n \\:\\/:/  \\/__/ \\:\\/:::::/  / \\:\\/:/  \\/__/ \\:\\  \\ /:/  / \\:\\/:/  \\/__/ \\:\\~~\\~~\\/__/ \\/\\:\\  \\__  \\:\\  \\ /:/  /\n  \\::/__/       \\::/~~/~~~~   \\::/__/       \\:\\  /:/  /   \\::/__/       \\:\\  \\        ~~\\:\\/\\__\\  \\:\\  /:/  / \n   \\:\\  \\        \\:\\~~\\        \\:\\  \\        \\:\\/:/  /     \\:\\  \\        \\:\\  \\          \\::/  /   \\:\\/:/  /  \n    \\:\\__\\        \\:\\__\\        \\:\\__\\        \\::/  /       \\:\\__\\        \\:\\__\\         /:/  /     \\::/  /   \n     \\/__/         \\/__/         \\/__/         \\/__/         \\/__/         \\/__/         \\/__/       \\/__/    \n      \n</div>\n\n\n# ARACHNID RL Dataset\n\nThis dataset contains reinforcement learning transitions collected from human gameplay of ARACHNID RL, a 2D Atari-inspired space shooter.\nIt contains about 2,831 samples of human gameplay data from a simple Atari-inspired space shooter game. Players control a spider-like ship to shoot asteroids and aliens while collecting diamonds. To build your \nown datasets download the ARACHNID RL file in the /gym/ folder of this repo. The game features desktop keyboard \nand mobile oneclick browser support. The dataset is designed for RL research, such as training agents via imitation \nlearning or behavioral cloning from human demonstrations.\n\n### Dataset Structure\n\nThe main dataset is in `data/train.jsonl` in JSON Lines format. 1.83 MB, stored primarily as a JSON Lines file (train.jsonl), \nwith an auto-converted Parquet version for efficient loading. Each entry represents a single transition, including timestamp, session/player ID, event type (e.g., shoot, move, game_start, destroy_alien), action\ntaken (e.g., left, right, shoot), reward (e.g., +15 for collecting diamonds), done flag, current state (as JSON with position, velocity, score, lives, nearby \nobjects, etc.), next state, and event details.\n\n### Data Format\n\nEach line in `data/train.jsonl` is a JSON object with:\n- `state`: Game state (JSON string containing position, velocity, lives, score, nearby objects)\n- `action`: Player action (left, right, up, down, shoot, boost, none)\n- `reward`: Immediate reward\n- `next_state`: Next game state (JSON string)\n- `done`: Episode termination flag\n- `event_type`: Type of event\n- `event_details`: Additional metadata (JSON string)\n\n### Citation\n\n```bibtex\n@misc{arachnid_rl,\n  title = {ARACHNID RL Dataset},\n  author = {WebXOS},\n  year = {2026}\n}\n```\n\n### License\nMIT License\n\n© 2026 WebXOS"
+}

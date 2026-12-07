@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "abagames/crisp-game-lib-12-games",
+    "license_path": "LICENSE.txt",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "abagames/agentic-gamedev-games",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "abagames/crisp-game-lib",
+    "license_path": "LICENSE.txt",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "NnopponS/100-games",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "openai/procgen",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "danijar/crafter",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "Farama-Foundation/miniwob-plusplus",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments"
+  },
+  {
+    "repo": "p-doom/jasmine",
+    "license_path": "LICENSE",
+    "license": "Apache-2.0",
+    "purpose": "format_reader_reference"
+  }
+]

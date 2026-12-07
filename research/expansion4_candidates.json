@@ -1,0 +1,242 @@
+[
+  {
+    "repo": "mumuy/pacman",
+    "size_kb": 124,
+    "branch": "master"
+  },
+  {
+    "repo": "vzhou842/example-.io-game",
+    "size_kb": 980,
+    "branch": "master"
+  },
+  {
+    "repo": "RoyalUr/RoyalUr.net",
+    "size_kb": 4959,
+    "branch": "main"
+  },
+  {
+    "repo": "kenamick/game-off-2017",
+    "size_kb": 1393,
+    "branch": "master"
+  },
+  {
+    "repo": "kbjorklu/chess",
+    "size_kb": 102,
+    "branch": "master"
+  },
+  {
+    "repo": "vmikhav/AntiPacMan",
+    "size_kb": 730,
+    "branch": "master"
+  },
+  {
+    "repo": "selenebun/bullethell",
+    "size_kb": 571,
+    "branch": "main"
+  },
+  {
+    "repo": "talkafk/WebBus",
+    "size_kb": 4971,
+    "branch": "main"
+  },
+  {
+    "repo": "glauberm/a_trivia_game",
+    "size_kb": 2718,
+    "branch": "master"
+  },
+  {
+    "repo": "yuehaowang/crazy_racing",
+    "size_kb": 905,
+    "branch": "master"
+  },
+  {
+    "repo": "vincenzo-afk/AEROFLAP",
+    "size_kb": 248,
+    "branch": "main"
+  },
+  {
+    "repo": "mnito/factors-game",
+    "size_kb": 263,
+    "branch": "main"
+  },
+  {
+    "repo": "machado001/Jogo-da-Memoria",
+    "size_kb": 2234,
+    "branch": "main"
+  },
+  {
+    "repo": "doczi-dominik/gelavolt",
+    "size_kb": 1141,
+    "branch": "main"
+  },
+  {
+    "repo": "DhanushNehru/breakout-game",
+    "size_kb": 2311,
+    "branch": "main"
+  },
+  {
+    "repo": "msakuta/FactorishJS",
+    "size_kb": 399,
+    "branch": "master"
+  },
+  {
+    "repo": "abhineetraj1/rocket-game",
+    "size_kb": 201,
+    "branch": "main"
+  },
+  {
+    "repo": "msakuta/farmsim",
+    "size_kb": 176,
+    "branch": "no-pixi"
+  },
+  {
+    "repo": "joaoneto/river-raid-2k",
+    "size_kb": 3920,
+    "branch": "main"
+  },
+  {
+    "repo": "AntonUden/TrailGame",
+    "size_kb": 2286,
+    "branch": "master"
+  },
+  {
+    "repo": "jackrugile/radius-raid-js13k",
+    "size_kb": 61,
+    "branch": "master"
+  },
+  {
+    "repo": "kutuluk/js13k-2d",
+    "size_kb": 616,
+    "branch": "master"
+  },
+  {
+    "repo": "chiaogu/stolen-sword",
+    "size_kb": 1428,
+    "branch": "master"
+  },
+  {
+    "repo": "jackrugile/spacepi-js13k",
+    "size_kb": 66,
+    "branch": "master"
+  },
+  {
+    "repo": "codyebberson/js13k-callisto",
+    "size_kb": 242,
+    "branch": "main"
+  },
+  {
+    "repo": "foumart/JS.13kGames",
+    "size_kb": 785,
+    "branch": "master"
+  },
+  {
+    "repo": "depp/intern-apocalypse",
+    "size_kb": 853,
+    "branch": "master"
+  },
+  {
+    "repo": "Rayne/js13k-lost-robot",
+    "size_kb": 2848,
+    "branch": "master"
+  },
+  {
+    "repo": "Platane/skull-ocean",
+    "size_kb": 429,
+    "branch": "master"
+  },
+  {
+    "repo": "mdbarr/enmeshed",
+    "size_kb": 867,
+    "branch": "master"
+  },
+  {
+    "repo": "deathraygames/star-crasher",
+    "size_kb": 116,
+    "branch": "master"
+  },
+  {
+    "repo": "picosonic/js13k-2018",
+    "size_kb": 433,
+    "branch": "master"
+  },
+  {
+    "repo": "Danziger/slotjs",
+    "size_kb": 4411,
+    "branch": "master"
+  },
+  {
+    "repo": "gd4Ark/star-battle",
+    "size_kb": 2073,
+    "branch": "master"
+  },
+  {
+    "repo": "he-is-talha/html-css-javascript-games",
+    "size_kb": 474,
+    "branch": "main"
+  },
+  {
+    "repo": "miktaew/yet-another-idle-rpg",
+    "size_kb": 4739,
+    "branch": "master"
+  },
+  {
+    "repo": "gd4Ark/2048",
+    "size_kb": 185,
+    "branch": "master"
+  },
+  {
+    "repo": "andypotato/rock-paper-scissors",
+    "size_kb": 4178,
+    "branch": "master"
+  },
+  {
+    "repo": "gd4Ark/linkup",
+    "size_kb": 663,
+    "branch": "master"
+  },
+  {
+    "repo": "KarthikNedunchezhiyan/google-chrome-dino",
+    "size_kb": 4068,
+    "branch": "main"
+  },
+  {
+    "repo": "Quinten/black-hole-square",
+    "size_kb": 696,
+    "branch": "master"
+  },
+  {
+    "repo": "MaelDrapier/react-simple-snake",
+    "size_kb": 3842,
+    "branch": "master"
+  },
+  {
+    "repo": "abdoutech19/hangman-game",
+    "size_kb": 1689,
+    "branch": "main"
+  },
+  {
+    "repo": "vincenzo-afk/XOTrix",
+    "size_kb": 28,
+    "branch": "main"
+  },
+  {
+    "repo": "GeekBoySupreme/crossy-road",
+    "size_kb": 31,
+    "branch": "master"
+  },
+  {
+    "repo": "NickScherbakov/very-simple-tetris-created-by-Copilot",
+    "size_kb": 538,
+    "branch": "master"
+  },
+  {
+    "repo": "fariasmateuss/star-race",
+    "size_kb": 4334,
+    "branch": "master"
+  },
+  {
+    "repo": "Iqbolshoh/javascript-xo-game",
+    "size_kb": 172,
+    "branch": "main"
+  }
+]

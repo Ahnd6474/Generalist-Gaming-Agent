@@ -1,0 +1,1932 @@
+{
+  "budget_gb": 465,
+  "reserve_free_gb": 80,
+  "workers": 4,
+  "max_attempts": 8,
+  "github": [
+    {
+      "repo": "abagames/crisp-game-lib-games",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "abagames/crisp-game-lib-11-games",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "convergence-ai/webgames",
+      "license_path": "LICENSE",
+      "license": "Apache-2.0",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gabrielecirulli/2048",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "hextris/hextris",
+      "license_path": "LICENSE.md",
+      "license": "GPL-3.0",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "ellisonleao/clumsy-bird",
+      "license_path": "LICENSE.md",
+      "license": "GPL-3.0",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jakesgordon/javascript-racer",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jakesgordon/javascript-tetris",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jakesgordon/javascript-breakout",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "abagames/crisp-game-lib-12-games",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "abagames/agentic-gamedev-games",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "abagames/crisp-game-lib",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "NnopponS/100-games",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "openai/procgen",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "danijar/crafter",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "Farama-Foundation/miniwob-plusplus",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "p-doom/jasmine",
+      "license_path": "LICENSE",
+      "license": "Apache-2.0",
+      "purpose": "format_reader_reference"
+    },
+    {
+      "repo": "sausi-7/games",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "mashukui/web-games",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "Rysm/html-minigames",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "lemonade-sdk/playable-data",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "iamkun/tower_game",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "dmcinnes/HTML5-Asteroids",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "lance-ying/aigamestore",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "kunjgit/GameZone",
+      "license_path": "LICENSE",
+      "license": "Apache-2.0",
+      "purpose": "game_environments"
+    },
+    {
+      "repo": "mumuy/pacman",
+      "revision": "8a96194f7cf0102db2d7f0e69450166beb1d7116",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vzhou842/example-.io-game",
+      "revision": "d8ee37fa5a4307cdf1a5e683e2b434fc5b4df9a2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "RoyalUr/RoyalUr.net",
+      "revision": "7c048c3d12dbc655f29ee0530950ee220aa621e2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kenamick/game-off-2017",
+      "revision": "c4cb21276a4d126f5b8b0799b83f122f4dce4db8",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kbjorklu/chess",
+      "revision": "61c19eaa8afbb54a73870c2be883023b06a455bc",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vmikhav/AntiPacMan",
+      "revision": "3e1ff995596022ec4f42bd6d2bbc1d1429e83c5b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "selenebun/bullethell",
+      "revision": "75173f8c37868ac7f30b886da6d28560e8e4418b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "talkafk/WebBus",
+      "revision": "325c6033a13a0bf36c2693d99b90c83510fea0ff",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "glauberm/a_trivia_game",
+      "revision": "8a997264ac8ece8512c996799a1f2d8bb2b5acff",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "yuehaowang/crazy_racing",
+      "revision": "72b40fd0298b83ee858f427ca2c1b3f7608e0ccd",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vincenzo-afk/AEROFLAP",
+      "revision": "795064ab92b15858f64852d66a10a132763298b7",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "mnito/factors-game",
+      "revision": "aba7558f6aab203a2cc991ac4ae6da2439ef9aaa",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "machado001/Jogo-da-Memoria",
+      "revision": "81a726ba26e882b0a497fa57bad3817edfb8cde4",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "doczi-dominik/gelavolt",
+      "revision": "2e15b1beef963c6c36e1beae57cb80035c3c3654",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "DhanushNehru/breakout-game",
+      "revision": "cda2b7799d8bb1a38d14ef2eea3d37d4a58e3879",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "msakuta/FactorishJS",
+      "revision": "1078e008ce233d9f50d4163a835338bc07d77b7e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "abhineetraj1/rocket-game",
+      "revision": "e2817353e5720fa24806b10dfa25123e3c64c0f4",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "msakuta/farmsim",
+      "revision": "645d6d63e93512bc24bfb5af890c687f8caf4812",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "joaoneto/river-raid-2k",
+      "revision": "5148acee0a4ce8cb0ce3653d1b9d0b33b958df50",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "AntonUden/TrailGame",
+      "revision": "6e2b9a1ff50d453179e828e5340477dc0d5db3cf",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jackrugile/radius-raid-js13k",
+      "revision": "361ab5166570cfc8a29a4fc15c9afba566117b66",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kutuluk/js13k-2d",
+      "revision": "d4a7d132b7239071fbd45382ae2de2793ae7e39c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "chiaogu/stolen-sword",
+      "revision": "e5aa6e06ce50545df80e5bdfdde4122b5e267d09",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jackrugile/spacepi-js13k",
+      "revision": "f207e01a340d932acb04fe8b33ebc53b294f7b37",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "codyebberson/js13k-callisto",
+      "revision": "43651f9a6b273b60f3cb382b93334fb8e7cbc348",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "foumart/JS.13kGames",
+      "revision": "87135af82cc49d59a105fe31904d76caec91fed4",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "depp/intern-apocalypse",
+      "revision": "4df6d5378da2a547e305b052d6cf94b7c76c6a9f",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Rayne/js13k-lost-robot",
+      "revision": "01b6e75c9bef6afc9e78236c8ccd66eff9225ba9",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Platane/skull-ocean",
+      "revision": "c876f214b924f8965dbe96ffe05e74c098b3d5b2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "mdbarr/enmeshed",
+      "revision": "a560034688091db667e334e24f29180c3283a5b7",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "deathraygames/star-crasher",
+      "revision": "27da9c6a45cc6f6dfd87b5bce13d45bf48e97ee3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "picosonic/js13k-2018",
+      "revision": "231df4443e9ebf3d9090598511db4f63d98eec57",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Danziger/slotjs",
+      "revision": "77e218a7d6703593d874ee0c2c36b1ca9d2be66a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gd4Ark/star-battle",
+      "revision": "b600e9e91012886f6273d6b3c91d6ab83b5eecad",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "he-is-talha/html-css-javascript-games",
+      "revision": "aafbeac2119b9442790aee50cd143cdc4aeb1f88",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "miktaew/yet-another-idle-rpg",
+      "revision": "e3356432ad5112f30842cfe6a6b5c3a4ced77de9",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gd4Ark/2048",
+      "revision": "3ff85b27a73eaafb307af9cb03e7f18192e36a46",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "andypotato/rock-paper-scissors",
+      "revision": "5242cfafce204d36df78a2b84e49c7e133216323",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gd4Ark/linkup",
+      "revision": "b8b2585168fafeec35c570fc30bb410f00ccb575",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "KarthikNedunchezhiyan/google-chrome-dino",
+      "revision": "318da0e4807db34165219675fd5861e4a86cfadf",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Quinten/black-hole-square",
+      "revision": "4a760a0f3d182c833e345937a0fe4b7704afd737",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "MaelDrapier/react-simple-snake",
+      "revision": "f69501d500bf482cb410515e6a4d39b6b1f03320",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "abdoutech19/hangman-game",
+      "revision": "89469b2d2dd84e94246b344949a27c4cefb4c63f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vincenzo-afk/XOTrix",
+      "revision": "71624d6e7f14ccd7c6daff104cb21ed9d3c71e22",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "GeekBoySupreme/crossy-road",
+      "revision": "3a528b415858bb34def5edf79ee6bcc5574313fa",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "NickScherbakov/very-simple-tetris-created-by-Copilot",
+      "revision": "01601874a7c44e91093a9fc7873a7ebeda44d3e4",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "fariasmateuss/star-race",
+      "revision": "79049c13ab24ba27381f7becdaf99d3afdbbdba6",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Iqbolshoh/javascript-xo-game",
+      "revision": "f7fd28015b9be020ae29ccf3d7f1b0128bc2b6cf",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "codyebberson/js13k-phantomicus",
+      "revision": "c622449f8fff75d2c5743077c81eff4049a7ca3e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "mguinea/the-void-is-online",
+      "revision": "8788e8fc253cc0824940d285fdb66888604b8e42",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "KonradLinkowski/Saptcha",
+      "revision": "25352c975e72fcf1a1b26d2ee893dc19178dc63b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gheja/js13k2022",
+      "revision": "cf4b44cabd0809fac59aa080d09d7a6bd10f7d24",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/sword-art-offline",
+      "revision": "dc3d308aba3a21198c7d4b7d19cbdcd7a3711d1b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "PalashBansal/Pacman",
+      "revision": "74fb62f8e09a67e75b0208f0225e449e34ab8903",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "FrederikP/tanky-mc-tankface",
+      "revision": "a0a2532ddc0f24560ddcbf576b0c28beff88bc9e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Platane/flour-oh-flour",
+      "revision": "7819a2440b4bc070b2d061fa838d64534e62dca4",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "malec-palec/xiii-floor",
+      "revision": "413bdb9e9a7928f00f2d7626a3ac0c1c9989fed6",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sorskoot/js13kgames_2017_Lost",
+      "revision": "0d4b2e761dee7f35332dd6d9c46eccee6fc542ae",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kaizau/an-http-story",
+      "revision": "f320adbc62227ff20969da16b2e35eaebdb8d29a",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "picosonic/beekind_jamma",
+      "revision": "6d5c072f7fdebc2185b588eee458764394bc7c3f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "mvasilkov/offline2018",
+      "revision": "811640b5395c88a0a46e40de87cd354f6165b913",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jaller94/line-factory",
+      "revision": "57b74b6096f550e937ce2277884933888a88420a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "picosonic/js13k-2019",
+      "revision": "2ea24ebc9942129ab42a5d8c7d3b6cdbfcb46416",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "cemalgnlts/only-one-js13k",
+      "revision": "f44533ebc55809c875a7dec244b8947b25e8357b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "picosonic/js13k-2020",
+      "revision": "e0dbaef613cbb120b7a7cbc994970bf01345c3a6",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "mvasilkov/lost2017",
+      "revision": "7026f94caba56fcb07b004d4149c07b85e00f168",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2022-death",
+      "revision": "d557cd6365d06cede53c4ba4b6efc567ce6e202b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "deathraygames/lost-islands",
+      "revision": "b4a5c2c711053c237af5720f95b69142d77e7899",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2021-space",
+      "revision": "db2b6df9534a978a15ee6590554c51fade01f716",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "pahund/cut-em-off",
+      "revision": "e9b8887b548b23929112756871c9c12a274d0d33",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "andykswong/_INVADERS",
+      "revision": "2b5ce9c9cdbfcf4f23b7207185e1213061ccd915",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "dbrad/js13k2017",
+      "revision": "a54b6be50a9d716af7376082fcded758ac33b26f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "deathraygames/404-js13k-2020",
+      "revision": "5441f7a6345c79ae0eee9ca2a305a1dac188dafa",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2020-404",
+      "revision": "e6f206169214309499311a4d9076e148932927c0",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "picosonic/js13k-2023",
+      "revision": "a966e512d7404293855759a4e12dc40703e3498d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kkjdaniel/bittrip-js13kgame",
+      "revision": "bc484b3b50ee9e71cc440698ee0c3d00dee9da7f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/gravity-golf",
+      "revision": "ec7024cda02756411d3fa39a196dbbe8ac4a0ab9",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "foumart/JS.13kGames.2020_WinWin",
+      "revision": "1d7fe99c3d10aa15d5198a3027573832e73963ad",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "picosonic/js13k-2021-mobile",
+      "revision": "3c01e20591001dd6034883ccdc2e7ce928bfe4c7",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/purplflow",
+      "revision": "bac076e5a3f9b9c79abe2b4ad57198f39fbe8ee6",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "thibautRe/js13k-2018",
+      "revision": "5e08b89854545db42b7e58811be05ddb7bcf0df4",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gabboraron/JS13K2022",
+      "revision": "1ee02c60c1fb49ef42ab6b42242e3e4ca61b16c7",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kucingkode/laundry-in-debt",
+      "revision": "62c85a928b680dfff286a8f08d0c673ffb4104a1",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Jorger/js13k-2024",
+      "revision": "7ea92732bedf4ad9f7732c330726abea02478a18",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "lcapps-luke/js13k-13th-century",
+      "revision": "e8cdddbbbc5f43020833e0ab4bb7f91f3cac3474",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "wvffle/arrows-not-found",
+      "revision": "04ad80d6d2a02be79ab396c69c285b664fcfd16a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/forgotten-island",
+      "revision": "6caba60b1728308d7e9a34a3b394c6a8cb981e52",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/escape-from-death-hole",
+      "revision": "9ed3e4bee2a0239db62f1c7909e196c35cef58dc",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "immineal/spectra-js13k",
+      "revision": "f63a7afa59dca795a3477baf8d3c7146fa26f150",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/dungeon-something",
+      "revision": "8aec98f15c2762cb0723efa93bf61d4bcfc552eb",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Fulkman/2019-js13k",
+      "revision": "c73b2f8fe9a4226cf6271254192de03f27d0c22a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "cemalgnlts/js13k-typing-test",
+      "revision": "7eb001b6bf882039649d3a5739ca53d1d9c0263e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "lcapps-luke/js13k-space",
+      "revision": "2fb348e956da9e132c72dbbe161c4c6c616a34aa",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "foumart/JS.13kGames.2021_inAscent",
+      "revision": "a49ce66e81c0fd4e8c77ba511bbaa7ac09446b7c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "AshBardhan/robo-galactic-shooter",
+      "revision": "fae21687e5785450a05165a35e0d8c793530dd5c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/lost-square",
+      "revision": "071a0d912712c20e198af05dcf44c4aa6b2fb202",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/tide-of-the-templars",
+      "revision": "cc949371592c03e38137750a42fedf30316d141d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "monsterbrain/js13k-2019-game",
+      "revision": "d44d218f3a59d122e659c616f8743437361bc62c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2023-13th-century",
+      "revision": "f0d5149b6d22fc5e0968cc01b2e5adceb968fe03",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/a0a",
+      "revision": "edff58b43db600a38243e1ac7943112e9f25e724",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "reece-bennett/js13k2023",
+      "revision": "5f6024eb3c0e9431f5cba3c73b5cb6622a202c79",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/watchmyback",
+      "revision": "94287194c8f1e646ac6c0fd5fe515bccd0f13e13",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/space-saver",
+      "revision": "8acbe2c8b6121e5890569bbc2b0a18e6c08fe9bb",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Platane/js13k-2021",
+      "revision": "06f4e0df2bc73d1c426f12c4fbf3bb5df973267a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "wiserim/js13k-2024-13",
+      "revision": "1668fd35a11691e4eadb7f8e53f8cd9690d8e635",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "quangloc99/earth-the-orbitless-planet",
+      "revision": "5d6d4bc76d5384fdabfa9e83318cf9f027d72823",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2024-triskaidekaphobia",
+      "revision": "df5587c574384545c800e9fc17c1d2353f496f95",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "dkozhukhar/cat-shooter",
+      "revision": "72bf9b9b4fd78871a00ad858c2d07901d6ece29d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/lost-in-obstacles",
+      "revision": "a3c5610e773c400f04b88a7c67d4e5ee702edca9",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/lost-in-font",
+      "revision": "0e5d00c57b8828bd184c3badc0f6c0cccf706b98",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gllms/off-line",
+      "revision": "fa1636eda233cdb0bcd813e065448832477f9a0d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "ilyasmirnov03/unlucky-street",
+      "revision": "1ccf80e3ac5dfc747b321aa9600b40627aae949d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "leereilly/F1NAL-L3VEL",
+      "revision": "465bfc68c08d758f086a043dd88fa9b17995019a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/backstreetsback",
+      "revision": "6d8f9268dc3f6c8e224c85743436e99b4cd49dee",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/the-unseen-network",
+      "revision": "0b709e0144a52153dbbadf3fb05ee03fd09ec455",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/dark-light",
+      "revision": "26f62b24cb5cc1aa37af884a99a30f3e5facd6d1",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/404-snake-monochrome",
+      "revision": "348ef067fd83c4aa65e152695e0091f69207fcad",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2018-offline",
+      "revision": "ef2f3b83a5d6c52cd38e7494ff645aa5b20fb775",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2025-black-cat",
+      "revision": "2a6e458bfe002542a57d3a5f8287afe085566fcd",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/action-hero-academy-shooting-range",
+      "revision": "d0b09f25e2e41f378daa94c9344f385a6ed7264e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/back-to-exploration",
+      "revision": "5c8cee62aba40f65b2cf2c86c32561d9f7b58392",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/runicorn-zombie-apocalypse",
+      "revision": "0995caf838a3ab3664efd533dd98606ab104f106",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/frog-jumper",
+      "revision": "409d53b49a0618c5d21b3dee2dc479c1f12331ab",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/dawn-breaker",
+      "revision": "9b6eb7a35a974da01a860a11d9d7588e963b7035",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "WMAR-9/2025-JS13K",
+      "revision": "aa003ff647f0336fd8606e5d560f7b83ae437f3d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/404-f1-race-monochrome",
+      "revision": "caf7b69f7433f46dea4f122ee1deaf86342d4fc2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "scriptex/material-snake",
+      "revision": "693645d4d9e1112f14bb1736e780c01e5a2cfecc",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Rajspeaks/clash-of-space",
+      "revision": "35ee36c1e71e90d8307906c5f475de2cc32d6bb1",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "HyOsori/Osori-WebGame",
+      "revision": "7ea453689b6755f7fb82465eec768f168625026f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "takaneichinose/css-room-escape",
+      "revision": "6f82ac07007a0e0b004886d69f53831c9348ee1b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "ALGSN1386/carrot-defense",
+      "revision": "c12fe48cac284e9b0fdad90b8055ee587ffa329e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Shivam010/TicTacToe",
+      "revision": "ed4b3de5345ea10fa33b91d5dbfafa3a56e61a21",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Kwusv55/Cla-Go",
+      "revision": "0cb5e7d0d5b8394623fec1e603a1bbf4b8ffd043",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "ashiishme/surds-game-off",
+      "revision": "42209e4a6d00769908363339d67ac0b77bcc488d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "seav/osm-15-puzzle",
+      "revision": "5f559d850a24160ca86f95e2f2d0502e29052b21",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "CWBudde/Cards",
+      "revision": "23a97137c30e9e17b871317b76a4d848badfae52",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "tassaron/jezzball-transgender",
+      "revision": "265c9778d0b49c070841fa7203e11ae293be9cec",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "chenjunquan798/pixel-leap",
+      "revision": "d824cb1b905b543e2a102eed3e4d635d90826ff3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "alitahir4024/Tic-Tac-Toe-Game",
+      "revision": "06700f1ed4a227cb3dbec4e49624ad394ec4c9c2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "bilalucar/tic-tac-toe",
+      "revision": "852b1773296d63e1ca23946e14de994138cd307e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vmikhav/keepYourSheep",
+      "revision": "d746fdb3e28f3cd80183ccc8c5c82d7a7f145cba",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Quinten/tomato-smash",
+      "revision": "191667824734f05746b175703e0eab5419455b93",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Gubao-tian/rail-runner",
+      "revision": "1b50bb4679589c941203b16f1beaf92558e514bf",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "cuixiping/plank-puzzle-game",
+      "revision": "8a5580016b8e1b7e444d9bc4ccb188a5a84a06c2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "prateek121/90s-games",
+      "revision": "96fdf68eb30404d315bcb77bde3b2585c7e9844d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Noah-Simons/Stardust-Tycoon",
+      "revision": "abbd30962f2f2764559476ca99eee01a7b70a548",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "winchxyz/crayon-contraptions",
+      "revision": "4cc6e61bf939821fa73bf692767345d473fa5578",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "123a-lhw/neon-siege",
+      "revision": "a0f9549ac63f42b8e0b0807961cdf775e1a7c73c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "liyasthomas/shooter",
+      "revision": "ffd0bcd92e78a4f8a19afb29548d59ddee21b062",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "stackshub/stacks",
+      "revision": "f9eda5b78915286571ebc09e8eecd2a612dea5b2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "okrohan/phaser3-boink",
+      "revision": "6a2d1fff300b2580ba4fd251ea23f33ebb07c6a1",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "wlodpawlowski/2d-breakout-web-browser-game",
+      "revision": "9dcb4a8c169bfa11e5a4980e2fda729bd58ac69c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Larryzpl123/Skybreak--Protocol",
+      "revision": "085617620d0210705a701516f31f20c4d14dc02f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "PtPrashantTripathi/PuzzleGame",
+      "revision": "e9ab1c44efe0133c34ebe594406fcf8ce90e5a43",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "zby-zy/nostalgic-snake-game",
+      "revision": "54cb3bd9b31e9cb3f39d6901f1d9f04c8f085381",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "HarmonyHoney/tiny_crate2",
+      "revision": "ec138031f1a3792d1287f2d4be06e9218e079c87",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "netmanfisher/chinese-ludo",
+      "revision": "0e5291fea3da2177744c9a07c6afdba1ef3a92bf",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "riteshporiya/javascriptCanvasBouncyGame",
+      "revision": "8cc3adf9a17d9623ccf2d90a7245d4d01e1bdeae",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "RetroVX/asteroids",
+      "revision": "ac37c2e05c08cae8d43f61c371cbaf1c26e55a73",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "richterich/js-15-puzzle",
+      "revision": "346c9fb650d75e40c0ec19adb344cac291d14924",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "hibuno/tic-tac-toe",
+      "revision": "2226ffc2e74e83184d6186a99b8a8c09eb733297",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "hardickraj/skyline-builder",
+      "revision": "2ccc76a4bf84a8fe1415d84d27546434ce839dac",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "dcjaychou-design/Ridge-Run",
+      "revision": "80fb282be4b36e7f6e9858c45239f88ff5d58ba3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "intfai/monster-quest",
+      "revision": "49ad1aa87fc2f01a4d05d2afa7a33d2d91e5932c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "0thernes/glidiebirdie",
+      "revision": "4845e9b36366dfe54d896c453d8f36293363a3a3",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "TechDudie/tecremental",
+      "revision": "6041fb2d206137c0399933de4e5e40947fb29bcc",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "AmitDas4321/Bubble-Shooter",
+      "revision": "35e06cdfa1de22d5f663366ed95171cf82f1f71c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "TechFunWay/brick-game",
+      "revision": "20a8d69e484e6a2c1dee53deaf79cf7f3a089c00",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Elixonus/wormgame",
+      "revision": "24af9b3cff255681d57e54e15a38e2105159f106",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "549763551/spider-solitaire",
+      "revision": "44fb6ed483b04c0fdd0a7c378f86cb4734c84cb3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "pi-kei/deshgram-roller",
+      "revision": "ddd520e4ae82d321a788d57876206aaabb2c525a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "GenbuHase/Epilogy",
+      "revision": "e95ef83a42790deba746d08e6b56bc6784a0aa6a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "raaaahman/siege-wars",
+      "revision": "1bd5aea38e315b036e4ad1436a0f701bf08b4a51",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "omsingh02/bunny",
+      "revision": "7d7ba83f1251f65e51f47cf453bc6e17b048fd47",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Johannett321/sunny-meadow",
+      "revision": "f254dd2b5d47a4663cb09cf3e910bb1f760feacd",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "felpfsf/alura-challenge-logica-jogo-forca",
+      "revision": "b688e5208ab410af3b088a2087159f5afb60d743",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "tassaron/muffin-game",
+      "revision": "210b5d8e6b30e254d1e2b2762e547c48137fd20e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "DLinacre/afterglow",
+      "revision": "2de56d12d51516533cbc6828180f2b820d427000",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sw897/one-tap-skyline",
+      "revision": "b15a78f6fd518e794133b8709de5806d72ca9b09",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "erdemunlu/pixi-space-game",
+      "revision": "801780b5837bd9c96732c05f20dd4e89c8d4a95b",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Lunavael-Studios/IONFALL",
+      "revision": "b88e099dd4d0537af1cd8fcc43674704243c23c1",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kopylash/algorithmics-project",
+      "revision": "85998e0c75dbdb51e450a88712aafcbe6a0c3eb0",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vadimcx/chessframejs",
+      "revision": "4e277062797b48ae19003a23bd28069db86d498e",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "FrancescoBonizzi/Rellow",
+      "revision": "f6a481ba534c6d544a20220747b001d6ef9d418a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kavicastelo/FlappyBirdAI",
+      "revision": "6aef546e41d3cb9ed5d6de6fdb83ab75a22864d8",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jesselpalmer/hangman",
+      "revision": "e414e012eadb58bd1e10f344a2726d36e481cfd1",
+      "license_path": "LICENSE.md",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "imagineeeinc/orbs-js",
+      "revision": "6a34a4381869b7dfb0c173f28d73536b98b79629",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Vimal9RAM-NAP/elevator-100",
+      "revision": "21766d51cba62ca70f595a738887ec4548632aa0",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "AndreVarandas/the-flappy-bird",
+      "revision": "9087f60a1c6f7af3165d6e8f61d43985e96d2c76",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "alexconner-79/super-claudio-brothers",
+      "revision": "22a64065e6554d70dfb2b5f6296188ae42d81a42",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "yeshao99/bouncemaster",
+      "revision": "4be25297c294423024ab42781513c33704aca422",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vyn-7/POWSHAN",
+      "revision": "860c0fd7fd238e58fec909249ab4f2a8ba24d141",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "DUBSOpenHub/skysprout",
+      "revision": "8c0484fc4243cc98507173d4b49a5658ff8b960f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "AUAggy/ashworth-station",
+      "revision": "1c4ccbd0faa0e8d5e92d807b98df26469f2a8861",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "imnxr/hangman-game",
+      "revision": "41e276c87cd81208ca22d9bfef855f1e6b469b8a",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "kingabzpro/neon-rooftops",
+      "revision": "71202fa67012f80a66d3828e66d6335ceaaa447d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vidushisen/Elemental-Tower-Defence",
+      "revision": "5df5aa93a72453eff68a5d2e512ea00636c48d95",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Nonahex-4/cambrian-apex",
+      "revision": "2373e56ac6532a595f1c596524d322d91b7a090f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "surahotoke/slot-machines-100-percent-pure-css",
+      "revision": "77fe2446df8f2951da7e7d69baeaf1398e576aed",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "cookieukw/Advanced-Snake-Game",
+      "revision": "facba7f47e5af7202e866cd2d595a50561f3eb8f",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "xiong356/shooting-game",
+      "revision": "5afd82a3ea29248f7a27a917ef8b6ef7c9554310",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "S-SUJAN-S/serpentine-game",
+      "revision": "691e3c0f2ab074866225102deeb6cab7d72756a2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vidushisen/-Potter-the-runner-",
+      "revision": "cf2f6f445049bc38aa6980c361cda97d2332690c",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Nonahex-4/penguin-peak",
+      "revision": "1ce532a2c37fd57154aa94ed5aed4282fab6d572",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "vidushisen/My-Virtual-Doraemon-",
+      "revision": "2fb4f225f4349ac5b196d9d6337691a96abafcb7",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "mert574/one-more-jump",
+      "revision": "0cbfce4a8729d249067738a22b83538a428e60e3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "ai-2070/net-fps",
+      "revision": "3460b0bb2447a3e0558c0ca029a450ec8997ec20",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "aglitchman/ld42-game",
+      "revision": "0de4efd4e55f1760d0c8062279a4bfbb7734a595",
+      "license_path": "LICENSE.txt",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "xuejiy666-ai/zhuzhiliao",
+      "revision": "f63be33c1a8e19d36d8929b0b8bf0f69065b9406",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "qxbyte/doodle-slam",
+      "revision": "3dc9d04ca12d205ae52fd5d1fa1b95d05a426a22",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "m72900024/LOS-Flight-Simulator",
+      "revision": "6aa4c86667a32623df10a235678b37191746f7b8",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "alliterhorst/neon-vanguard",
+      "revision": "a03dfa7b95e6e8bfba301c95ff4425c43d1f8ba3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "never-die-cold/I-m-running-Sir",
+      "revision": "ab652e49e327eee2a3637ee7ce6d3fc2136d36a9",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/lost-in-metaverse",
+      "revision": "80b9a195675dfac090bfdfe1c27ca2fb98be3503",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/buoing-black-hole",
+      "revision": "bd3b1c489882cc8cff3b6eb612db5cd413c029ba",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "remarkablegames/match3",
+      "revision": "19c3d79a652e3da0ceb7e512c1f2aa1010c46454",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "primedcore/buoingblackhole",
+      "revision": "90bda834d45c194bb81a34922f8d1895c8c73f11",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/super-backpacking-adventure",
+      "revision": "fa7350302e513b4458594dc3b016fa2552375f57",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "gjeck/js13k-lost",
+      "revision": "45b367b74a0af8a18cedcbc90b179762e7ae20a3",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "nylki/shifted-dimensions",
+      "revision": "bb1c5d551a9f88bb16087b87d9a78e21ca5eeef1",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "TheAxeC/umbra",
+      "revision": "78816e99c631a4164f8344a7d207c35ce85490e2",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/ai-begone",
+      "revision": "279fde84d8348ca6877d0bbc5978971905fa6696",
+      "license_path": "license",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2019-back",
+      "revision": "a9af4c88710bdef0a6d916704b3cdf5fe06dc818",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "helmedeiros/Cat-Hop-Cloud",
+      "revision": "7d9c4e9bdf7eabded3fe1b7ae581acaff90f3fd9",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "Antix-Development/SOS",
+      "revision": "ced4269708bba1b7ed747ed3d9899f1556ccbeae",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "jusemon/rabbit-trap",
+      "revision": "5024c909049d34c2340eea23c0b7b57f9ab288a7",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "wiserim/js13k-2023-petty-kingdoms",
+      "revision": "02a5e12cf7f21623559a149a48d1116067396564",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/cant-get-back",
+      "revision": "577dcbae0af8c9909e7986eb9aa951ba317dab90",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "js13kGames/back-to-game",
+      "revision": "2aa143eb5b698b5d8ec22aac4257b863d65e564d",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "sebadorn/js13k-2026-unicorns-and-rainbows",
+      "revision": "3d68acab9b3f04134b5edbefb1ea2caa8bd0c6fd",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    },
+    {
+      "repo": "GC2211-ghuru/Thirteen",
+      "revision": "37f5acf69e537f1e5fad330b7b392e41ea993a60",
+      "license_path": "LICENSE",
+      "license": "MIT",
+      "purpose": "browser_game_environments"
+    }
+  ],
+  "huggingface": [
+    {
+      "repo": "maxmill/small-worlds-pixel-platformer",
+      "license": "mit",
+      "max_gb": 2,
+      "selection": "all",
+      "purpose": "synthetic_frame_action_trajectories"
+    },
+    {
+      "repo": "jat-project/jat-dataset",
+      "license": "apache-2.0",
+      "max_gb": 70,
+      "selection": "patterns",
+      "purpose": "expert_frame_action_trajectories",
+      "include": [
+        "atari-*/train-*.parquet",
+        "babyai-*/train-*.parquet"
+      ],
+      "priority_base": 0,
+      "purpose_by_prefix": {
+        "babyai-": "expert_symbolic_instruction_action_trajectories"
+      }
+    },
+    {
+      "repo": "EpicPinkPenguin/procgen",
+      "license": "apache-2.0",
+      "max_gb": 280,
+      "selection": "train_round_robin",
+      "priority_base": 1000,
+      "purpose": "expert_frame_action_trajectories"
+    },
+    {
+      "repo": "p-doom/coinrun-dataset",
+      "license": "cc0-1.0",
+      "max_gb": 40,
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "metadata.json",
+        "train/*.array_record"
+      ],
+      "priority_base": 3000,
+      "purpose": "random_policy_frame_action_dynamics"
+    },
+    {
+      "repo": "asgaardlab/GameplayCaptions",
+      "license": "apache-2.0",
+      "max_gb": 68,
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "data/validation-*.parquet"
+      ],
+      "priority_base": 500,
+      "purpose": "game_screenshot_caption_perception"
+    },
+    {
+      "repo": "Bingsu/Gameplay_Images",
+      "license": "cc-by-4.0",
+      "max_gb": 3,
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "*.json",
+        "data/train-*.parquet"
+      ],
+      "priority_base": 400,
+      "purpose": "game_screenshot_classification"
+    },
+    {
+      "repo": "taesiri/Gameplay-Walkthrough-QA",
+      "license": "mit",
+      "max_gb": 2,
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "data/train-*.parquet"
+      ],
+      "priority_base": 300,
+      "purpose": "game_walkthrough_qa_text_only"
+    },
+    {
+      "repo": "yyyyyyjjjjzzz/competitive-game-dataset",
+      "license": "mit",
+      "max_gb": 8,
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "*.json",
+        "*/*.arrow"
+      ],
+      "priority_base": 200,
+      "purpose": "board_game_strategy_text_trajectories"
+    },
+    {
+      "repo": "playable/playable-05",
+      "license": "mit",
+      "max_gb": 0.1,
+      "selection": "patterns",
+      "include": [
+        "README.md",
+        "*.jsonl"
+      ],
+      "priority_base": 100,
+      "purpose": "game_code_instruction_examples"
+    },
+    {
+      "repo": "webxos/arachnid_RL",
+      "license": "mit",
+      "max_gb": 0.01,
+      "selection": "patterns",
+      "include": [
+        "LICENSE",
+        "README.md",
+        "dataset_infos.json",
+        "metadata.json",
+        "data/train.jsonl",
+        "gym/*.html"
+      ],
+      "priority_base": 10,
+      "purpose": "human_reported_symbolic_game_transitions",
+      "purpose_by_prefix": {
+        "gym/": "browser_game_environment_source",
+        "LICENSE": "license_metadata",
+        "README.md": "source_metadata",
+        "metadata.json": "source_metadata",
+        "dataset_infos.json": "source_metadata"
+      }
+    }
+  ],
+  "deferred": [
+    {
+      "repo": "Fascetta/gameworld-interactions",
+      "reason": "License is 'other' without explicit reuse terms in dataset card; metadata only."
+    },
+    {
+      "repo": "open-world-agents/D2E-480p",
+      "reason": "CC-BY-NC-4.0 and PC-game distribution mismatch; prioritize permissive browser/2D data first."
+    },
+    {
+      "repo": "nvidia/NitroGen",
+      "reason": "Model rather than freely downloadable full training corpus; gamepad action space differs from competition."
+    },
+    {
+      "repo": "TencentARC/GameHorizon-Data",
+      "reason": "Card combines Apache-2.0 with research-use-only footage wording. Prefer unambiguous reuse terms for this expansion."
+    },
+    {
+      "repo": "THUSI-Lab/GameDojo",
+      "reason": "Non-commercial research license; dataset-wide terms need review."
+    },
+    {
+      "repo": "GamingDatasets/25hr-gameplay-with-actions",
+      "reason": "Download requires access approval (HTTP 401); not selected."
+    }
+  ],
+  "github_archive_max_gb": 3
+}
