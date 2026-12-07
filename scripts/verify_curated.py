@@ -6,12 +6,16 @@ import sqlite3
 import zipfile
 import numpy as np
 from PIL import Image
-from collect import DATA,atomic_json,stamp
+from collect import DATA,ROOT,atomic_json,stamp
 
 def main():
     db=sqlite3.connect(DATA/'processed/miniwob/index.sqlite3')
+    validation=json.loads((DATA/'curated/miniwob/validation.json').read_text(encoding='utf-8'))
+    record_file=DATA/'curated/miniwob/records.jsonl.gz'
+    record_sha=hashlib.sha256(record_file.read_bytes()).hexdigest()
+    assert record_sha==validation['record_sha256'],'Curated records changed since publication'
     images={};keys=set();records=0
-    with gzip.open(DATA/'curated/miniwob/records.jsonl.gz','rt',encoding='utf-8') as f:
+    with gzip.open(record_file,'rt',encoding='utf-8') as f:
         for line in f:
             row=json.loads(line);im=row['image'];path=DATA/im['path']
             if im['path'] not in images:
@@ -29,6 +33,8 @@ def main():
             key=json.dumps([im['source_png_sha256'],row['task'],row['goal'],action],sort_keys=True)
             assert key not in keys;keys.add(key);records+=1
             assert row['provenance']['split']=='source_defined'
+    assert records==validation['accepted_records'],'Published candidate count mismatch'
+    assert validation['input_records']==records+validation['exact_duplicates']+validation['image_failures']
     report=json.loads((DATA/'audit/archive_repairs.json').read_text(encoding='utf-8'));objects=archives=0
     for repair in report['repairs']:
         path=DATA/repair['corrected'];assert hashlib.sha256(path.read_bytes()).hexdigest()==repair['corrected_sha256']
@@ -50,6 +56,7 @@ def main():
             assert np.array_equal(mask['valid_transition'],expected)
             masks+=1;transitions+=int(expected.sum());context+=int((~expected).sum())
     result=dict(updated_utc=stamp(),candidate_records_verified=records,unique_jpegs_verified=len(images),
+        curated_record_sha256_verified=record_sha,candidate_counts_matched=True,
         exact_duplicates_remaining=0,corrected_archives_verified=archives,pinned_lfs_objects_verified=objects,
         transition_masks_verified=masks,native_transitions_kept=transitions,non_action_context_frames=context,
         scope='Every published candidate, every JPEG, every corrected ZIP and recovered LFS object. Static action consistency; no game execution.')
@@ -69,6 +76,13 @@ def main():
             for item in environment['files']:
                 assert hashlib.sha256((DATA/item['path']).read_bytes()).hexdigest()==item['sha256'];environment_files+=1
         result.update(repaired_png_assets_verified=assets,materialized_environment_files_verified=environment_files,empty_assets_explicitly_excluded=len(png['excluded_assets']))
+    official=DATA/'audit/official_asset_restore.json'
+    if official.exists():
+        assets=json.loads(official.read_text(encoding='utf-8'))
+        for item in assets['verified_files']:
+            raw=(ROOT/item['path']).read_bytes()
+            assert len(raw)==item['bytes'] and hashlib.sha256(raw).hexdigest()==item['sha256']
+        result['restored_official_assets_verified']=len(assets['verified_files'])
     atomic_json(DATA/'curated/verification.json',result);print(json.dumps(result))
 
 if __name__=='__main__':main()

@@ -12,10 +12,18 @@ import pyarrow.parquet as pq
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from audit_all import repair_json_text,safe_member,Scan,audit_npz,audit_parquet,current_result,VERSION
-from curated_data import apply_policy
+from curated_data import apply_policy,iter_records
 from collect import atomic_json
 
 class AuditTests(unittest.TestCase):
+    def test_training_loader_rejects_modified_source(self):
+        with tempfile.TemporaryDirectory() as folder,patch('audit_all.DATA',Path(folder)),patch('curated_data.DATA',Path(folder)),patch('audit_all.AUDIT',Path(folder)/'audit'):
+            raw=Path(folder)/'source.jsonl';raw.write_text('{"action":"left"}\n')
+            st=raw.stat();entry={'id':'fixture','path':'source.jsonl','status':'pass','split':'train'}
+            atomic_json(Path(folder)/'audit/results/fixture.json',{'version':VERSION,'size':st.st_size,'mtime_ns':st.st_mtime_ns,'status':'pass'})
+            self.assertEqual(list(iter_records(entry)),[(0,{'action':'left'})])
+            raw.write_text('{"action":"changed"}\n')
+            with self.assertRaisesRegex(ValueError,'Source changed'):list(iter_records(entry))
     def test_changed_file_cannot_reuse_published_checkpoint(self):
         with tempfile.TemporaryDirectory() as folder,patch('audit_all.DATA',Path(folder)),patch('audit_all.AUDIT',Path(folder)/'audit'):
             raw=Path(folder)/'source.bin';raw.write_bytes(b'original')

@@ -1,6 +1,26 @@
 # 재시작 시 작업 인계
 
-## 진행 중: 전수 검사와 수정 (2026-12-07, 사용자 명시 요청)
+## 최초 전수 검사·수정 완료, 추가 다운로드 자동 검사 중
+
+**2026-12-07 11:17 UTC 최종 확인:** 요청 시점 스냅샷 **1,300파일 / 279,478,829,859바이트**의 전수 검사·수정·재검증이 모두 끝났다. `data/audit/completion_summary.initial.json`의 `snapshot_audit_and_repairs_complete=true`, pending/source_errors/unresolved_issues/archive_repair_errors/metadata_problems 모두 비어 있다. 보고서·목록·수정본 검증 결과의 `.initial` 사본을 보존했다. baseline pass1,283 / filtered17, 이미지 검사47,730,549항목(동일 바이트 캐시 재사용 포함), 모든 원본 바이트 SHA256 재계산 완료.
+
+후처리 전체가 정상 종료된 뒤 **watcher가 새 완료 파일33개를 포함한1,333파일 스냅샷으로 이어서 검사 중**이다. 최신 진행은 `data/audit/report.json`, `watch_status.json`; 최초 완료 증거는 `.initial` 파일들이다. supervisor launcher **16756**은 계속 실행 중이고 실제 PID/명령은 `data/state/audit.pid`와 대조한다. collector도 계속 실행 중. 새 대기열까지 모두 끝났다고 말하지 않는다. Windows 로그인 바로가기2개가 새 프로젝트 폴더/숨김 실행/-Follow를 사용하는 것을 재확인했다.
+
+최종 수정본 검증(11:17:30 UTC): GUI38,028쌍/JPEG3,597개/정확중복0/입력49,091과 제외11,063의 수량 대조 및 gzipSHA 확인, 수정ZIP3개/LFS407파일 참조, NPZ215마스크/유효전이2,623,646/문맥42,200, PNG9개/수정환경52파일/빈에셋2개 제외, 공식에셋62개 모두 통과. `data/curated/verification.json` 및 보존본 참조. 데이터 관련 테스트29개는 `scripts/run_audit_tests.py`로 실행하며 `code_tests.json`에 통과 기록. 별도 Python3.11의 LLM14테스트 및 training12테스트 통과, 브라우저3개는 미실행. 원본/게임 코드의 의미적 성공·런타임은 이번 데이터 검사로 보장하지 않는다.
+
+`README.md`를 완료 상태로 갱신했다. 아래 내용은 작업 중 이력이며 최신 상태가 아니다. 다른 작업에서 들어온 training/submission 및 커밋을 보존한다. 이번 턴에서 git commit/push는 하지 않았다.
+
+**10:55 UTC 최신:** baseline1,297/1,300완료, Ninja/Plunder/Fruitbot3개남음. supervisor16756→baseline2408대기 그대로. PC사용중이라 현재약6~10만화면/분/worker. 반드시끝까지확인. 검사중다른작업의커밋(bcb02d0 construct data/809f9d3 training toolkit)이들어와기존스크립트가추적상태로바뀌었으므로그변경을되돌리지말것. 새training테스트가추가되어전체discover를Python3.9로돌리면dataclass(slots)오류: collection/audit29테스트는통과(추가loader변경검사포함), 공식protocol기반테스트는Python3.11사용. LLM14테스트통과. training12통과/브라우저3skip.
+
+새로발견한실제누락: `generalist-gaming-agent/assets/`가없어training score-reader4게임테스트실패. 공식ZIP의assets.sha256와repo해시목록62개가줄바꿈외완전히같음확인. **`restore_official_assets.py`로62파일22,425,119바이트복원,모두고정SHA256대조**했고training12통과로해결. 코드/게임실행안함. `data/audit/official_asset_restore.json`;새pipeline에복원단계추가(현재supervisor는옛코드라이번에는이미수동복원완료). `verify_curated.py`에62공식에셋재검증추가했으므로후처리실행후verification에반영될것.
+
+로더 `curated_data.iter_records`도원본mtime/size/version현재성을다시확인해오래된catalog만으로변경파일을학습하지못하게했다. `test_training_loader_rejects_modified_source`통과. Atari batch1로메모리부담완화. `.initial`보존파일은fsync+atomicreplace하고completion_summary.initial을마지막으로게시한다. 최종README완료상태수정은아직하지않음. README가다른작업에서확장되었으므로해당전수검사문단만수정.
+
+**10:05 UTC 최신:** baseline **1,290/1,300 완료, 10개 Procgen 남음, error0**. 이 턴은 끝내지 않고 전체 baseline 완료까지 계속 확인 중이다. baseline audit launcher2408/actual13352/4workers. 후처리 supervisor **16756**을 `run_audit_pipeline.py --wait-for-pid 2408 --follow`로 숨김 실행했고 `data/state/audit.pid`도16756으로 바꿨다. baseline 종료 후 모든 수정·검증·catalog를 다시 실행하고 watcher로 이어진다. supervisor는 마지막 summarize 추가 전 코드로 시작했지만 watcher의 시작 부분에서 summarize를 실행하므로 initial 최종결과가 생성된다. 중복 시작하지 말 것.
+
+`summarize_audit.py`는 raw issue마다 실제 복구/제외 연결을 확인해 `data/audit/completion_summary.json`을 만든다. 09:42 실행에서 처리누락0, metadata문제0, 수정실패0이었으나 pending이 있어 complete=false. watcher는 baseline 완료 후 snapshot/report/catalog/validation_summary/verification/completion_summary의 **`.initial` 사본**을 보존한 뒤 신규 다운로드를 검사한다. `completion_summary.initial.json`을 마지막에 원자적으로 기록해 power-loss 후 미완료 보존 작업을 재실행한다. 최종 답변은 이 initial 범위(1,300파일279.479GB)와 이후 다운로드 검사를 구분할 것. 현재 README/형식분석은38,028쌍/3,597JPEG/137,528static행동으로 갱신했다. 테스트28개 통과; 그 이후 catalog 단위표기, 요약기, watcher 보존코드 추가(최종 compile/실행 확인 필요). requirements-audit-windows/linux.txt 패키지 버전도 저장.
+
+진행 중 이미지 외 추가 작업은 거의 끝났다. baseline pending0을 기다린 뒤 pipeline 후처리 및 initial 완료보고서 확인, 새 오류 수정, README 상태완료로 갱신, 현재 다운로드/검사 지속 확인 후 사용자에게 정확한 범위를 설명한다. 근거없는 전체대기열 완료나 모든native→GGA변환 완료를 주장하지 않는다. 원본이미지decode는Pillow이며 환경의PNG/JPEG/WebP외 미디어는컨테이너무결성만 검사한다. 게임실행·행동의의미적정답판정은미실행.
 
 **09:36 UTC 최신:** baseline 전수 검사는 여전히 실행 중이며 `data/state/audit.pid` launcher 2408, **4 workers**. 1,283/1,300 완료, Procgen 17개가 남아 있으므로 완료라고 말하지 않는다. 아래 08:36 기록은 과거다. 현재 코드에 `current_result`를 추가해 버전/size/mtime이 바뀐 파일은 기존 결과를 재사용하지 않는다. 기존 실행 워커에는 재시작 후 적용된다. 전체 테스트 28개 통과. PNG 빠른 디코더 실험은 이득이 작아 적용하지 않았고 Pillow 전체 디코딩을 유지한다.
 

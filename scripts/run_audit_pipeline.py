@@ -20,6 +20,7 @@ def main():
         [sys.executable,'scripts/audit_supplement.py'],
         [sys.executable,'scripts/repair_archives.py'],
         [sys.executable,'scripts/repair_png_profiles.py'],
+        [sys.executable,'scripts/restore_official_assets.py'],
         [sys.executable,'scripts/index_miniwob.py'],
         [sys.executable,'scripts/repair_action_coverage.py'],
         ['py','-3.11','scripts/validate_official_actions.py'],

@@ -21,11 +21,15 @@ tests/                     # 인터페이스·수집·브라우저 통합 테스
 =======
 ## 현재 수집 범위
 
-**최신 작업 — 전수 검사·수정 진행 중:** 요청 시점 저장 완료 자료 **1,300파일 / 279.479 GB**를 고정해 전체 바이트·레코드·이미지를 검사하고 있다. 진행과 잔여량은 `data/audit/report.json`을 따른다. Git LFS 누락 **407개 파일 참조** 및 파일명 오류를 복구한 ZIP 3개는 `data/curated/github/`에 저장했다. 성공 GUI 후보 49,091개는 전체 이미지 디코딩·공식 정적 행동 검사·JPEG 변환·정확 중복 제거 후 **38,028개**로 정제해 `data/curated/miniwob/records.jsonl.gz`에 저장했다. 원본 해상도를 유지한 JPEG는 3,597개다. 수정본 전체는 `data/curated/verification.json`에서 재검증했다.
+**최초 전수 검사·수정 완료(2026-12-07 20:17 KST):** 요청 시점 저장 완료 자료 **1,300파일 / 279.479 GB**의 전체 해시·구조화된 학습 레코드·학습 이미지를 검사하고 수정본을 재검증했다. 이미지 검사 항목은 **47,730,549개**이며 동일 바이트 캐시 재사용을 포함한다. 파일 판독 오류·미처리 문제·수정 실패는 0개다. 완료 증거는 `data/audit/completion_summary.initial.json`, 당시 목록은 `data/audit/catalog.initial.jsonl`에 보존했다. 이후 완료된 다운로드는 별도 묶음으로 자동 검사 중이며 현재 진행은 `data/audit/report.json`과 `watch_status.json`을 따른다.
+
+Git LFS 누락 **407개 파일 참조** 및 파일명 오류를 복구한 ZIP 3개는 `data/curated/github/`에 저장했다. 성공 GUI 후보 49,091개는 전체 이미지 디코딩·공식 정적 행동 검사·JPEG 변환·정확 중복 제거 후 **38,028개**로 정제해 `data/curated/miniwob/records.jsonl.gz`에 저장했다. 원본 해상도를 유지한 JPEG는 3,597개다. 수정본 전체의 해시·개수·원본 행동 대응·중복 부재를 재검증했다. 데이터 검사·수정·다운로드 복구 테스트 29개도 통과했다(`data/audit/code_tests.json`).
 
 GameZone PNG 9개는 iCCP 색상 프로필 체크섬만 복구하고 픽셀·프로필 내용의 동일성을 확인했다. `data/curated/environments/`에 관련 게임 2개의 수정 환경을 만들었다. 비어 있는 이미지 2개가 필요한 환경은 제외했다. BabyAI 빈 에피소드 5,360개는 행별 제외 목록에 기록했다. 복원 근거가 없는 화면·좌표·행동을 추정해 채우지 않는다.
 
-학습 자료는 원본 대신 `data/curated/catalog.jsonl` 및 `scripts/curated_data.py`로 선택한다. 미검증 파일·오류 행은 제외하고 원래 split을 보존한다. Small Worlds 종료·경계 문맥 42,200프레임은 그대로 보존하면서 행동 학습 대상에서만 mask로 제외했다. 유효한 원본 전이는 2,623,646개다. 전체 전수 작업이 끝나기 전 완료로 간주하지 않는다. Windows 로그인 시 `GGA Data Audit.lnk`로 검사·수정도 이어간다. 이후 완료되는 다운로드도 `watch_audit.py`가 추가 검사한다. 아래 6차 수집 수치는 당시 이력이다.
+학습 코드에서 누락된 공식 에셋 **62개**도 검증된 ZIP에서 `generalist-gaming-agent/assets/`로 복원해 고정 SHA256과 대조했다. 결과는 `data/audit/official_asset_restore.json`에 있다. 실제 브라우저 게임 실행·보상/성공 판정의 의미적 정확성은 이번 데이터 검사의 범위에 포함하지 않는다. 외부 원본은 각자의 native 형식으로 검증했으며 모두 GGA 행동으로 변환했다는 의미가 아니다.
+
+학습 자료는 원본 대신 `data/curated/catalog.jsonl` 및 `scripts/curated_data.py`로 선택한다. 미검증 파일·오류 행은 제외하고 원래 split을 보존한다. 로더는 검사 이후 변경된 원본도 거부한다. Small Worlds 종료·경계 문맥 42,200프레임은 그대로 보존하면서 행동 학습 대상에서만 mask로 제외했다. 유효한 원본 전이는 2,623,646개다. Windows 로그인 시 `GGA Data Audit.lnk`로 검사·수정도 이어간다. 이후 완료되는 다운로드도 `watch_audit.py`가 추가 검사한다. 최초 스냅샷 완료와 전체 다운로드 대기열 완료는 다르다. 아래 6차 수집 수치는 당시 이력이다.
 
 **6차 확대가 최신(2026-12-07):** 공식 ZIP 725개 항목과 API **1.3**을 직접 검사했다. 공개 게임은 4개이며, 대량 정답 행동 파일 대신 게임 실행 환경과 도구 인터페이스를 제공한다. 실제 인자·시간·해상도 차이와 자료별 적합성은 [형식 분석](research/GGA_FORMAT_ANALYSIS.md)에 정리했다.
 
@@ -265,8 +269,11 @@ Kaggle 제출 시 `submission/agent.py`, `submission/llm_interface.py` 두 파�
 저장소 루트에서 모델이나 GPU 없이 인터페이스 테스트를 실행할 수 있습니다.
 
 ```powershell
-uv run python -m unittest discover -s tests -v
+uv run python -m unittest discover -s tests -p test_llm_interface.py -v
+uv run python -m unittest discover -s tests -p test_training.py -v
 ```
+
+데이터 수집·전수 검사·수정 테스트는 설치된 감사 전용 환경에서 `.venv\Scripts\python.exe scripts\run_audit_tests.py`로 실행합니다. 해당 환경은 Python 3.9이고 공식 게임 코드는 Python 3.11 이상을 요구하므로 테스트 실행 환경을 구분합니다.
 
 실제 Chromium 통합 테스트는 `GGA_RUN_BROWSER_TESTS=1`로 활성화합니다.
 

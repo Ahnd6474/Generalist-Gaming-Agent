@@ -4,6 +4,7 @@ Initial snapshot remains archived. New files never enter the curated catalog
 until exhaustive checks finish. User STOP is sticky across login restarts.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -11,20 +12,26 @@ import time
 from collect import DATA,ROOT,connect,atomic_json,stamp
 from audit_all import snapshot,current_result
 
+def durable_copy(source,dest):
+    temporary=dest.with_suffix(dest.suffix+'.part')
+    with source.open('rb') as src,temporary.open('wb') as out:
+        shutil.copyfileobj(src,out);out.flush();os.fsync(out.fileno())
+    temporary.replace(dest)
+
 def main():
     audit=DATA/'audit';initial=audit/'snapshot.initial.json'
     if not (audit/'completion_summary.initial.json').exists():
         subprocess.run([sys.executable,'scripts/summarize_audit.py'],cwd=ROOT,check=True)
         summary=json.loads((audit/'completion_summary.json').read_text(encoding='utf-8'))
         if not summary['snapshot_audit_and_repairs_complete']:raise ValueError('Initial full audit/repair stages are incomplete')
-        shutil.copy2(DATA/'curated/catalog.jsonl',audit/'catalog.initial.jsonl')
-        shutil.copy2(DATA/'curated/validation_summary.json',audit/'validation_summary.initial.json')
-        shutil.copy2(DATA/'curated/verification.json',audit/'verification.initial.json')
-        shutil.copy2(audit/'snapshot.json',initial)
-        shutil.copy2(audit/'report.json',audit/'report.initial.json')
+        durable_copy(DATA/'curated/catalog.jsonl',audit/'catalog.initial.jsonl')
+        durable_copy(DATA/'curated/validation_summary.json',audit/'validation_summary.initial.json')
+        durable_copy(DATA/'curated/verification.json',audit/'verification.initial.json')
+        durable_copy(audit/'snapshot.json',initial)
+        durable_copy(audit/'report.json',audit/'report.initial.json')
         atomic_json(audit/'completion_summary.initial.json',summary)
-    if not initial.exists() and (audit/'snapshot.json').exists():shutil.copy2(audit/'snapshot.json',initial)
-    if not (audit/'report.initial.json').exists() and (audit/'report.json').exists():shutil.copy2(audit/'report.json',audit/'report.initial.json')
+    if not initial.exists() and (audit/'snapshot.json').exists():durable_copy(audit/'snapshot.json',initial)
+    if not (audit/'report.initial.json').exists() and (audit/'report.json').exists():durable_copy(audit/'report.json',audit/'report.initial.json')
     while not (audit/'STOP').exists():
         rows=snapshot();new=[r for r in rows if current_result(r) is None]
         c=connect();pending=c.execute("SELECT COUNT(*) FROM files WHERE status!='complete'").fetchone()[0];c.close()

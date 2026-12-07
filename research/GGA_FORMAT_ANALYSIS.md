@@ -81,3 +81,11 @@ Procgen은 기존 34개를 모두 유지하고 bossfight/caveflyer의 train shar
 `python scripts/index_miniwob.py`는 완료 tar만 읽고 샤드별 SQLite 트랜잭션으로 저장해 중단 후 다시 실행하면 이어간다. 이후 공식 검증을 다시 실행한다. `.venv/Scripts/python.exe scripts/report_expansion6.py`는 이전 5,244개 ID 보존, 이전 완료 1,258파일의 manifest 해시와 실제 크기 보존, 신규 파일·용량·Parquet 구조를 집계한다. 기존 데이터 전체를 재해시한 검사는 아니다. 복구·선택·좌표 테스트 15개 통과.
 
 현재 수집 설정은 상한 495 GB / 최소 여유 50 GB / 동시 4개다. 대기열 완료 뒤 예상 여유는 약 55 GB이므로 무제한 추가하지 않는다. 다운로드·체크포인트는 모두 지정 프로젝트 아래 저장하며, Windows 로그인 시 기존 이어받기 바로가기가 재개한다. 컴퓨터가 꺼진 동안 실행되지는 않는다. 백업은 `data/state/backups/before_expansion6_20261207_164659/`에 있다.
+
+## 전수 검사·수정 완료 기록
+
+2026-12-07 20:17 KST, 최초 스냅샷 **1,300파일 / 279,478,829,859바이트**의 전체 해시·학습 레코드·학습 이미지 검사가 끝났다. 이미지 검사 항목47,730,549개는 동일 바이트 캐시 재사용을 포함하며 고유 이미지 수가 아니다. 판독 오류·미처리 문제·수정 실패는0개다. `data/audit/completion_summary.initial.json`과 `catalog.initial.jsonl`에 당시 범위를 보존했고, 이후 다운로드된 파일은 별도로 계속 검사한다.
+
+원본은 보존했다. Git LFS407개 파일 참조를 복구하고 Windows에서 사용할 수 없는 파일명1개를 고친 ZIP3개를 만들었다. GameZone PNG9개는 유효한 색상 프로필 내용과 픽셀을 그대로 유지하면서 iCCP CRC만 복구했다. 내용이 없는 PNG2개가 필요한 환경은 제외했다. BabyAI 빈 에피소드5,360개 및 MiniWoB의 화면 누락·정렬 불명·실행 오류는 학습 제외 규칙으로 처리했다. Small Worlds의 종료/경계 문맥42,200프레임은 보존하면서 행동 타깃에서만 제외해 유효 전이2,623,646개를 제공한다.
+
+GUI 정제본38,028쌍/JPEG3,597개, 수정 ZIP·LFS 파일,215개 전이 마스크, 복구 PNG·수정 환경, 공식 ZIP에서 복원한 에셋62개를 다시 검사했다. 데이터 파이프라인 테스트29개도 통과했다. 상세 증거는 `data/audit/verification.initial.json`과 `code_tests.json`에 있다. native 데이터의 구조 검증과 공식 GGA 행동의 schema/static 검증을 구분하며, 실제 게임 실행·held-state·시간 정합성·보상이나 성공 라벨의 의미적 정확성까지 보장하지 않는다.
