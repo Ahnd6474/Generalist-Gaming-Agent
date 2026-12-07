@@ -7,7 +7,6 @@ LLM/VLM 행동 인터페이스, 공개 게임 4개의 로컬 점수 판독기, �
 
 ## 폴더 구성
 
-<<<<<<< Updated upstream
 ```text
 external_games/             # 외부에서 모은 게임 원본·웹 빌드·출처·판독기
 generalist-gaming-agent/    # 공식 대회 데이터와 실행 코드
@@ -18,7 +17,10 @@ data/trajectories/          # 수집한 화면·행동·보상 데이터 (자동
 examples/tiny_runner/      # 외부 게임 등록을 검증하는 작은 예제
 docs/training.md           # 학습 기반 상세 사용법
 tests/                     # 인터페이스·수집·브라우저 통합 테스트
-=======
+```
+
+GitHub에는 코드·설정·문서를 저장합니다. `data/`, `generalist-gaming-agent/assets/`, 가상환경은 `.gitignore`에 따라 로컬에만 저장되므로 일반 `git diff`나 변경 목록에 나타나지 않습니다. 제외된 항목은 `git status --ignored --short`, 특정 파일의 제외 이유는 `git check-ignore -v <경로>`로 확인할 수 있습니다. 저장소를 clone하는 것만으로 수집 데이터가 함께 내려오지는 않습니다.
+
 ## 현재 수집 범위
 
 **최초 전수 검사·수정 완료(2026-12-07 20:17 KST):** 요청 시점 저장 완료 자료 **1,300파일 / 279.479 GB**의 전체 해시·구조화된 학습 레코드·학습 이미지를 검사하고 수정본을 재검증했다. 이미지 검사 항목은 **47,730,549개**이며 동일 바이트 캐시 재사용을 포함한다. 파일 판독 오류·미처리 문제·수정 실패는 0개다. 완료 증거는 `data/audit/completion_summary.initial.json`, 당시 목록은 `data/audit/catalog.initial.jsonl`에 보존했다. 이후 완료된 다운로드는 별도 묶음으로 자동 검사 중이며 현재 진행은 `data/audit/report.json`과 `watch_status.json`을 따른다.
@@ -100,7 +102,6 @@ python .\scripts\collect.py retry
 
 # 다운로드한 게임 소스 인덱스 갱신
 python .\scripts\inventory.py
->>>>>>> Stashed changes
 ```
 
 공식 대회 파일은 그대로 두고 `submission/`, `training/`에서 구현합니다.

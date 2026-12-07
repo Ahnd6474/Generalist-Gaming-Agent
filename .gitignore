@@ -1,13 +1,10 @@
 __pycache__/
 *.py[cod]
 .venv/
-<<<<<<< Updated upstream
 runs/
 .tools/
 data/
-=======
 .venv-audit-linux/
->>>>>>> Stashed changes
 *.log
 *.egg-info/
 .pytest_cache/
