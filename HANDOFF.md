@@ -1,0 +1,121 @@
+# 재시작 시 작업 인계
+
+## 진행 중: 전수 검사와 수정 (2026-12-07, 사용자 명시 요청)
+
+**09:36 UTC 최신:** baseline 전수 검사는 여전히 실행 중이며 `data/state/audit.pid` launcher 2408, **4 workers**. 1,283/1,300 완료, Procgen 17개가 남아 있으므로 완료라고 말하지 않는다. 아래 08:36 기록은 과거다. 현재 코드에 `current_result`를 추가해 버전/size/mtime이 바뀐 파일은 기존 결과를 재사용하지 않는다. 기존 실행 워커에는 재시작 후 적용된다. 전체 테스트 28개 통과. PNG 빠른 디코더 실험은 이득이 작아 적용하지 않았고 Pillow 전체 디코딩을 유지한다.
+
+최신 수정 수치: 공식 schema + static 검증 137,528행동, 성공 후보49,091, 정확중복11,063제외 후 **38,028쌍 / JPEG3,597개**. 오른쪽 클릭/단일 키956개 매핑 추가. Git LFS407파일 참조/수정ZIP3개. GameZone의 PNG9개 iCCP CRC만 복구(픽셀/프로필 불변, OpenCV 원본↔Pillow 수정 픽셀 동일), 수정 환경2개/52파일 materialize, 빈PNG2개 관련 환경 제외. `repair_png_profiles.py`, `data/audit/png_profile_repairs.json`. `verify_curated.py`로 모든 정제본/원본 대응/NPZ215마스크까지 재검증 완료. 유효SmallWorlds전이2,623,646,문맥42,200. `verify_metadata.py` 최신 실행은 SmallWorlds215/mini12tar90,066episodes/CoinRun1file 모두 문제0.
+
+baseline 완료 후 반드시 supplement → metadata → catalog 갱신하고 최종 수치 확인. `watch_audit.py`는 아직 실행하지 않았다. baseline snapshot/report를 initial로 보존한 뒤 watcher 숨김 실행하여 baseline 이후 완료된 다운로드도 검증할 것. 로그인 바로가기는 이미 `Start-Audit.ps1 -Follow`. watcher는 매30초 완료파일 추가 확인, 새 파일 검증→보조검사→metadata→catalog. `audit_all` 오류 시 exit1, metadata 문제 시 exit1 처리 추가. 원본은 수정하지 않는다. Windows 원자적 JSON은 고유tmp+fsync+replace재시도 적용. 현재 수집기는 계속 실행 중이며 최신상태는 파일에서 확인할 것.
+
+**08:36 UTC 갱신:** 대형 Atari 에피소드에서 6-worker 메모리 과다 사용을 확인해 **2 workers로 재개**했다. 파일 체크포인트는 보존했다. Atari 이미지는 에피소드 전체를 Python list/bytes로 복제하지 않고 Arrow scalar에서 하나씩 읽도록 바꿨고, 파일 종료 후 Arrow 메모리를 반환한다. pipeline 기본도 2 workers. 현재 PID는 다시 읽을 것(마지막 launcher 8640). 1,091/1,300파일 완료 시점에 원본 오류 0, filtered 8. 검증은 계속 진행 중. 아래 6 workers 언급은 이전 상태다. 테스트는 23개 통과. `verify_curated.py`로 38,014후보/3,590JPEG/3수정ZIP/407LFS 객체를 모두 재검증 완료했다.
+
+현재 요청은 **"그래 전수 검증해 줘, 잘못된 건 올바르게 수정까지 해"**이다. 표본 검사만으로 끝내지 않는다. `data/audit/snapshot.json`에 요청 시점 완료 자료 **1,300파일 / 279,478,829,859바이트(공식 ZIP 포함)**를 고정했다. 이 스냅샷은 전체 대기열과 다르다. `data/audit/report.json`의 pending=0을 확인하기 전 전수 완료라고 말하지 않는다. 수집기는 별도로 계속 실행 중이라 이후 완료된 파일은 `--refresh`로 추가 검사할 수 있다.
+
+`scripts/audit_all.py`를 숨김 백그라운드 **6 workers**로 실행 중. PID는 `data/state/audit.pid`(venv launcher와 실제 자식 Python 구분), stdout/stderr는 `data/state/audit.*.log`, 활성 파일은 `data/audit/active/*.json`. 2 workers로 시작했다가 파일별 체크포인트를 보존한 채 6개로 재시작했다. 모든 파일 SHA256 재계산, 모든 Parquet/Arrow 레코드, NPZ 전체 RGB 바이트/배열, tar 전체 멤버/PNG decode, ZIP CRC/이미지, JSON/JSONL 전체 구문을 검사한다. 원본 게임 코드는 실행하지 않는다. 이미지 캐시는 동일 바이트 재디코딩만 생략한다. 파일 단위 중단 재개이며 미완료 파일은 다시 검사한다.
+
+**이미 수정 완료:** GitHub 256 ZIP의 LFS 참조를 추가 전수 검사해 kenamick/game-off-2017 49개 + Lunavael-Studios/IONFALL 358개 **총 407 LFS 객체**를 고정 커밋 URL/원본 SHA256/크기로 복구했다. Rayne/js13k-lost-robot의 Windows 불가 콜론 파일명 1개도 수정. 원본 유지, `data/curated/github/`에 수정 ZIP 3개, 전체 CRC 통과. `data/audit/archive_repairs.json`에 매핑/해시, 오류 없음. 실행 스크립트 `scripts/repair_archives.py`.
+
+MiniWoB 공식 검증은 이제 `protocol.validate`의 **schema + Inputs.check_static**까지 수행했다. pinned inputs.py SHA256 `dbb7b98e59107dab2b88866ba908f5c2c373f569f868af665c114da1ada85db2`. 136,572 후보 전부 통과, 잘못된 입력 경계 사례 10개 거절. 실제 브라우저/유지 상태 검증은 아니다. `scripts/curate_miniwob.py`가 성공 후보 49,075개 전부를 점검해 정확중복 **11,061개 제외 / 38,014개 유지 / 이미지 실패 0**. 원본 PNG 3,590개를 RGB JPEG 품질95/원래 해상도로 변환하고 재디코딩, `data/curated/miniwob/records.jsonl.gz`, `validation.json`, `excluded.jsonl.gz` 생성 완료. 중복 키는 PNG SHA + task + goal + mapped action. source_defined split 유지하며 공식 시연으로 표시하지 않는다.
+
+Small Worlds action=255는 오류가 아닌 terminal sentinel: 원본 보존, `data/audit/masks/<file-id>.npz`에 valid_transition mask로 terminal/cross-episode 구간 제외. BabyAI pickup-dist에서 빈 에피소드 5,360개 발견해 overlay에서 제외했다. 초기 워커는 trajectory_length_mismatch로 기록했으므로 **audit 완료 후 `scripts/audit_supplement.py`를 실행**해 전 필드 길이0인 경우 empty_episode로 정확히 분류한다. 이 스크립트는 Captions 전체 텍스트 필드/SFT assistant target도 추가 검사하고 report를 갱신한다.
+
+CoinRun ArrayRecord는 Windows 패키지 미지원으로 기존 Ubuntu WSL 사용. 프로젝트 안 `.venv-audit-linux`에 array-record0.10.0, numpy2.5.5 설치. `audit_arrayrecord.py`는 허용한 NumPy 데이터 생성자만 복원하는 제한 unpickler 사용(임의 코드 실행 금지). 실제 첫 파일 100에피소드/14,493프레임 전수 검사 통과. Windows `.venv`에는 Pillow11.3.0/msgpack1.1.2 추가. 데이터/가상환경 gitignore 유지.
+
+`scripts/curated_data.py`는 행별 수정/제외 overlay를 실제 적용하는 로더이며, 미검증/error 파일 및 요청 split과 다른 파일은 거부한다. `scripts/build_audit_catalog.py`는 `data/curated/catalog.jsonl` 및 validation_summary.json 작성. 같은 파일 SHA가 train/eval에 중복되면 eval 쪽 우선 보존, train 복제 제외. 중복 검사 범위는 전체 파일 동일성 및 MiniWoB 후보 동일성이지 모든 소스의 의미적/근사 중복이 아니다. 다른 소스 정수 행동을 GGA 키보드로 임의 매핑하지 않는다. native 형식 검증을 GGA 호환 완료로 표현하지 않는다.
+
+남은 일: (1) snapshot 전수 작업 종료를 계속 확인, 오류가 있으면 실제 원인을 보고 수정/재검사 (2) audit_supplement 실행 (3) build_audit_catalog 재실행 (4) 수정본/로더/내보낸 모든 레코드 검증과 최종 보고. 최근 테스트 22개 통과. 추가 코드 변경 후 관련 테스트만 재실행. 원본 삭제 금지, 별도 normalized/overlay 사용. `data/state/backups/before_full_audit/`에 manifest/이전 MiniWoB DB 백업.
+
+Windows 로그인 `GGA Data Audit.lnk` → `Start-Audit.ps1` → `run_audit_pipeline.py`로 이어서 검사/수정. 현재는 개별 audit 프로세스가 돌고 있으므로 중복 실행하지 않는다. pipeline은 audit → supplement → archive repair → official static validation → MiniWoB curation → catalog 순서다. 최신 상태/숫자는 파일에서 읽는다. 아직 전수 작업은 완료되지 않았다.
+
+## 최신: 6차 확대와 공식 원본 검사 (2026-12-07)
+
+사용자가 공식 ZIP을 `data/official/generalist-gaming-agent.zip`에 넣었다. 인증 요청을 반복하지 않는다. 원본 371,519,427바이트 / 725 ZIP 항목, 전체 CRC 통과, API 1.3, 공개 게임 4개 확인. SHA256 `4389ccac9f11cadcd38c4a4cfd1fd742e86c602c0cd0381c607087a9e32301bb`. 자세한 인자/시간/화면 규약은 `research/GGA_FORMAT_ANALYSIS.md`.
+
+현재 config: **495 GB / 최소 여유 50 GB / workers 4**, 총 **5,284파일 / 489,977,862,940바이트**, GitHub 256 + HF 12. 아래의 이전 설정은 과거 기록이다. 6차 추가는 40파일 / 26,664,749,989바이트: gavinlaw/miniwob-qwen3vl4b-rollouts 36파일 8,377,630,500바이트와 saital/browser-agent-phase1-sft-action-only 2파일 14,234,795바이트 저장 완료, Procgen bossfight/caveflyer train-00002 2파일 18,272,884,694바이트 수집 중. 최신 상태를 조회해 수치를 갱신한다. 기존 Procgen 34파일은 patterns 목록으로 모두 유지했다.
+
+MiniWoB 전체 12tar 인덱스 `data/processed/miniwob/index.sqlite3`: 130과제, 90,066에피소드, 453,134행동. 원본 스크린샷 누락 248,886행동, 정렬 미검증 26,719행동, 실행 오류 1,566행동 등을 보존/분리한다. 공식 스키마 통과 클릭·이동 136,572개, 이 중 성공 에피소드 후보 49,075개. `successful_schema_candidates` SQLite view와 동일 이름 JSONL.gz가 있고 tar 내부 이미지 경로/해시를 참조한다. PNG 헤더만 확인, 전체 이미지 디코딩·실제 게임 실행·시각 중복 제거·학습 split 생성은 미수행. provider success 및 source_defined split 유지. 성공과 공식 게임 호환을 혼동하지 않는다.
+
+`python scripts/index_miniwob.py`는 샤드별 트랜잭션과 SHA로 이어서 인덱싱한다. 일부 goal은 dict라 JSON 텍스트로 보존한다. tar member 사전을 먼저 만들어 이미지 조회의 O(n²) 병목을 피했다. 다음 `py -3.11 scripts/validate_official_actions.py`로 해시를 고정한 검토 완료 protocol/lockstep만 로드하여 공식 check_action과 후보 내보내기를 재실행한다. 공식 dataclass(slots=True) 때문에 Python 3.10+가 필요하다. 게임·브라우저 입력·서버는 실행하지 않는다. check_action은 schema 검사이며 Inputs.check_static/runtime 검증과 다르다. 순서대로 실행한 뒤 `.venv/Scripts/python.exe scripts/report_expansion6.py`로 집계한다.
+
+원본 정적 검사: `python scripts/inspect_official.py`, 도구 스키마 `data/state/official_tools_schema.json`, 후보 검증 `official_action_validation.json`, 전체 집계 `expansion6_report.json`. 15개 복구/선택/좌표 테스트 통과. 이전 5,244개 ID 및 이전 완료 1,258파일 manifest 해시/실물 크기 보존 확인(전체 재해시 아님). 백업 `data/state/backups/before_expansion6_20261207_164659`.
+
+수집기 PID는 `launcher.pid`에서 확인하고 실제 command line과 대조한다. 숨김 백그라운드와 LG 로그인 바로가기의 자동 재개를 유지했다. 모든 명령은 새 프로젝트 루트를 workdir로 지정한다. 예측 잔여 여유 약 55 GB이므로 다음 대규모 확대 전 남은 전체 대기열을 포함해 디스크 공간을 계산한다.
+
+## 이후 작업 폴더 지정 (사용자 지시)
+
+모든 후속 프로젝트 작업은 `D:\files\github\Generalist-Gaming-Agent`에서 수행한다. `AGENTS.md`에 명시했고 이전 폴더에는 초기 cwd가 남아 있는 채팅을 위한 경로 안내용 `AGENTS.md`만 두었다. 각 shell 호출에 새 경로를 workdir로 명시한다. 앱 프로젝트 등록은 아직 이전 경로를 가리키며 앱 화면 캡처가 두 번 시간 초과되어 이번 설정 변경에서 UI 연결까지 갱신하지는 못했다. 프로젝트 파일·수집기·자동 로그인 재개는 새 경로를 사용한다.
+
+## 프로젝트 이동 (2026-12-07)
+
+현재 프로젝트 루트는 **`D:\files\github\Generalist-Gaming-Agent`**다. 이전 `gaimu_agento`의 모든 파일을 같은 드라이브 안에서 이동했으며 이동 직후 **5,322개 파일 / 228,814,211,692바이트**의 경로와 크기가 모두 일치함을 확인했다(전체 재해시는 아님). 이동 목록은 `data/state/relocation_inventory.json`. 대상 저장소의 기존 `.git`과 LICENSE는 유지했고 기존 README는 `README.repository-original.md`에 보존했다.
+
+Windows 로그인 바로가기, 가상환경 활성화/실행 스크립트, 백업 위치 포인터, 게임 소스 인덱스 경로를 갱신했다. 과거 보고서/로그 안의 이전 경로는 역사적 기록이며 실제 파일은 현재 루트 아래 같은 상대 경로에 있다. 수집기를 정지한 뒤 이동했으므로 `.part`와 SQLite 상태가 함께 보존된다. 이후 작업과 명령은 반드시 현재 루트에서 수행한다.
+
+## 다섯 번째 확장: 현재 상태 (2026-12-07)
+
+5차 완료 확인(06:42 UTC): 신규 GitHub **183 ZIP**과 ARACHNID **6파일**, 총 **189파일 / 114,739,616바이트 전부 저장 완료**. 전체 대기열 확정 크기 **463,313,112,951바이트**. 기존 완료 970파일의 manifest 해시와 파일 크기 보존 확인. ARACHNID **2,831행 전부 파싱**, 정확히 동일한 행 중복 없음, 상태/다음 상태 JSON·유한 보상·종료 bool 검증. 실제 action 값은 down/left/none/right/up, terminal 1개. 원본 제공자의 인간 플레이 주장은 별도 검증하지 않았다. 게임 소스 인덱스 **2,309후보 / 2,119고유 파일 해시**이며 실제 게임 개수가 아니다. 신규 183 ZIP의 커밋·MIT·완료 상태도 선정 목록과 대조 완료. 06:42:45 UTC 기준 기존 전송 오류의 재시도 상태도 해소됐고 수집기 running, 동시 4파일 유지. 로그인 자동 재개 바로가기 존재 및 STOP 없음 확인.
+
+사용자의 "더더" 요청으로 MIT 라이선스를 검증한 GitHub 게임 저장소 **183개**와 `webxos/arachnid_RL` **6파일**을 추가했다. 총 **5,244파일 / GitHub 256개 저장소 + HF 10개 데이터셋**. 아래 1~4차 수치는 과거 이력이다. 상한 465 GB, 최소 여유 80 GB, 동시 4개 유지. 새 저장소 후보 185개 중 2개는 예상 MIT 원문을 확인하지 못해 제외했다. 목록/사유는 `research/expansion5_verified.json`.
+
+ARACHNID는 제공자가 인간 플레이에서 수집했다고 설명한 상태·행동·보상·다음 상태·종료 신호 JSONL이다. 이미지 시연이 아니며 `human_reported_symbolic_game_transitions`로 분류한다. 6파일은 train.jsonl, 게임 HTML, README, LICENSE 및 메타데이터 2개. 중복 형식 CSV는 제외했다. 게임 HTML과 다운로드한 코드의 실행은 하지 않는다. `data/train.jsonl`처럼 파일명에 하이픈이 없는 split도 보존하도록 infer_split을 수정했고 기존 12개 복구/선택 테스트 통과.
+
+백업 위치는 `data/state/expansion5_backup.txt`에 저장. SQLite online backup 사용. `python scripts/report_expansion5.py`는 기존 ID/완료 파일 보존, 새 다운로드 수, 디스크 예상 여유, ARACHNID JSONL 전체 구조 검사를 수행하고 `data/state/expansion5_report.json`에 저장한다. 진행 수치는 `status.json`에서 확인. 전체 용량은 신규 ZIP 완료 후 확정한다. GitHub ZIP은 환경 코드이며 시연 데이터로 세지 않는다. 실행 가능 여부 미검증.
+
+다운로더는 숨김 백그라운드에서 기존 대기열과 새 자료를 이어받는다. 로그인 자동 재개 유지. PID는 `launcher.pid`; STOP은 사용자 중단 요청 시 유지한다. 코드 소스 중복 후보는 `python scripts/inventory.py`로 인덱스화하며 후보 수를 실제 게임 수로 표현하지 않는다.
+
+## 네 번째 확장: 현재 상태 (2026-12-07)
+
+4차 최종 확인(06:00 UTC): 신규 GitHub 48 ZIP + BabyAI 326 Parquet **총 374파일 모두 다운로드 완료**, 추가 2,426,615,078바이트. BabyAI 전체 footer와 행동 배열 길이 집계 결과 **3,720,000 에피소드 행 / 122,924,780 행동 단계**이며 중복 제거 전 원본 기록 수다. 39종 과제 모두 최대 4에피소드의 지시문·관측·행동·보상 길이 표본 검사 통과. 결과 `data/state/babyai_validation.json`. 원본 SHA256 대조는 다운로더가 수행했다. 게임 코드 인덱스는 1,933후보/1,747고유 소스 해시(게임 개수 아님). 전체 수집기는 오류 없이 기존 대기열을 계속 처리 중이다.
+
+사용자의 "더 수집해 더" 요청으로 BabyAI 39종 과제의 train 326파일(2,391,725,839바이트)과 MIT 라이선스를 검증한 GitHub 저장소 48개를 추가했다. 현재 총 5,055파일 / 463.198 GB, GitHub 73개 + HF 9개. 아래 1~3차 기록의 용량과 저장소 수는 과거 이력이다. 상한 465 GB, 여유 80 GB 유지. 기존 대기열까지 고려한 추가 가능 공간이 약 4 GB뿐이라 작은 게임 환경과 BabyAI를 우선 선정했다.
+
+BabyAI는 이미지가 아니라 지시문, 상징 관측, 이산 행동, 보상이며 `expert_symbolic_instruction_action_trajectories`로 구별한다. JAT config는 patterns로 Atari/BabyAI train만 선택한다. 기존 Atari 152파일이 모두 유지됨을 확인했다. 기존 완료 562파일의 manifest SHA256과 실물 크기 보존 확인(전체 파일 재해시는 아님). `data/state/backups/before_expansion4_20261207_145039`에 SQLite online backup과 이전 설정 보관.
+
+GitHub 신규 48개 ZIP은 모두 다운로드 완료했다. 검증 정보는 `research/expansion4_verified.json`, 각 소스 라이선스와 고정 커밋은 provenance에 저장. 검증된 revision을 config에서 지정할 수 있게 했고 40자리 Git SHA만 허용한다. `purpose_by_prefix`로 혼합 데이터셋의 도메인 용도를 분리한다. 12개 기존 복구/선택 테스트 통과, 실제 pinned JAT tree로 선택 확대가 추가적이며 test를 포함하지 않는지 확인했다.
+
+`python scripts/report_expansion4.py`는 당시 보존·용량 현황을 갱신하고 `.venv/Scripts/python.exe scripts/inspect_babyai.py`는 완료 BabyAI 파일의 footer 및 과제당 최대 4에피소드를 검사한다. 해시는 다운로더에서 원본 SHA256과 대조하며 표본 검사기는 manifest 결과를 확인한다. `python scripts/inventory.py`로 코드 후보 인덱스를 갱신한다. 후보 파일 수는 게임 수가 아니며 게임 실행은 미검증. 다운로드 데이터의 코드를 실행하지 않았다.
+
+수집기는 숨김 백그라운드 실행 중이고 로그인 자동 재개 바로가기 유지. 최신 PID/status는 `data/state/launcher.pid`, `status.json` 확인. 사용자 수동 중단 요청은 존중한다.
+
+## 최신 상태: 3차 추가 수집 (2026-12-07)
+
+사용자가 다시 "더 많은 데이터를 수집해 줘"라고 요청해 총 **4,681파일 / 약 460 GB**, GitHub **25개 저장소** + Hugging Face **9개 데이터셋**으로 확장했다. 상한 **465 GB**, 최소 디스크 여유 **80 GB**, 동시 다운로드 **4개**. 아래 1·2차 기록의 380 GB/17개 저장소 수치는 이력이며 현재 설정은 `config/sources.json`이다.
+
+이번 추가: GameplayCaptions 66.66 GB(화면·모델 생성 설명, 원본 validation split 유지), Gameplay_Images 2.69 GB(10개 게임 이미지 분류), Gameplay-Walkthrough-QA train 0.85 GB(bad_jsons 제외, 영상 자체 미다운로드), competitive-game-dataset 7.54 GB(체스/커넥트포/틱택토의 텍스트 행동·평가), playable-05 약 3.3 MB(게임 코드 예제). 모두 기존 화면-행동 시연과 `purpose`를 구분한다.
+
+GitHub 추가 8개: sausi-7/games, mashukui/web-games, Rysm/html-minigames, lemonade-sdk/playable-data, iamkun/tower_game, dmcinnes/HTML5-Asteroids, lance-ying/aigamestore, kunjgit/GameZone. 라이선스 원문과 리비전 보존. 개별 ZIP 다운로드 제한은 3 GB로 올렸고, 전체 용량 예약에도 같은 값을 적용한다. GameZone은 큰 저장소라 다운로드/ZIP 검사에 시간이 걸린다.
+
+12개 복구·선택 테스트 통과. HF의 한 항목 라이선스 리스트를 처리하되 복수 라이선스는 자동 승인하지 않는다. 새 파일의 validation/test split을 파일명에서도 인식해 보존한다. `data/state/backups/before_expansion3_20261207_143915/`에 확대 전 DB와 설정 백업. 보존 검증은 `data/state/expansion3_report.json`.
+
+새 보조 데이터 표본 검사: `.venv/Scripts/python.exe scripts/inspect_expansion.py`. 결과는 `data/state/expansion3_sample_validation.json`. JSONL 222행 전체 구문 확인, 다른 형식은 첫 완료 샤드의 스키마와 최대 4행 표본 검사다. 코드 데이터는 실행하지 않는다. 이미지 중복 제거/모델 품질 필터링/학습 형식 변환은 미수행.
+
+기존 Procgen miner 3.19 GB 샤드 다운로드 및 원본 SHA256 검증, 실제 8행 내용 검증도 이번 턴에 완료했다(`sample_validation.json`). 최신 진행은 항상 `status.json`에서 확인하고, 완료 용량과 `.part` 포함 용량을 구분한다. 자동 로그인 재개 유지. 사용자 중단 표시 STOP은 존중한다.
+
+3차 인계 직전 GitHub 25개 ZIP **전부 완료**(GameZone 포함). 신규 HF 5종 모두 첫 완료 파일 내용 표본 검사 통과. Q&A 표본 JSON 4/4 파싱 성공, Playable JSONL 222행 전체 파싱. 환경 인덱스 1,797개 후보 파일/1,612개 고유 소스 해시이며 실제 게임 수는 아니다. 확정 대기열 용량과 보존 검증은 `expansion3_report.json`을 따른다. 수집기는 백그라운드에서 계속 작동 중이다.
+
+## 1·2차 수집 이력과 운영 참고
+
+사용자 요청: Kaggle Generalist Gaming Agent를 위해 GitHub 등에서 대량 공개 데이터를 모으고, 컴퓨터가 꺼져도 저장된 상태로 계속할 것.
+
+현재 작업은 `scripts/collect.py`와 `config/sources.json`에 구현돼 있다. 먼저 `python scripts/collect.py status`와 `data/state/status.json`의 시각을 확인한다. 다운로드 프로세스는 `data/state/launcher.pid`를 참고한다. 새 다운로드를 무작정 만들거나 완료 파일을 삭제하지 않는다.
+
+추가 요청 "훨씬 많은 데이터를 추가해 줘"에 따라 대기열을 **4,495파일 / 약 380.4 GB**로 확대했다. JAT Atari train 57게임 152파일(60.17 GB) 전체, EpicPinkPenguin/procgen 16게임 train 34파일(278.91 GB), p-doom/coinrun-dataset train 및 메타데이터 3,858파일(39.99 GB), Small Worlds 434파일(0.98 GB), GitHub ZIP 17개. CoinRun은 무작위 정책 기록으로 전문가 시연과 구별한다. GitHub 중 p-doom/jasmine은 포맷 로더 참고 코드다. 공식 대회 원본 데이터는 별도로 다운로드하지 않았다.
+
+상한 400 GB, 최소 여유 80 GB, 동시 4파일. 소스 설정 fingerprint가 달라지면 고정 리비전 파일 목록에서 추가 선택한다. 완료 파일을 재다운로드하거나 최신 리비전으로 바꾸지 않는다. 확대 전 DB 백업은 `data/state/backups/before_expansion_20261207_133528/`에 보관했다. 기존 완료 기록 480개 해시 유지 검증 완료.
+
+중단 상태는 `data/state/STOP`. 사용자가 중단했다면 임의로 삭제하지 않는다. 재개 지시를 받으면 `scripts/Start-Collector.ps1 -Resume`. Windows 로그인 시 자동 재개 바로가기를 설치했다. Codex가 닫혀도 Python 백그라운드 프로세스는 별도로 실행된다. 전원이 꺼져 있는 동안은 실행되지 않는다.
+
+수집 종료 후 필요한 후속 작업: 완료/실패 수 확인, NPZ/Parquet 내용 검증과 정확한 에피소드·프레임 통계, 게임 환경 실행 검증, 대회 동작 스키마에 맞춘 변환. 게임 ZIP을 전문가 시연으로 잘못 집계하지 말 것. 검증/test 데이터의 학습 혼합 금지. 라이선스/출처/리비전은 `data/provenance/`에서 유지한다.
+
+검증 완료: 로컬 HTTP 복구 테스트 5개 통과. 실제 수집 프로세스를 강제 종료한 후 동일 시작 스크립트로 재실행, Atari Alien 샤드를 HTTP 206으로 33,554,432바이트부터 이어받아 430,902,882바이트 완성 및 원본 SHA256 일치 확인. 증거 `data/state/restart_test.json`.
+
+확대 이후 검증 총 10개 통과. 기존 Python의 GitHub codeload 인증서 체인 오류를 해결하기 위해 GitHub ZIP에 한해 Windows Schannel curl을 사용한다. TLS 검증 유지. 완성된 ZIP `.part`가 있으면 CRC를 검증해 네트워크 요청 없이 완료 처리한다. HF는 기존 urllib + SHA256 경로 유지.
+
+확대 요청 마무리 시점: GitHub 17개 저장소 전부 완료. 새 CoinRun metadata/README/첫 ArrayRecord 샤드 완료 및 SHA 검증. Procgen 대형 샤드 4개 동시 다운로드 중. 최소 샤드도 약 3.19 GB여서 완료 파일 수가 한동안 그대로일 수 있으므로 `downloaded_bytes`와 각 active.bytes도 확인할 것. Procgen miner 두 번째 train shard의 원격 Parquet footer를 범위 요청으로 읽어 1,800,000행과 관측/행동/보상/종료 필드 확인; 이는 전체 샤드 내용·해시 검증 완료를 뜻하지 않는다. `data/state/procgen_footer_validation.json` 참고. 해당 샤드가 완료되면 `.venv/Scripts/python.exe scripts/inspect_samples.py`로 8행 실제 내용 표본 검증 가능.
+
+환경 인덱스는 후보 소스 742개/중복 제거 소스 해시 638개. 프레임워크·미니 작업과 변형도 포함되며 638개 서로 다른 검증 완료 게임을 의미하지 않는다. 자동 로그인 재개 바로가기 유지. 수집은 약 380.395 GB까지 백그라운드로 계속 진행한다.
+
+샘플 내용 검증: Small Worlds 첫 train shard 200에피소드/13,962프레임. Atari Breakout shard 32에피소드/430,710개 행동·보상 step. `data/state/sample_validation.json` 참고. 이는 전체 데이터 통계가 아니다. `.venv`에 numpy 2.0.2, pyarrow 21.0.0 설치됨: `.venv/Scripts/python.exe scripts/inspect_samples.py`로 재검증 가능. 다운로드 수집기는 시스템 Python 표준 라이브러리만 사용한다.
+
+수집 중 상태로 사용자에게 인계했다. 마지막 숫자 대신 반드시 상태 파일의 최신 수치를 조회할 것. 시작 프로그램 바로가기 확인 완료. 전원 복구 후 LG 로그인 시 재개하며, 사용자에게 추가 로그인/승인/토큰을 요청할 필요는 없다.

@@ -1,0 +1,90 @@
+[
+  {
+    "repo": "sausi-7/games",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 148021,
+    "fork": false
+  },
+  {
+    "repo": "makzan/HTML5-Games-Examples",
+    "error": "Command '['curl.exe', '-sS', '--fail', '--max-time', '25', 'https://api.github.com/repos/makzan/HTML5-Games-Examples/license']' returned non-zero exit status 22."
+  },
+  {
+    "repo": "mashukui/web-games",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 1175,
+    "fork": false
+  },
+  {
+    "repo": "stahllll/simple-games",
+    "error": "Command '['curl.exe', '-sS', '--fail', '--max-time', '25', 'https://api.github.com/repos/stahllll/simple-games/license']' returned non-zero exit status 22."
+  },
+  {
+    "repo": "Alex-Hoskins/gamescollection",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 18729,
+    "fork": true
+  },
+  {
+    "repo": "Rysm/html-minigames",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 5723,
+    "fork": false
+  },
+  {
+    "repo": "skymoon173/mini-game-collection",
+    "license_path": "LICENSE",
+    "license": "NOASSERTION",
+    "purpose": "game_environments",
+    "size_kb": 14305,
+    "fork": false
+  },
+  {
+    "repo": "lemonade-sdk/playable-data",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 508,
+    "fork": false
+  },
+  {
+    "repo": "iamkun/tower_game",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 1880,
+    "fork": false
+  },
+  {
+    "repo": "dmcinnes/HTML5-Asteroids",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 281,
+    "fork": false
+  },
+  {
+    "repo": "lance-ying/aigamestore",
+    "license_path": "LICENSE",
+    "license": "MIT",
+    "purpose": "game_environments",
+    "size_kb": 33793,
+    "fork": false
+  },
+  {
+    "repo": "kunjgit/GameZone",
+    "license_path": "LICENSE",
+    "license": "Apache-2.0",
+    "purpose": "game_environments",
+    "size_kb": 1908823,
+    "fork": false
+  }
+]

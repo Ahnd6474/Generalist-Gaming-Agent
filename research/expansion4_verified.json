@@ -1,0 +1,485 @@
+{
+  "updated_utc": "2026-12-07T05:50:09Z",
+  "sources": [
+    {
+      "repo": "mumuy/pacman",
+      "size_kb": 124,
+      "branch": "master",
+      "revision": "8a96194f7cf0102db2d7f0e69450166beb1d7116",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/mumuy/pacman/8a96194f7cf0102db2d7f0e69450166beb1d7116/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "vzhou842/example-.io-game",
+      "size_kb": 980,
+      "branch": "master",
+      "revision": "d8ee37fa5a4307cdf1a5e683e2b434fc5b4df9a2",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/vzhou842/example-.io-game/d8ee37fa5a4307cdf1a5e683e2b434fc5b4df9a2/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "RoyalUr/RoyalUr.net",
+      "size_kb": 4959,
+      "branch": "main",
+      "revision": "7c048c3d12dbc655f29ee0530950ee220aa621e2",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/RoyalUr/RoyalUr.net/7c048c3d12dbc655f29ee0530950ee220aa621e2/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "kenamick/game-off-2017",
+      "size_kb": 1393,
+      "branch": "master",
+      "revision": "c4cb21276a4d126f5b8b0799b83f122f4dce4db8",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/kenamick/game-off-2017/c4cb21276a4d126f5b8b0799b83f122f4dce4db8/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "kbjorklu/chess",
+      "size_kb": 102,
+      "branch": "master",
+      "revision": "61c19eaa8afbb54a73870c2be883023b06a455bc",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/kbjorklu/chess/61c19eaa8afbb54a73870c2be883023b06a455bc/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "vmikhav/AntiPacMan",
+      "size_kb": 730,
+      "branch": "master",
+      "revision": "3e1ff995596022ec4f42bd6d2bbc1d1429e83c5b",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/vmikhav/AntiPacMan/3e1ff995596022ec4f42bd6d2bbc1d1429e83c5b/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "selenebun/bullethell",
+      "size_kb": 571,
+      "branch": "main",
+      "revision": "75173f8c37868ac7f30b886da6d28560e8e4418b",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/selenebun/bullethell/75173f8c37868ac7f30b886da6d28560e8e4418b/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "talkafk/WebBus",
+      "size_kb": 4971,
+      "branch": "main",
+      "revision": "325c6033a13a0bf36c2693d99b90c83510fea0ff",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/talkafk/WebBus/325c6033a13a0bf36c2693d99b90c83510fea0ff/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "glauberm/a_trivia_game",
+      "size_kb": 2718,
+      "branch": "master",
+      "revision": "8a997264ac8ece8512c996799a1f2d8bb2b5acff",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/glauberm/a_trivia_game/8a997264ac8ece8512c996799a1f2d8bb2b5acff/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "yuehaowang/crazy_racing",
+      "size_kb": 905,
+      "branch": "master",
+      "revision": "72b40fd0298b83ee858f427ca2c1b3f7608e0ccd",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/yuehaowang/crazy_racing/72b40fd0298b83ee858f427ca2c1b3f7608e0ccd/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "vincenzo-afk/AEROFLAP",
+      "size_kb": 248,
+      "branch": "main",
+      "revision": "795064ab92b15858f64852d66a10a132763298b7",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/vincenzo-afk/AEROFLAP/795064ab92b15858f64852d66a10a132763298b7/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "mnito/factors-game",
+      "size_kb": 263,
+      "branch": "main",
+      "revision": "aba7558f6aab203a2cc991ac4ae6da2439ef9aaa",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/mnito/factors-game/aba7558f6aab203a2cc991ac4ae6da2439ef9aaa/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "machado001/Jogo-da-Memoria",
+      "size_kb": 2234,
+      "branch": "main",
+      "revision": "81a726ba26e882b0a497fa57bad3817edfb8cde4",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/machado001/Jogo-da-Memoria/81a726ba26e882b0a497fa57bad3817edfb8cde4/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "doczi-dominik/gelavolt",
+      "size_kb": 1141,
+      "branch": "main",
+      "revision": "2e15b1beef963c6c36e1beae57cb80035c3c3654",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/doczi-dominik/gelavolt/2e15b1beef963c6c36e1beae57cb80035c3c3654/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "DhanushNehru/breakout-game",
+      "size_kb": 2311,
+      "branch": "main",
+      "revision": "cda2b7799d8bb1a38d14ef2eea3d37d4a58e3879",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/DhanushNehru/breakout-game/cda2b7799d8bb1a38d14ef2eea3d37d4a58e3879/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "msakuta/FactorishJS",
+      "size_kb": 399,
+      "branch": "master",
+      "revision": "1078e008ce233d9f50d4163a835338bc07d77b7e",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/msakuta/FactorishJS/1078e008ce233d9f50d4163a835338bc07d77b7e/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "abhineetraj1/rocket-game",
+      "size_kb": 201,
+      "branch": "main",
+      "revision": "e2817353e5720fa24806b10dfa25123e3c64c0f4",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/abhineetraj1/rocket-game/e2817353e5720fa24806b10dfa25123e3c64c0f4/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "msakuta/farmsim",
+      "size_kb": 176,
+      "branch": "no-pixi",
+      "revision": "645d6d63e93512bc24bfb5af890c687f8caf4812",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/msakuta/farmsim/645d6d63e93512bc24bfb5af890c687f8caf4812/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "joaoneto/river-raid-2k",
+      "size_kb": 3920,
+      "branch": "main",
+      "revision": "5148acee0a4ce8cb0ce3653d1b9d0b33b958df50",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/joaoneto/river-raid-2k/5148acee0a4ce8cb0ce3653d1b9d0b33b958df50/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "AntonUden/TrailGame",
+      "size_kb": 2286,
+      "branch": "master",
+      "revision": "6e2b9a1ff50d453179e828e5340477dc0d5db3cf",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/AntonUden/TrailGame/6e2b9a1ff50d453179e828e5340477dc0d5db3cf/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "jackrugile/radius-raid-js13k",
+      "size_kb": 61,
+      "branch": "master",
+      "revision": "361ab5166570cfc8a29a4fc15c9afba566117b66",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "license_url": "https://raw.githubusercontent.com/jackrugile/radius-raid-js13k/361ab5166570cfc8a29a4fc15c9afba566117b66/LICENSE.md",
+      "status": "verified"
+    },
+    {
+      "repo": "kutuluk/js13k-2d",
+      "size_kb": 616,
+      "branch": "master",
+      "revision": "d4a7d132b7239071fbd45382ae2de2793ae7e39c",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/kutuluk/js13k-2d/d4a7d132b7239071fbd45382ae2de2793ae7e39c/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "chiaogu/stolen-sword",
+      "size_kb": 1428,
+      "branch": "master",
+      "revision": "e5aa6e06ce50545df80e5bdfdde4122b5e267d09",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "license_url": "https://raw.githubusercontent.com/chiaogu/stolen-sword/e5aa6e06ce50545df80e5bdfdde4122b5e267d09/LICENSE.md",
+      "status": "verified"
+    },
+    {
+      "repo": "jackrugile/spacepi-js13k",
+      "size_kb": 66,
+      "branch": "master",
+      "revision": "f207e01a340d932acb04fe8b33ebc53b294f7b37",
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "license_url": "https://raw.githubusercontent.com/jackrugile/spacepi-js13k/f207e01a340d932acb04fe8b33ebc53b294f7b37/LICENSE.md",
+      "status": "verified"
+    },
+    {
+      "repo": "codyebberson/js13k-callisto",
+      "size_kb": 242,
+      "branch": "main",
+      "revision": "43651f9a6b273b60f3cb382b93334fb8e7cbc348",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/codyebberson/js13k-callisto/43651f9a6b273b60f3cb382b93334fb8e7cbc348/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "foumart/JS.13kGames",
+      "size_kb": 785,
+      "branch": "master",
+      "revision": "87135af82cc49d59a105fe31904d76caec91fed4",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/foumart/JS.13kGames/87135af82cc49d59a105fe31904d76caec91fed4/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "depp/intern-apocalypse",
+      "size_kb": 853,
+      "branch": "master",
+      "revision": "4df6d5378da2a547e305b052d6cf94b7c76c6a9f",
+      "license": "MIT",
+      "license_path": "LICENSE.txt",
+      "license_url": "https://raw.githubusercontent.com/depp/intern-apocalypse/4df6d5378da2a547e305b052d6cf94b7c76c6a9f/LICENSE.txt",
+      "status": "verified"
+    },
+    {
+      "repo": "Rayne/js13k-lost-robot",
+      "size_kb": 2848,
+      "branch": "master",
+      "revision": "01b6e75c9bef6afc9e78236c8ccd66eff9225ba9",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/Rayne/js13k-lost-robot/01b6e75c9bef6afc9e78236c8ccd66eff9225ba9/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "Platane/skull-ocean",
+      "size_kb": 429,
+      "branch": "master",
+      "revision": "c876f214b924f8965dbe96ffe05e74c098b3d5b2",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/Platane/skull-ocean/c876f214b924f8965dbe96ffe05e74c098b3d5b2/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "mdbarr/enmeshed",
+      "size_kb": 867,
+      "branch": "master",
+      "revision": "a560034688091db667e334e24f29180c3283a5b7",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/mdbarr/enmeshed/a560034688091db667e334e24f29180c3283a5b7/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "deathraygames/star-crasher",
+      "size_kb": 116,
+      "branch": "master",
+      "revision": "27da9c6a45cc6f6dfd87b5bce13d45bf48e97ee3",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/deathraygames/star-crasher/27da9c6a45cc6f6dfd87b5bce13d45bf48e97ee3/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "picosonic/js13k-2018",
+      "size_kb": 433,
+      "branch": "master",
+      "revision": "231df4443e9ebf3d9090598511db4f63d98eec57",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/picosonic/js13k-2018/231df4443e9ebf3d9090598511db4f63d98eec57/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "Danziger/slotjs",
+      "size_kb": 4411,
+      "branch": "master",
+      "revision": "77e218a7d6703593d874ee0c2c36b1ca9d2be66a",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/Danziger/slotjs/77e218a7d6703593d874ee0c2c36b1ca9d2be66a/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "gd4Ark/star-battle",
+      "size_kb": 2073,
+      "branch": "master",
+      "revision": "b600e9e91012886f6273d6b3c91d6ab83b5eecad",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/gd4Ark/star-battle/b600e9e91012886f6273d6b3c91d6ab83b5eecad/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "he-is-talha/html-css-javascript-games",
+      "size_kb": 474,
+      "branch": "main",
+      "revision": "aafbeac2119b9442790aee50cd143cdc4aeb1f88",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/he-is-talha/html-css-javascript-games/aafbeac2119b9442790aee50cd143cdc4aeb1f88/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "miktaew/yet-another-idle-rpg",
+      "size_kb": 4739,
+      "branch": "master",
+      "revision": "e3356432ad5112f30842cfe6a6b5c3a4ced77de9",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/miktaew/yet-another-idle-rpg/e3356432ad5112f30842cfe6a6b5c3a4ced77de9/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "gd4Ark/2048",
+      "size_kb": 185,
+      "branch": "master",
+      "revision": "3ff85b27a73eaafb307af9cb03e7f18192e36a46",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/gd4Ark/2048/3ff85b27a73eaafb307af9cb03e7f18192e36a46/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "andypotato/rock-paper-scissors",
+      "size_kb": 4178,
+      "branch": "master",
+      "revision": "5242cfafce204d36df78a2b84e49c7e133216323",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/andypotato/rock-paper-scissors/5242cfafce204d36df78a2b84e49c7e133216323/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "gd4Ark/linkup",
+      "size_kb": 663,
+      "branch": "master",
+      "revision": "b8b2585168fafeec35c570fc30bb410f00ccb575",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/gd4Ark/linkup/b8b2585168fafeec35c570fc30bb410f00ccb575/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "KarthikNedunchezhiyan/google-chrome-dino",
+      "size_kb": 4068,
+      "branch": "main",
+      "revision": "318da0e4807db34165219675fd5861e4a86cfadf",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/KarthikNedunchezhiyan/google-chrome-dino/318da0e4807db34165219675fd5861e4a86cfadf/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "Quinten/black-hole-square",
+      "size_kb": 696,
+      "branch": "master",
+      "revision": "4a760a0f3d182c833e345937a0fe4b7704afd737",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/Quinten/black-hole-square/4a760a0f3d182c833e345937a0fe4b7704afd737/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "MaelDrapier/react-simple-snake",
+      "size_kb": 3842,
+      "branch": "master",
+      "revision": "f69501d500bf482cb410515e6a4d39b6b1f03320",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/MaelDrapier/react-simple-snake/f69501d500bf482cb410515e6a4d39b6b1f03320/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "abdoutech19/hangman-game",
+      "size_kb": 1689,
+      "branch": "main",
+      "revision": "89469b2d2dd84e94246b344949a27c4cefb4c63f",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/abdoutech19/hangman-game/89469b2d2dd84e94246b344949a27c4cefb4c63f/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "vincenzo-afk/XOTrix",
+      "size_kb": 28,
+      "branch": "main",
+      "revision": "71624d6e7f14ccd7c6daff104cb21ed9d3c71e22",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/vincenzo-afk/XOTrix/71624d6e7f14ccd7c6daff104cb21ed9d3c71e22/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "GeekBoySupreme/crossy-road",
+      "size_kb": 31,
+      "branch": "master",
+      "revision": "3a528b415858bb34def5edf79ee6bcc5574313fa",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/GeekBoySupreme/crossy-road/3a528b415858bb34def5edf79ee6bcc5574313fa/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "NickScherbakov/very-simple-tetris-created-by-Copilot",
+      "size_kb": 538,
+      "branch": "master",
+      "revision": "01601874a7c44e91093a9fc7873a7ebeda44d3e4",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/NickScherbakov/very-simple-tetris-created-by-Copilot/01601874a7c44e91093a9fc7873a7ebeda44d3e4/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "fariasmateuss/star-race",
+      "size_kb": 4334,
+      "branch": "master",
+      "revision": "79049c13ab24ba27381f7becdaf99d3afdbbdba6",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/fariasmateuss/star-race/79049c13ab24ba27381f7becdaf99d3afdbbdba6/LICENSE",
+      "status": "verified"
+    },
+    {
+      "repo": "Iqbolshoh/javascript-xo-game",
+      "size_kb": 172,
+      "branch": "main",
+      "revision": "f7fd28015b9be020ae29ccf3d7f1b0128bc2b6cf",
+      "license": "MIT",
+      "license_path": "LICENSE",
+      "license_url": "https://raw.githubusercontent.com/Iqbolshoh/javascript-xo-game/f7fd28015b9be020ae29ccf3d7f1b0128bc2b6cf/LICENSE",
+      "status": "verified"
+    }
+  ]
+}

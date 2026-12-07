@@ -1,0 +1,927 @@
+[
+  {
+    "repo": "codyebberson/js13k-phantomicus",
+    "size_kb": 231,
+    "branch": "main"
+  },
+  {
+    "repo": "mguinea/the-void-is-online",
+    "size_kb": 561,
+    "branch": "master"
+  },
+  {
+    "repo": "KonradLinkowski/Saptcha",
+    "size_kb": 712,
+    "branch": "master"
+  },
+  {
+    "repo": "gheja/js13k2022",
+    "size_kb": 1166,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/sword-art-offline",
+    "size_kb": 21,
+    "branch": "master"
+  },
+  {
+    "repo": "PalashBansal/Pacman",
+    "size_kb": 401,
+    "branch": "master"
+  },
+  {
+    "repo": "FrederikP/tanky-mc-tankface",
+    "size_kb": 600,
+    "branch": "master"
+  },
+  {
+    "repo": "Platane/flour-oh-flour",
+    "size_kb": 469,
+    "branch": "master"
+  },
+  {
+    "repo": "malec-palec/xiii-floor",
+    "size_kb": 327,
+    "branch": "master"
+  },
+  {
+    "repo": "sorskoot/js13kgames_2017_Lost",
+    "size_kb": 1263,
+    "branch": "master"
+  },
+  {
+    "repo": "kaizau/an-http-story",
+    "size_kb": 3655,
+    "branch": "master"
+  },
+  {
+    "repo": "picosonic/beekind_jamma",
+    "size_kb": 677,
+    "branch": "main"
+  },
+  {
+    "repo": "mvasilkov/offline2018",
+    "size_kb": 221,
+    "branch": "master"
+  },
+  {
+    "repo": "jaller94/line-factory",
+    "size_kb": 810,
+    "branch": "main"
+  },
+  {
+    "repo": "picosonic/js13k-2019",
+    "size_kb": 1979,
+    "branch": "master"
+  },
+  {
+    "repo": "cemalgnlts/only-one-js13k",
+    "size_kb": 43,
+    "branch": "main"
+  },
+  {
+    "repo": "picosonic/js13k-2020",
+    "size_kb": 3160,
+    "branch": "master"
+  },
+  {
+    "repo": "mvasilkov/lost2017",
+    "size_kb": 39,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2022-death",
+    "size_kb": 361,
+    "branch": "main"
+  },
+  {
+    "repo": "deathraygames/lost-islands",
+    "size_kb": 98,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2021-space",
+    "size_kb": 318,
+    "branch": "main"
+  },
+  {
+    "repo": "KonradLinkowski/FileNotFound",
+    "size_kb": 62,
+    "branch": "master"
+  },
+  {
+    "repo": "pahund/cut-em-off",
+    "size_kb": 3465,
+    "branch": "master"
+  },
+  {
+    "repo": "andykswong/_INVADERS",
+    "size_kb": 2261,
+    "branch": "master"
+  },
+  {
+    "repo": "dbrad/js13k2017",
+    "size_kb": 336,
+    "branch": "master"
+  },
+  {
+    "repo": "deathraygames/404-js13k-2020",
+    "size_kb": 461,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2020-404",
+    "size_kb": 140,
+    "branch": "master"
+  },
+  {
+    "repo": "picosonic/js13k-2023",
+    "size_kb": 499,
+    "branch": "main"
+  },
+  {
+    "repo": "kkjdaniel/bittrip-js13kgame",
+    "size_kb": 37,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/gravity-golf",
+    "size_kb": 17,
+    "branch": "master"
+  },
+  {
+    "repo": "foumart/JS.13kGames.2020_WinWin",
+    "size_kb": 70,
+    "branch": "master"
+  },
+  {
+    "repo": "picosonic/js13k-2021-mobile",
+    "size_kb": 838,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/purplflow",
+    "size_kb": 53,
+    "branch": "master"
+  },
+  {
+    "repo": "thibautRe/js13k-2018",
+    "size_kb": 135,
+    "branch": "master"
+  },
+  {
+    "repo": "gabboraron/JS13K2022",
+    "size_kb": 93,
+    "branch": "main"
+  },
+  {
+    "repo": "kucingkode/laundry-in-debt",
+    "size_kb": 171,
+    "branch": "main"
+  },
+  {
+    "repo": "Jorger/js13k-2024",
+    "size_kb": 406,
+    "branch": "main"
+  },
+  {
+    "repo": "lcapps-luke/js13k-13th-century",
+    "size_kb": 1834,
+    "branch": "main"
+  },
+  {
+    "repo": "wvffle/arrows-not-found",
+    "size_kb": 376,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/forgotten-island",
+    "size_kb": 58,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/escape-from-death-hole",
+    "size_kb": 1035,
+    "branch": "master"
+  },
+  {
+    "repo": "immineal/spectra-js13k",
+    "size_kb": 15,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/dungeon-something",
+    "size_kb": 269,
+    "branch": "master"
+  },
+  {
+    "repo": "Fulkman/2019-js13k",
+    "size_kb": 1,
+    "branch": "master"
+  },
+  {
+    "repo": "cemalgnlts/js13k-typing-test",
+    "size_kb": 76,
+    "branch": "main"
+  },
+  {
+    "repo": "lcapps-luke/js13k-space",
+    "size_kb": 154,
+    "branch": "main"
+  },
+  {
+    "repo": "foumart/JS.13kGames.2021_inAscent",
+    "size_kb": 930,
+    "branch": "master"
+  },
+  {
+    "repo": "AshBardhan/robo-galactic-shooter",
+    "size_kb": 492,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/lost-square",
+    "size_kb": 22,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/tide-of-the-templars",
+    "size_kb": 289,
+    "branch": "main"
+  },
+  {
+    "repo": "monsterbrain/js13k-2019-game",
+    "size_kb": 31,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2023-13th-century",
+    "size_kb": 459,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/a0a",
+    "size_kb": 292,
+    "branch": "puzzle"
+  },
+  {
+    "repo": "reece-bennett/js13k2023",
+    "size_kb": 925,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/watchmyback",
+    "size_kb": 36,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/space-saver",
+    "size_kb": 2111,
+    "branch": "master"
+  },
+  {
+    "repo": "Platane/js13k-2021",
+    "size_kb": 3133,
+    "branch": "master"
+  },
+  {
+    "repo": "wiserim/js13k-2024-13",
+    "size_kb": 148,
+    "branch": "master"
+  },
+  {
+    "repo": "quangloc99/earth-the-orbitless-planet",
+    "size_kb": 2589,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2024-triskaidekaphobia",
+    "size_kb": 744,
+    "branch": "main"
+  },
+  {
+    "repo": "dkozhukhar/cat-shooter",
+    "size_kb": 488,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/lost-in-obstacles",
+    "size_kb": 18,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/lost-in-font",
+    "size_kb": 18,
+    "branch": "master"
+  },
+  {
+    "repo": "gllms/off-line",
+    "size_kb": 343,
+    "branch": "master"
+  },
+  {
+    "repo": "ilyasmirnov03/unlucky-street",
+    "size_kb": 197,
+    "branch": "main"
+  },
+  {
+    "repo": "leereilly/F1NAL-L3VEL",
+    "size_kb": 4129,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/backstreetsback",
+    "size_kb": 519,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/the-unseen-network",
+    "size_kb": 32,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/dark-light",
+    "size_kb": 188,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/404-snake-monochrome",
+    "size_kb": 18,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2018-offline",
+    "size_kb": 123,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2025-black-cat",
+    "size_kb": 451,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/action-hero-academy-shooting-range",
+    "size_kb": 257,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/back-to-exploration",
+    "size_kb": 586,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/runicorn-zombie-apocalypse",
+    "size_kb": 313,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/frog-jumper",
+    "size_kb": 163,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/dawn-breaker",
+    "size_kb": 208,
+    "branch": "master"
+  },
+  {
+    "repo": "WMAR-9/2025-JS13K",
+    "size_kb": 830,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/404-f1-race-monochrome",
+    "size_kb": 20,
+    "branch": "master"
+  },
+  {
+    "repo": "scriptex/material-snake",
+    "size_kb": 2477,
+    "branch": "master"
+  },
+  {
+    "repo": "Rajspeaks/clash-of-space",
+    "size_kb": 1339,
+    "branch": "main"
+  },
+  {
+    "repo": "HyOsori/Osori-WebGame",
+    "size_kb": 21,
+    "branch": "develop"
+  },
+  {
+    "repo": "takaneichinose/css-room-escape",
+    "size_kb": 1331,
+    "branch": "master"
+  },
+  {
+    "repo": "ALGSN1386/carrot-defense",
+    "size_kb": 1433,
+    "branch": "main"
+  },
+  {
+    "repo": "Shivam010/TicTacToe",
+    "size_kb": 3426,
+    "branch": "master"
+  },
+  {
+    "repo": "Kwusv55/Cla-Go",
+    "size_kb": 880,
+    "branch": "main"
+  },
+  {
+    "repo": "ashiishme/surds-game-off",
+    "size_kb": 21,
+    "branch": "master"
+  },
+  {
+    "repo": "seav/osm-15-puzzle",
+    "size_kb": 27,
+    "branch": "main"
+  },
+  {
+    "repo": "CWBudde/Cards",
+    "size_kb": 888,
+    "branch": "master"
+  },
+  {
+    "repo": "tassaron/jezzball-transgender",
+    "size_kb": 214,
+    "branch": "main"
+  },
+  {
+    "repo": "chenjunquan798/pixel-leap",
+    "size_kb": 856,
+    "branch": "main"
+  },
+  {
+    "repo": "alitahir4024/Tic-Tac-Toe-Game",
+    "size_kb": 40,
+    "branch": "master"
+  },
+  {
+    "repo": "bilalucar/tic-tac-toe",
+    "size_kb": 553,
+    "branch": "master"
+  },
+  {
+    "repo": "vmikhav/keepYourSheep",
+    "size_kb": 4706,
+    "branch": "master"
+  },
+  {
+    "repo": "Quinten/tomato-smash",
+    "size_kb": 493,
+    "branch": "master"
+  },
+  {
+    "repo": "Gubao-tian/rail-runner",
+    "size_kb": 1149,
+    "branch": "main"
+  },
+  {
+    "repo": "cuixiping/plank-puzzle-game",
+    "size_kb": 110,
+    "branch": "main"
+  },
+  {
+    "repo": "prateek121/90s-games",
+    "size_kb": 536,
+    "branch": "main"
+  },
+  {
+    "repo": "Noah-Simons/Stardust-Tycoon",
+    "size_kb": 517,
+    "branch": "main"
+  },
+  {
+    "repo": "winchxyz/crayon-contraptions",
+    "size_kb": 2838,
+    "branch": "main"
+  },
+  {
+    "repo": "123a-lhw/neon-siege",
+    "size_kb": 1924,
+    "branch": "main"
+  },
+  {
+    "repo": "liyasthomas/shooter",
+    "size_kb": 6,
+    "branch": "master"
+  },
+  {
+    "repo": "stackshub/stacks",
+    "size_kb": 159,
+    "branch": "master"
+  },
+  {
+    "repo": "okrohan/phaser3-boink",
+    "size_kb": 2298,
+    "branch": "master"
+  },
+  {
+    "repo": "wlodpawlowski/2d-breakout-web-browser-game",
+    "size_kb": 5,
+    "branch": "master"
+  },
+  {
+    "repo": "Larryzpl123/Skybreak--Protocol",
+    "size_kb": 552,
+    "branch": "main"
+  },
+  {
+    "repo": "PtPrashantTripathi/PuzzleGame",
+    "size_kb": 1061,
+    "branch": "main"
+  },
+  {
+    "repo": "zby-zy/nostalgic-snake-game",
+    "size_kb": 44,
+    "branch": "main"
+  },
+  {
+    "repo": "HarmonyHoney/tiny_crate2",
+    "size_kb": 500,
+    "branch": "master"
+  },
+  {
+    "repo": "netmanfisher/chinese-ludo",
+    "size_kb": 3593,
+    "branch": "main"
+  },
+  {
+    "repo": "riteshporiya/javascriptCanvasBouncyGame",
+    "size_kb": 272,
+    "branch": "main"
+  },
+  {
+    "repo": "RetroVX/asteroids",
+    "size_kb": 405,
+    "branch": "master"
+  },
+  {
+    "repo": "richterich/js-15-puzzle",
+    "size_kb": 4982,
+    "branch": "main"
+  },
+  {
+    "repo": "hibuno/tic-tac-toe",
+    "size_kb": 1691,
+    "branch": "master"
+  },
+  {
+    "repo": "hardickraj/skyline-builder",
+    "size_kb": 4898,
+    "branch": "master"
+  },
+  {
+    "repo": "dcjaychou-design/Ridge-Run",
+    "size_kb": 1256,
+    "branch": "main"
+  },
+  {
+    "repo": "intfai/monster-quest",
+    "size_kb": 283,
+    "branch": "main"
+  },
+  {
+    "repo": "0thernes/glidiebirdie",
+    "size_kb": 1763,
+    "branch": "main"
+  },
+  {
+    "repo": "TechDudie/tecremental",
+    "size_kb": 88,
+    "branch": "main"
+  },
+  {
+    "repo": "AmitDas4321/Bubble-Shooter",
+    "size_kb": 2803,
+    "branch": "main"
+  },
+  {
+    "repo": "TechFunWay/brick-game",
+    "size_kb": 961,
+    "branch": "main"
+  },
+  {
+    "repo": "Elixonus/wormgame",
+    "size_kb": 3622,
+    "branch": "main"
+  },
+  {
+    "repo": "549763551/spider-solitaire",
+    "size_kb": 2362,
+    "branch": "main"
+  },
+  {
+    "repo": "pi-kei/deshgram-roller",
+    "size_kb": 1284,
+    "branch": "master"
+  },
+  {
+    "repo": "GenbuHase/Epilogy",
+    "size_kb": 967,
+    "branch": "master"
+  },
+  {
+    "repo": "raaaahman/siege-wars",
+    "size_kb": 519,
+    "branch": "master"
+  },
+  {
+    "repo": "omsingh02/bunny",
+    "size_kb": 1511,
+    "branch": "main"
+  },
+  {
+    "repo": "Johannett321/sunny-meadow",
+    "size_kb": 2504,
+    "branch": "main"
+  },
+  {
+    "repo": "felpfsf/alura-challenge-logica-jogo-forca",
+    "size_kb": 30,
+    "branch": "master"
+  },
+  {
+    "repo": "tassaron/muffin-game",
+    "size_kb": 381,
+    "branch": "main"
+  },
+  {
+    "repo": "DLinacre/afterglow",
+    "size_kb": 3432,
+    "branch": "main"
+  },
+  {
+    "repo": "sw897/one-tap-skyline",
+    "size_kb": 2241,
+    "branch": "main"
+  },
+  {
+    "repo": "erdemunlu/pixi-space-game",
+    "size_kb": 2937,
+    "branch": "main"
+  },
+  {
+    "repo": "Lunavael-Studios/IONFALL",
+    "size_kb": 2660,
+    "branch": "main"
+  },
+  {
+    "repo": "kopylash/algorithmics-project",
+    "size_kb": 3849,
+    "branch": "master"
+  },
+  {
+    "repo": "vadimcx/chessframejs",
+    "size_kb": 492,
+    "branch": "main"
+  },
+  {
+    "repo": "FrancescoBonizzi/Rellow",
+    "size_kb": 2943,
+    "branch": "master"
+  },
+  {
+    "repo": "kavicastelo/FlappyBirdAI",
+    "size_kb": 49,
+    "branch": "main"
+  },
+  {
+    "repo": "jesselpalmer/hangman",
+    "size_kb": 128,
+    "branch": "master"
+  },
+  {
+    "repo": "imagineeeinc/orbs-js",
+    "size_kb": 279,
+    "branch": "main"
+  },
+  {
+    "repo": "Vimal9RAM-NAP/elevator-100",
+    "size_kb": 2364,
+    "branch": "main"
+  },
+  {
+    "repo": "AndreVarandas/the-flappy-bird",
+    "size_kb": 1070,
+    "branch": "main"
+  },
+  {
+    "repo": "alexconner-79/super-claudio-brothers",
+    "size_kb": 108,
+    "branch": "main"
+  },
+  {
+    "repo": "yeshao99/bouncemaster",
+    "size_kb": 152,
+    "branch": "main"
+  },
+  {
+    "repo": "vyn-7/POWSHAN",
+    "size_kb": 3835,
+    "branch": "main"
+  },
+  {
+    "repo": "DUBSOpenHub/skysprout",
+    "size_kb": 325,
+    "branch": "main"
+  },
+  {
+    "repo": "AUAggy/ashworth-station",
+    "size_kb": 2767,
+    "branch": "main"
+  },
+  {
+    "repo": "imnxr/hangman-game",
+    "size_kb": 743,
+    "branch": "main"
+  },
+  {
+    "repo": "kingabzpro/neon-rooftops",
+    "size_kb": 501,
+    "branch": "main"
+  },
+  {
+    "repo": "vidushisen/Elemental-Tower-Defence",
+    "size_kb": 67,
+    "branch": "main"
+  },
+  {
+    "repo": "Nonahex-4/cambrian-apex",
+    "size_kb": 109,
+    "branch": "main"
+  },
+  {
+    "repo": "surahotoke/slot-machines-100-percent-pure-css",
+    "size_kb": 19,
+    "branch": "main"
+  },
+  {
+    "repo": "cookieukw/Advanced-Snake-Game",
+    "size_kb": 77,
+    "branch": "main"
+  },
+  {
+    "repo": "xiong356/shooting-game",
+    "size_kb": 1224,
+    "branch": "main"
+  },
+  {
+    "repo": "S-SUJAN-S/serpentine-game",
+    "size_kb": 58,
+    "branch": "main"
+  },
+  {
+    "repo": "vidushisen/-Potter-the-runner-",
+    "size_kb": 56,
+    "branch": "main"
+  },
+  {
+    "repo": "Nonahex-4/penguin-peak",
+    "size_kb": 30,
+    "branch": "main"
+  },
+  {
+    "repo": "vidushisen/My-Virtual-Doraemon-",
+    "size_kb": 4141,
+    "branch": "main"
+  },
+  {
+    "repo": "mert574/one-more-jump",
+    "size_kb": 2709,
+    "branch": "master"
+  },
+  {
+    "repo": "ai-2070/net-fps",
+    "size_kb": 1436,
+    "branch": "master"
+  },
+  {
+    "repo": "aglitchman/ld42-game",
+    "size_kb": 557,
+    "branch": "master"
+  },
+  {
+    "repo": "xuejiy666-ai/zhuzhiliao",
+    "size_kb": 1108,
+    "branch": "main"
+  },
+  {
+    "repo": "qxbyte/doodle-slam",
+    "size_kb": 405,
+    "branch": "main"
+  },
+  {
+    "repo": "m72900024/LOS-Flight-Simulator",
+    "size_kb": 1059,
+    "branch": "main"
+  },
+  {
+    "repo": "alliterhorst/neon-vanguard",
+    "size_kb": 788,
+    "branch": "main"
+  },
+  {
+    "repo": "BuyMyBeard/dazel",
+    "size_kb": 1461,
+    "branch": "master"
+  },
+  {
+    "repo": "never-die-cold/I-m-running-Sir",
+    "size_kb": 3291,
+    "branch": "main"
+  },
+  {
+    "repo": "js13kGames/lost-in-metaverse",
+    "size_kb": 19,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/buoing-black-hole",
+    "size_kb": 23,
+    "branch": "master"
+  },
+  {
+    "repo": "remarkablegames/match3",
+    "size_kb": 3895,
+    "branch": "master"
+  },
+  {
+    "repo": "primedcore/buoingblackhole",
+    "size_kb": 10,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/super-backpacking-adventure",
+    "size_kb": 252,
+    "branch": "master"
+  },
+  {
+    "repo": "gjeck/js13k-lost",
+    "size_kb": 100,
+    "branch": "master"
+  },
+  {
+    "repo": "nylki/shifted-dimensions",
+    "size_kb": 97,
+    "branch": "master"
+  },
+  {
+    "repo": "TheAxeC/umbra",
+    "size_kb": 129,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/ai-begone",
+    "size_kb": 248,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2019-back",
+    "size_kb": 170,
+    "branch": "master"
+  },
+  {
+    "repo": "helmedeiros/Cat-Hop-Cloud",
+    "size_kb": 4052,
+    "branch": "main"
+  },
+  {
+    "repo": "Antix-Development/SOS",
+    "size_kb": 592,
+    "branch": "main"
+  },
+  {
+    "repo": "jusemon/rabbit-trap",
+    "size_kb": 50,
+    "branch": "main"
+  },
+  {
+    "repo": "wiserim/js13k-2023-petty-kingdoms",
+    "size_kb": 2230,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/cant-get-back",
+    "size_kb": 246,
+    "branch": "master"
+  },
+  {
+    "repo": "js13kGames/back-to-game",
+    "size_kb": 285,
+    "branch": "master"
+  },
+  {
+    "repo": "sebadorn/js13k-2026-unicorns-and-rainbows",
+    "size_kb": 418,
+    "branch": "main"
+  },
+  {
+    "repo": "GC2211-ghuru/Thirteen",
+    "size_kb": 1632,
+    "branch": "main"
+  }
+]
