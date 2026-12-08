@@ -1,0 +1,76 @@
+{
+  "graphs": [
+    {
+      "name": "direct",
+      "nodes": [
+        {
+          "id": "action",
+          "role": "action",
+          "inputs": [],
+          "thinking": false,
+          "max_tokens": 256
+        }
+      ]
+    },
+    {
+      "name": "planned",
+      "nodes": [
+        {
+          "id": "plan",
+          "role": "plan",
+          "inputs": [],
+          "thinking": true,
+          "max_tokens": 512
+        },
+        {
+          "id": "action",
+          "role": "action",
+          "inputs": [
+            "plan"
+          ],
+          "thinking": false,
+          "max_tokens": 256
+        }
+      ]
+    },
+    {
+      "name": "reviewed",
+      "nodes": [
+        {
+          "id": "plan",
+          "role": "plan",
+          "inputs": [],
+          "thinking": true,
+          "max_tokens": 512
+        },
+        {
+          "id": "review",
+          "role": "review",
+          "inputs": [
+            "plan"
+          ],
+          "thinking": false,
+          "max_tokens": 256
+        },
+        {
+          "id": "action",
+          "role": "action",
+          "inputs": [
+            "plan",
+            "review"
+          ],
+          "thinking": false,
+          "max_tokens": 256
+        }
+      ]
+    }
+  ],
+  "max_calls": 3,
+  "max_completion_tokens": 1024,
+  "max_time_s": 8.0,
+  "explore": false,
+  "seed": 0,
+  "call_penalty": 0.02,
+  "token_penalty": 0.0001,
+  "latency_penalty": 0.01
+}

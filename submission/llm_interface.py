@@ -65,9 +65,9 @@ class LLMConfig:
             raise ValueError("GGA_LLM_RESPONSE_MODE must be json or tools")
 
     @classmethod
-    def from_env(cls) -> LLMConfig:
+    def from_env(cls, default_model: str = "") -> LLMConfig:
         return cls(
-            model=os.getenv("GGA_LLM_MODEL", ""),
+            model=os.getenv("GGA_LLM_MODEL", default_model),
             base_url=os.getenv("GGA_LLM_BASE_URL", "http://127.0.0.1:8000/v1"),
             api_key=os.getenv("GGA_LLM_API_KEY", ""),
             timeout_s=float(os.getenv("GGA_LLM_TIMEOUT_S", "3")),
@@ -92,6 +92,11 @@ class ChatCompletionsBackend:
         self.config = config
 
     def complete(self, request: dict[str, Any]) -> dict[str, Any]:
+        return self.complete_with_timeout(request, self.config.timeout_s)
+
+    def complete_with_timeout(self, request: dict[str, Any], timeout_s: float) -> dict[str, Any]:
+        if not math.isfinite(timeout_s) or timeout_s <= 0:
+            raise ValueError("timeout_s must be positive and finite")
         headers = {"Content-Type": "application/json"}
         if self.config.api_key:
             headers["Authorization"] = f"Bearer {self.config.api_key}"
@@ -102,7 +107,7 @@ class ChatCompletionsBackend:
             method="POST",
         )
         try:
-            with urlopen(req, timeout=self.config.timeout_s) as response:
+            with urlopen(req, timeout=min(timeout_s, self.config.timeout_s)) as response:
                 body = response.read(1_048_577)
         except HTTPError as exc:
             # Do not expose server response bodies, URLs or authorization headers.

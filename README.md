@@ -309,3 +309,11 @@ python .\scripts\collect.py retry
 ## 다른 PC에서 수집하기
 
 현재 배포본은 [data/](data/)의 수집·정제·검증 통합 도구입니다. `Start.cmd` 하나로 전체 파이프라인을 실행합니다. 이전 약 9.9MB 수집 전용 패키지는 초기 버전이며, [현재 사용법·빌드 방법](docs/DATA_TOOLKIT.md)을 따르세요.
+
+## 상황별 모델 호출 그래프
+
+Qwen3.5-4B를 공유하는 DAG 에이전트를 `submission/graph_agent.py`로 실행할 수 있습니다.
+입력 조건과 비용에 따라 직접 행동·계획·비평 경로를 선택하고, 실제 보상으로 router를 학습·저장합니다.
+`python -m training collect --games train --agent graph`로 기록하며,
+`--learn-graph-router runs/graph/router.json`을 지정할 때만 train 게임에서 router를 학습합니다.
+설정은 `config/model_graph.json`, 실행·학습 및 논문 대비 구현 범위는 [모델 호출 그래프 문서](docs/model_call_graph.md)를 참고하세요.

@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import random
+from dataclasses import replace
 from pathlib import Path
 
 from gga.agent_worker import load_agent
@@ -71,8 +74,32 @@ def _collect(args):
         selected = args.games.split(",")
     if args.episodes < 1:
         raise ValueError("episodes must be positive")
+    learn_router = getattr(args, "learn_graph_router", None)
+    reward_scale = getattr(args, "graph_reward_scale", 1.0)
+    if not math.isfinite(reward_scale) or reward_scale <= 0:
+        raise ValueError("graph reward scale must be positive and finite")
+    if learn_router and args.agent != "graph":
+        raise ValueError("--learn-graph-router requires --agent graph")
+    definitions = [(game_id, get_game(game_id, args.store)) for game_id in selected]
+    if learn_router and any(
+        definition.split != "train" for _, definition in definitions
+    ):
+        raise ValueError(
+            "router learning requires train games; validation/test/sample are evaluation only"
+        )
     if args.agent == "random":
         agent = RandomAgent(args.seed)
+    elif args.agent == "graph":
+        from submission.call_graph import GraphConfig
+        from submission.graph_interface import GraphAgent
+
+        path = os.getenv("GGA_GRAPH_CONFIG")
+        graph_config = GraphConfig.load(path) if path else GraphConfig()
+        # Collection/evaluation never explores or updates unless explicitly requested.
+        graph_config = replace(graph_config, explore=bool(learn_router), seed=args.seed)
+        agent = GraphAgent(graph_config=graph_config)
+        if learn_router and learn_router.exists():
+            agent.router.load(learn_router)
     elif args.agent == "llm":
         from submission.agent import Agent
 
@@ -80,8 +107,7 @@ def _collect(args):
     else:
         agent = load_agent(args.agent)
     failed = 0
-    for game_id in selected:
-        definition = get_game(game_id, args.store)
+    for game_id, definition in definitions:
         if isinstance(agent, RandomAgent):
             agent.game_id = game_id
         for episode in range(args.episodes):
@@ -106,6 +132,21 @@ def _collect(args):
                         while not (result.terminated or result.truncated):
                             action = agent.step(result.observation, env.tools())
                             result = env.step(action)
+                            if learn_router:
+                                if (
+                                    result.reward is not None
+                                    and result.observation.last_action.get("ok")
+                                ):
+                                    feedback = agent.feedback(
+                                        action.meta["graph"]["decision_id"],
+                                        result.reward * reward_scale,
+                                    )
+                                    action.meta["graph_feedback"] = feedback
+                                    agent.save_router(learn_router)
+                                else:
+                                    action.meta["graph_feedback"] = {
+                                        "skipped": "missing reward or rejected action"
+                                    }
                             writer.append(action, result)
                     writer.finish()
                 except Exception as error:  # noqa: BLE001 - quarantine a failed episode and continue other games
@@ -165,7 +206,18 @@ def main(argv=None):
         help="sample, train, validation, test, all or comma-separated ids",
     )
     collect.add_argument(
-        "--agent", default="random", help="random, llm, or path to an Agent file"
+        "--agent", default="random", help="random, llm, graph, or path to an Agent file"
+    )
+    collect.add_argument(
+        "--learn-graph-router",
+        type=Path,
+        help="explicit train-only online router learning; save/resume this checkpoint",
+    )
+    collect.add_argument(
+        "--graph-reward-scale",
+        type=float,
+        default=1.0,
+        help="multiply measured rewards before router learning; normalize per task",
     )
     collect.add_argument("--episodes", type=int, default=1)
     collect.add_argument("--seconds", type=float, default=30)

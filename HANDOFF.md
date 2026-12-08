@@ -1,5 +1,18 @@
 # 재시작 시 작업 인계
 
+## 2026-12-08: 학교 서버 모델 호출 그래프 구현
+
+사용자가 SSH 서버에 현재 저장소 설치 및 구현을 지시하여 작업 위치는 학교 세션의 `/home/kasm-user/Generalist-Gaming-Agent`이다. Windows D: 원본을 수정하거나 동기화한 것은 아니다. 변경은 서버 checkout에 있으며 commit/push는 하지 않았다.
+
+`submission/graph_agent.py`는 Qwen3.5-4B 공유 백엔드의 모델 호출 DAG entrypoint다. `call_graph.py`는 직렬화/검증과 비용 기반 조건부 softmax router, `graph_interface.py`는 DAG 실행과 노드별 thinking/예산/trace/행동 검증을 담당한다. 기본 경로는 direct / planned / reviewed, 설정은 `config/model_graph.json`. GPTSwarm/MaAS inspired route-pool baseline이며 전체 supernet/간선 탐색 재현이 아니다. Router 입력은 public metadata/문맥 해시/이전 uncertainty이며 학습된 현재 화면 embedding은 아직 없다.
+
+`training collect --agent graph`로 기록한다. `--learn-graph-router runs/graph/router.json`을 명시해야 train 게임에서 실제 유효 reward로 step별 contextual-bandit REINFORCE를 적용한다. 보상 결측/거절 행동은 학습하지 않는다. `--graph-reward-scale`은 게임별 reward 단위에 맞춰 정한다. checkpoint는 갱신마다 원자 저장/재개하며 평가에서는 `GGA_GRAPH_ROUTER_PATH`로 읽는다. 기본 예산은 3호출/출력1024토큰/8초이며 hard real-time cancellation을 보장하지 않는다.
+
+검증: graph 17 + collection integration 4 + 기존 LLM 14 = 35 tests 통과. 실제 HTTP 테스트 서버, 공식 loader/validator, 모의 환경/실제 trajectory writer와 피드백·저장 경로를 확인했다. 실제 Qwen 가중치 다운로드/추론/미세조정/GPU 게임 성능 측정은 하지 않았다. 상세: `docs/model_call_graph.md`.
+
+대용량 자료 수집 PID11500은 기존 `data_toolkit.py` 파이프라인이다. 이 작업에서 재시작/중단/manifest 변경은 하지 않았다. 최신 진행은 `data/state/status.json`, `pipeline.json`, 로그를 읽어 확인한다. 서버의 `.tools/collector.sh`, `.tools/collector-env`는 앞선 수집 준비 시 생성한 로컬 전용 도구다.
+
+
 ## 최신: data 전체 교체 + 통합 파이프라인 배포
 
 사용자는 정제·검증까지 포함한 도구 완성과 GitHub 게시를 요청했고, 추가 질문에 **GitHub와 로컬 data를 모두 비우고 수집기로 교체**한다고 명시했다. 이전 data 14,590파일 / 465,508,750,543바이트는 삭제 대상이며 공식 ZIP·정제본·감사 보고서도 포함한다. **그러나 2026-12-08 최종 재귀 삭제 명령이 실행 환경의 자동 검토에서 blocked by policy로 거절되어 원본은 아직 남아 있다. 다른 도구로 우회 삭제하지 않았다.** 수집 PID19608은 STOP으로 종료, 감사 PID16756 트리는 종료했고 이전 로그인 바로가기 2개를 제거했다. 새 대용량 수집이나 자동 시작은 켜지 않는다. 새 toolkit과 기존 데이터가 로컬에 공존하므로 로컬 정리는 아직 완료라고 말하면 안 된다. 사용자가 직접 정리하려면 data의 기존 audit/curated/official/processed/provenance/raw/state/tools 8개 폴더를 삭제하고 collector/README.md/*.cmd는 보존하면 된다.
