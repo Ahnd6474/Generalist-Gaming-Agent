@@ -1,5 +1,23 @@
 # 재시작 시 작업 인계
 
+## 최신: data 전체 교체 + 통합 파이프라인 배포
+
+사용자는 정제·검증까지 포함한 도구 완성과 GitHub 게시를 요청했고, 추가 질문에 **GitHub와 로컬 data를 모두 비우고 수집기로 교체**한다고 명시했다. 이전 data 14,590파일 / 465,508,750,543바이트는 삭제 대상이며 공식 ZIP·정제본·감사 보고서도 포함한다. **그러나 2026-12-08 최종 재귀 삭제 명령이 실행 환경의 자동 검토에서 blocked by policy로 거절되어 원본은 아직 남아 있다. 다른 도구로 우회 삭제하지 않았다.** 수집 PID19608은 STOP으로 종료, 감사 PID16756 트리는 종료했고 이전 로그인 바로가기 2개를 제거했다. 새 대용량 수집이나 자동 시작은 켜지 않는다. 새 toolkit과 기존 데이터가 로컬에 공존하므로 로컬 정리는 아직 완료라고 말하면 안 된다. 사용자가 직접 정리하려면 data의 기존 audit/curated/official/processed/provenance/raw/state/tools 8개 폴더를 삭제하고 collector/README.md/*.cmd는 보존하면 된다.
+
+새 진입점 `data/Start.cmd` → `data/collector/Launch.ps1` → 동봉 Windows x64 실행 패키지. `scripts/data_toolkit.py`가 수집→전수 검사→LFS/PNG 복구→MiniWoB 정적 검사/JPEG 정제→metadata/catalog/최종 재검증을 수행하고 통과해야 `data/READY.json`을 게시한다. 실패/중단 시 준비 완료를 남기지 않는다. 5,284개 약490GB 원본, 최소540GB/권장550GB 여유. Python/Git/WSL 설치 불필요. 공식 ZIP 없이 해시를 고정한 검토 코드(`config/reviewed_protocol`)로 정적 검사가 가능하며 공식 에셋은 따로 받아야 한다.
+
+Windows ArrayRecord v1 simple/Zstd 판독기를 추가했다. 원본 SHA256 선검증 뒤 footer·레코드·RGB/행동 길이 검사. 실제 CoinRun100레코드/14,493프레임이 기존 Linux 판독 결과와 일치했다. HighwayHash는 별도 재계산하지 않고 전체 SHA256에 의존하며 다른 인코딩은 거절한다. 기존 데이터 테스트29개 통과. 실행파일 통합 테스트는 임시 HTTP 소스의 다운로드→수정/제외→GUI 중복 제거→READY→중지/재개→의도적 손상 거절→재수집 복구를 검사한다. 전체490GB를 새 패키지로 다시 받거나 재검사한 것은 아니다.
+
+빌드: `.tools/collector-build-env/Scripts/python.exe scripts/build_data_toolkit.py`. PyInstaller 포함 의존성은 `requirements-toolkit.txt`. 결과 ZIP `dist/GGA-Toolkit-Windows-x64.zip`, 게시 준비본 `.tools/publish-data` (내부 `.runtime` 테스트 폴더는 게시 금지). GitHub data에는 45MiB 이하 패키지 조각3개·체크섬·실행기·설명만 게시한다. Git에는 실제 다운로드·로그·정제 데이터가 들어가지 않게 whitelist ignore 적용. 삭제/검증 기록은 `.tools/data-replacement.json`에 보존한다.
+
+## 2026-12-07: 다른 PC용 포터블 수집기
+
+사용자 요청으로 데이터 자체를 업로드하는 대신 수집 도구만 배포하도록 Windows x64 실행파일을 만들었다. `dist/GGA-Collector-Windows-x64.zip` 약 9.9MB, `docs/PORTABLE_COLLECTOR.md` 사용법. `Start.cmd`로 공개 원본 5,284개/489,977,862,940바이트 재수집, 기본 저장은 배포 폴더 `downloads/data/`. 약 540GB 여유 필요. Stop/Status/Retry 및 선택적 로그인 자동 재개 제공. 원본 수집기/감사 프로세스 및 현재 PC의 자동 시작 설정은 변경하지 않았다. Git commit/push/데이터 업로드도 하지 않았다.
+
+`config/collection.lock.json`은 현재 DB의 고정 URL·크기·SHA256을 내보낸 목록이며 개인 인증정보/진행 상태는 없다. `scripts/portable_collect.py`가 기존 collect.py를 재사용하고 별도 출력 DB로 재개한다. 정제본·복구 LFS 객체·Kaggle 공식 자료는 이 배포 범위에 포함하지 않는다. URL 삭제 시 기존 백업을 대체할 수 없다.
+
+빌드: `data/tools/collector-build-env/Scripts/python.exe scripts/build_portable_collector.py` (Python 3.11/PyInstaller 6.22.0). 목록 재생성은 명시적 `--refresh-lock`일 때만. `dist/`는 Git 제외, 코드/고정 목록은 추적 가능. 검증: 기존 재개 테스트 7개 통과, 포터블 4개 통과(환경변수 `GGA_PORTABLE_NETWORK_TEST=1`). 실행파일의 실제 GitHub/HF 다운로드 SHA256, Python 없는 PATH, 한글 출력 경로, Range 재개, 완료 파일 재사용/누락 복구, STOP 유지 및 명시적 재개를 확인했다. 재현 전체 490GB를 두 번째로 다운로드한 것은 아니다.
+
 ## 최초 전수 검사·수정 완료, 추가 다운로드 자동 검사 중
 
 **2026-12-07 11:17 UTC 최종 확인:** 요청 시점 스냅샷 **1,300파일 / 279,478,829,859바이트**의 전수 검사·수정·재검증이 모두 끝났다. `data/audit/completion_summary.initial.json`의 `snapshot_audit_and_repairs_complete=true`, pending/source_errors/unresolved_issues/archive_repair_errors/metadata_problems 모두 비어 있다. 보고서·목록·수정본 검증 결과의 `.initial` 사본을 보존했다. baseline pass1,283 / filtered17, 이미지 검사47,730,549항목(동일 바이트 캐시 재사용 포함), 모든 원본 바이트 SHA256 재계산 완료.

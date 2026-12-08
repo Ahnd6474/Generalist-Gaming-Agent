@@ -5,6 +5,14 @@ LLM/VLM 행동 인터페이스, 공개 게임 4개의 로컬 점수 판독기, �
 화면·행동·보상 수집 및 월드 모델용 시퀀스 로더를 제공합니다.
 저장 데이터로 학습하는 offline 학습기와 경험을 모으며 갱신하는 online 학습기도 포함합니다.
 
+## 데이터 준비: 수집·정제·검증 통합 실행
+
+**Windows x64에서는 [data/Start.cmd](data/Start.cmd)를 실행하세요.** 저장소를 ZIP으로 다운로드해 압축을 풀거나 clone하면 Python/Git/WSL 추가 설치 없이 공개 원본 수집부터 전수 검사·복구·정제·재검증까지 이어집니다. [전체 사용법](data/README.md).
+
+현재 GitHub의 `data/`에는 약 105MB의 수집·정제 도구만 들어 있습니다. 재수집 대상은 **5,284파일 / 약 490GB**이며, 정제 공간을 고려해 **550GB 이상 여유**를 권장합니다. 다운로드 주소·버전·크기·SHA256은 `config/collection.lock.json`으로 고정했습니다. 기존 수집 DB가 있는 개발 폴더 대신 새로 clone/압축 해제한 폴더에서 시작하세요.
+
+`Status.cmd`로 상태를 보고 `Stop.cmd`로 중단한 뒤 다시 `Start.cmd`로 재개합니다. 로그인 자동 재개는 `Enable-Autostart.cmd`로 직접 켭니다. 모든 필수 단계가 통과하면 `data/READY.json`이 생성되고, 학습용 목록은 `data/curated/catalog.jsonl`, GUI 후보는 `data/curated/miniwob/records.jsonl.gz`에 준비됩니다. 원래 행동 공간은 유지하며 모든 외부 데이터를 공식 GGA 궤적으로 변환했다는 의미는 아닙니다. Kaggle 공식 데이터는 별도로 받습니다.
+
 ## 폴더 구성
 
 ```text
@@ -19,9 +27,11 @@ docs/training.md           # 학습 기반 상세 사용법
 tests/                     # 인터페이스·수집·브라우저 통합 테스트
 ```
 
-GitHub에는 코드·설정·문서를 저장합니다. `data/`, `generalist-gaming-agent/assets/`, 가상환경은 `.gitignore`에 따라 로컬에만 저장되므로 일반 `git diff`나 변경 목록에 나타나지 않습니다. 제외된 항목은 `git status --ignored --short`, 특정 파일의 제외 이유는 `git check-ignore -v <경로>`로 확인할 수 있습니다. 저장소를 clone하는 것만으로 수집 데이터가 함께 내려오지는 않습니다.
+GitHub에는 코드·설정·문서와 `data/collector/`의 실행 패키지를 저장합니다. 생성되는 원본·정제본·체크포인트·로그 및 가상환경은 `.gitignore`로 제외합니다. 저장소를 clone하는 것만으로 수집 데이터가 함께 내려오지는 않으며, `data/Start.cmd`로 직접 재구축합니다.
 
-## 현재 수집 범위
+## 이전 수집·검사 이력 — 배포본에 포함하지 않음
+
+아래 수치는 개발 PC에서 수행했던 이전 수집본의 이력입니다. 이 데이터와 보고서는 GitHub 배포본에 포함하지 않습니다. 이전 watcher/로그인 바로가기는 종료·해제했으며, 아래 이력은 현재 실행 상태나 배포 파일에 포함된 데이터 양을 뜻하지 않습니다.
 
 **최초 전수 검사·수정 완료(2026-12-07 20:17 KST):** 요청 시점 저장 완료 자료 **1,300파일 / 279.479 GB**의 전체 해시·구조화된 학습 레코드·학습 이미지를 검사하고 수정본을 재검증했다. 이미지 검사 항목은 **47,730,549개**이며 동일 바이트 캐시 재사용을 포함한다. 파일 판독 오류·미처리 문제·수정 실패는 0개다. 완료 증거는 `data/audit/completion_summary.initial.json`, 당시 목록은 `data/audit/catalog.initial.jsonl`에 보존했다. 이후 완료된 다운로드는 별도 묶음으로 자동 검사 중이며 현재 진행은 `data/audit/report.json`과 `watch_status.json`을 따른다.
 
@@ -295,3 +305,7 @@ python .\scripts\collect.py retry
 ```
 
 `retry`는 수집기를 종료한 뒤 실행합니다. 자세한 파일별 진행·체크포인트·복구 정보는 `data/state/`에 보존됩니다. 디스크 여유가 부족하면 대기열을 삭제하지 않고 수집을 일시 중단합니다.
+
+## 다른 PC에서 수집하기
+
+현재 배포본은 [data/](data/)의 수집·정제·검증 통합 도구입니다. `Start.cmd` 하나로 전체 파이프라인을 실행합니다. 이전 약 9.9MB 수집 전용 패키지는 초기 버전이며, [현재 사용법·빌드 방법](docs/DATA_TOOLKIT.md)을 따르세요.

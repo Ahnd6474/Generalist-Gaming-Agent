@@ -23,7 +23,7 @@ import urllib.request
 import uuid
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("GGA_PROJECT_ROOT", Path(__file__).resolve().parents[1])).resolve()
 DATA = ROOT / "data"
 STATE = DATA / "state"
 DB = STATE / "manifest.sqlite3"

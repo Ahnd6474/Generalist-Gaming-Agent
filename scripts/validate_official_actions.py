@@ -8,6 +8,9 @@ import argparse
 import gzip
 import hashlib
 import json
+import contextlib
+import os
+from pathlib import Path
 import sqlite3
 import sys
 import types
@@ -22,11 +25,12 @@ REVIEWED = {
 def load_protocol(archive, static=False):
     package=types.ModuleType('_gga_reviewed'); package.__path__=[]
     sys.modules[package.__name__]=package
-    with zipfile.ZipFile(archive) as z:
+    folder=Path(archive).is_dir()
+    with (contextlib.nullcontext() if folder else zipfile.ZipFile(archive)) as z:
         reviewed=dict(REVIEWED)
         if static:reviewed['inputs']='dbb7b98e59107dab2b88866ba908f5c2c373f569f868af665c114da1ada85db2'
         for name,digest in reviewed.items():
-            raw=z.read('gga/'+name+'.py')
+            raw=(Path(archive)/(name+'.py')).read_bytes().replace(b'\r\n',b'\n') if folder else z.read('gga/'+name+'.py')
             if hashlib.sha256(raw).hexdigest()!=digest:
                 raise ValueError('Official source changed; review it before execution: '+name)
             module=types.ModuleType(package.__name__+'.'+name)
@@ -39,15 +43,23 @@ def load_protocol(archive, static=False):
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--incremental',action='store_true');args=parser.parse_args()
     archive=DATA/'official/generalist-gaming-agent.zip'
+    if not archive.exists() and os.environ.get('GGA_SCHEMA_DIR'):
+        archive=Path(os.environ['GGA_SCHEMA_DIR'])
     protocol=load_protocol(archive,static=True)
-    with zipfile.ZipFile(archive) as z:
-        bad=z.testzip()
-        if bad:raise ValueError('Archive CRC failed: '+bad)
-        provenance=json.loads(z.read('dataset_provenance.json'))
-        games=json.loads(z.read('games.json'))
     digest=hashlib.sha256()
-    with archive.open('rb') as f:
-        for block in iter(lambda:f.read(8*1024*1024),b''):digest.update(block)
+    if archive.is_dir():
+        provenance=json.loads((archive/'dataset_provenance.json').read_text(encoding='utf-8'))
+        games=json.loads((archive/'games.json').read_text(encoding='utf-8'))
+        archive_info=dict(archive_sha256=None,archive_bytes=None,archive_crc='not_applicable',schema_source='bundled_hash_pinned_reviewed_code')
+    else:
+        with zipfile.ZipFile(archive) as z:
+            bad=z.testzip()
+            if bad:raise ValueError('Archive CRC failed: '+bad)
+            provenance=json.loads(z.read('dataset_provenance.json'))
+            games=json.loads(z.read('games.json'))
+        with archive.open('rb') as f:
+            for block in iter(lambda:f.read(8*1024*1024),b''):digest.update(block)
+        archive_info=dict(archive_sha256=digest.hexdigest(),archive_bytes=archive.stat().st_size,archive_crc='passed',schema_source='official_archive')
     atomic_json(STATE/'official_tools_schema.json',dict(api_version=protocol.API_VERSION,
         viewport_example=[480,630],tools=[dataclasses.asdict(t) for t in protocol.tools(480,630)],
         source_sha256=REVIEWED['protocol']))
@@ -103,7 +115,7 @@ def main():
             f.write(json.dumps(item,ensure_ascii=False)+'\n');export_count+=1
     temporary.replace(export)
     report=dict(updated_utc=stamp(),api_version=protocol.API_VERSION,
-        archive_sha256=digest.hexdigest(),archive_bytes=archive.stat().st_size,archive_crc='passed',
+        **archive_info,
         reviewed_source_hashes={**REVIEWED,'inputs':'dbb7b98e59107dab2b88866ba908f5c2c373f569f868af665c114da1ada85db2'},provenance=provenance,
         public_games=list(games['games']),default_viewport=games['default_viewport'],
         game_viewports={k:v.get('viewport',games['default_viewport']) for k,v in games['games'].items()},

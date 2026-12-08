@@ -61,7 +61,7 @@ def main():
         transition_masks_verified=masks,native_transitions_kept=transitions,non_action_context_frames=context,
         scope='Every published candidate, every JPEG, every corrected ZIP and recovered LFS object. Static action consistency; no game execution.')
     png_path=DATA/'audit/png_profile_repairs.json'
-    if png_path.exists():
+    if png_path.exists() and json.loads(png_path.read_text(encoding='utf-8')).get('source'):
         from repair_png_profiles import repair_iccp_crc
         png=json.loads(png_path.read_text(encoding='utf-8'));assets=environment_files=0
         with zipfile.ZipFile(DATA/png['source']) as archive:

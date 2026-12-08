@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "archive_sha256": "afb5a72307ae4258573819040a51a236102a5483c776f33625f2c7981525487d",
+  "archive_bytes": 104965892,
+  "folder": "GGA-Toolkit-Windows-x64",
+  "executable": "GGA-Toolkit-Windows-x64.exe",
+  "files": 5284,
+  "dataset_bytes": 489977862940,
+  "parts": [
+    {
+      "name": "GGA-Toolkit.zip.001",
+      "bytes": 47185920,
+      "sha256": "563c09b77b612f9220ed39a391a90fcdf500b33455717e357ac7dd7a2f720c9e"
+    },
+    {
+      "name": "GGA-Toolkit.zip.002",
+      "bytes": 47185920,
+      "sha256": "c5605dd272ea6d5ebe22bc70df45464355e1a1ab43c8e3d70e852a9e37b1b4f9"
+    },
+    {
+      "name": "GGA-Toolkit.zip.003",
+      "bytes": 10594052,
+      "sha256": "42306e2bdca0cf579469fd6c731f2c4e0e5f6e11e6571aaf8c9ea1e00bc7fd32"
+    }
+  ]
+}

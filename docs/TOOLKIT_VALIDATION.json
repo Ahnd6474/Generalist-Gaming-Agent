@@ -1,0 +1,36 @@
+{
+  "verified_date": "2026-12-08",
+  "platform": "Windows 10 x64",
+  "package_sha256": "afb5a72307ae4258573819040a51a236102a5483c776f33625f2c7981525487d",
+  "package_bytes": 104965892,
+  "existing_data_tests_passed": 29,
+  "final_toolkit_tests_passed": 2,
+  "compiled_end_to_end": {
+    "python_excluded_from_path": true,
+    "unicode_output_path": true,
+    "http_collection": true,
+    "parquet_field_repair_and_bad_row_exclusion": true,
+    "npz_transition_masks": true,
+    "gui_jpeg_conversion_and_exact_deduplication": true,
+    "final_readiness_gate": true,
+    "stop_and_resume": true,
+    "corrupt_source_revokes_readiness": true,
+    "redownload_and_reverification": true
+  },
+  "native_coinrun_check": {
+    "records": 100,
+    "frames": 14493,
+    "matches_previous_linux_reader": true
+  },
+  "packaging": {
+    "bootstrap_reassembled_and_launched": true,
+    "part_hashes_verified": true,
+    "original_dataset_included": false
+  },
+  "limits": [
+    "The full 490GB collection was not downloaded a second time with this package.",
+    "Integration coverage uses small synthetic fixtures and one existing CoinRun source file.",
+    "Game execution, held-state/timing semantics, and provider success labels are not verified.",
+    "ArrayRecord checks the pinned whole-file SHA256 upstream of decoding; internal HighwayHash is not recomputed."
+  ]
+}

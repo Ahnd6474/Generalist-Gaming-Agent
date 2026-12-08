@@ -52,7 +52,11 @@ def main():
     for p in (DATA/'audit/results').glob('*.json'):
         candidate=json.loads(p.read_text(encoding='utf-8'))
         if candidate['source']=='kunjgit/GameZone':result=candidate;break
-    if result is None:raise ValueError('GameZone has not finished its audit')
+    if result is None:
+        if os.environ.get('GGA_PORTABLE_AUDIT')=='1':
+            atomic_json(DATA/'audit/png_profile_repairs.json',dict(source=None,replacements=[],excluded_assets=[],environments=[]))
+            return
+        raise ValueError('GameZone has not finished its audit')
     report=dict(updated_utc=stamp(),source=result['path'],source_sha256=result['sha256'],replacements=[],excluded_assets=[],environments=[])
     with gzip.open(DATA/result['overlay'],'rt',encoding='utf-8') as f:issues=[json.loads(line) for line in f]
     with zipfile.ZipFile(DATA/result['path']) as archive:

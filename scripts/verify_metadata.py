@@ -40,7 +40,8 @@ def main():
             for key,value in [('sha256',actual['sha256']),('size',actual['size']),('episodes',actual['stats']['records'])]:
                 if expected.get(key)!=value:problems.append(dict(path=rel,field=key,provider=expected.get(key),actual=value))
             shards+=1;episodes+=actual['stats']['records']
-    coin=DATA/'raw/huggingface/p-doom__coinrun-dataset';meta=json.loads((coin/'metadata.json').read_text(encoding='utf-8'))
+    coin=DATA/'raw/huggingface/p-doom__coinrun-dataset'
+    meta=json.loads((coin/'metadata.json').read_text(encoding='utf-8')) if (coin/'metadata.json').exists() else {'episode_metadata_train':[], 'num_episodes_train':0}
     provider={Path(x['path']).name:x for x in meta['episode_metadata_train']};local=[]
     for row in snapshot:
         if row['source']!='p-doom/coinrun-dataset' or not row['path'].endswith('.array_record'):continue

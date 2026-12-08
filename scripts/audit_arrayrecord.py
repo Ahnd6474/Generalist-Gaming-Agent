@@ -5,7 +5,6 @@ import math
 import pickle
 import sys
 import numpy as np
-from array_record.python.array_record_module import ArrayRecordReader
 
 class DataOnlyUnpickler(pickle.Unpickler):
     def find_class(self,module,name):
@@ -19,11 +18,16 @@ class DataOnlyUnpickler(pickle.Unpickler):
         if (module,name) in allowed:return allowed[(module,name)]
         raise pickle.UnpicklingError('GLOBAL forbidden: '+module+'.'+name)
 
-def audit(path):
-    reader=ArrayRecordReader(path,'max_parallelism:1')
-    total=reader.num_records();steps=0
-    for i in range(total):
-        record=reader.read([i])[0]
+def audit(path, portable=False):
+    if portable:
+        from arrayrecord_portable import records
+        values=records(path);reader=None
+    else:
+        from array_record.python.array_record_module import ArrayRecordReader
+        reader=ArrayRecordReader(path,'max_parallelism:1')
+        values=(reader.read([i])[0] for i in range(reader.num_records()))
+    total=steps=0
+    for record in values:
         ep=DataOnlyUnpickler(io.BytesIO(record)).load()
         if not isinstance(ep,dict):raise ValueError('Episode is not an object')
         n=ep['sequence_length'];video=ep['raw_video'];actions=ep.get('actions')
@@ -33,7 +37,8 @@ def audit(path):
         actions=np.asarray(actions)
         if actions.shape!=(n,) or actions.dtype.kind not in 'iu' or not np.all((actions>=0)&(actions<=14)):raise ValueError('Invalid action')
         steps+=n
-    reader.close()
+        total+=1
+    if reader:reader.close()
     return dict(records=total,frames_checked=steps,action_steps=steps)
 
 def main():

@@ -46,6 +46,9 @@ def close_array_server():
 atexit.register(close_array_server)
 
 def arrayrecord_stats(path):
+    if os.environ.get('GGA_PORTABLE_AUDIT') == '1':
+        from audit_arrayrecord import audit
+        return audit(path, portable=True)
     global ARRAY_SERVER
     if ARRAY_SERVER is None or ARRAY_SERVER[0].poll() is not None:
         close_array_server()
@@ -97,6 +100,8 @@ class Scan:
         if replacement is not None:item['replacement']=replacement
         self.output.write(json.dumps(item,ensure_ascii=False)+'\n')
     def tick(self,phase):
+        if os.environ.get('GGA_PIPELINE_STOP') and Path(os.environ['GGA_PIPELINE_STOP']).exists():
+            raise AuditPaused('Stop requested')
         if time.monotonic()-self.last>10:
             atomic_json(AUDIT/'active'/(self.row['id']+'.json'),dict(path=self.row['path'],phase=phase,stats=dict(self.stats),updated_utc=stamp()))
             self.last=time.monotonic()
@@ -301,6 +306,10 @@ def audit_jsonl(path,s):
                 if row.get('action') not in ['down','left','none','right','up']:s.issue(idx,'invalid_action')
             s.stats['records']+=1;s.tick('jsonl')
 
+class AuditPaused(Exception):
+    pass
+
+
 def audit_one(row):
     s=Scan(row);path=DATA/row['path'];result=dict(id=row['id'],path=row['path'],source=row['source'],split=row.get('split'),purpose=row.get('purpose'),version=VERSION)
     try:
@@ -332,6 +341,8 @@ def audit_one(row):
         after=path.stat()
         if (before.st_size,before.st_mtime_ns)!=(after.st_size,after.st_mtime_ns):raise ValueError('Source changed during audit')
         result.update(status='pass' if not s.codes else 'filtered',size=after.st_size,mtime_ns=after.st_mtime_ns)
+    except AuditPaused:
+        result.update(status='paused')
     except Exception as exc:
         result.update(status='error',error=type(exc).__name__+': '+str(exc),traceback=traceback.format_exc()[-4000:])
     finally:s.finish()
@@ -353,6 +364,7 @@ def current_result(row):
     p=AUDIT/'results'/(row['id']+'.json')
     if not p.exists():return None
     result=json.loads(p.read_text(encoding='utf-8'))
+    if result.get('status')=='paused':return None
     try:st=(DATA/row['path']).stat()
     except FileNotFoundError:return None
     if result.get('version')!=VERSION or result.get('size')!=st.st_size or result.get('mtime_ns')!=st.st_mtime_ns:return None
@@ -376,7 +388,7 @@ def build_report(rows,running=False):
     return report
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--workers',type=int,default=2);parser.add_argument('--refresh',action='store_true');parser.add_argument('--retry-errors',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--workers',type=int,default=2);parser.add_argument('--refresh',action='store_true');parser.add_argument('--retry-errors',action='store_true');parser.add_argument('--force',action='store_true');args=parser.parse_args()
     AUDIT.mkdir(parents=True,exist_ok=True);snap=AUDIT/'snapshot.json'
     if not snap.exists() or args.refresh:atomic_json(snap,dict(created_utc=stamp(),files=snapshot()))
     rows=json.loads(snap.read_text(encoding='utf-8'))['files'];todo=[]
@@ -384,14 +396,20 @@ def main():
     for active in (AUDIT/'active').glob('*.json'):active.unlink()
     for r in rows:
         previous=current_result(r)
-        if previous and not(args.retry_errors and previous['status']=='error'):continue
+        if previous and not args.force and not(args.retry_errors and previous['status']=='error'):continue
         todo.append(r)
     # Fast files first; large files remain individually resumable.
     todo.sort(key=lambda r:(r['bytes']>100_000_000,r['bytes']))
     print(json.dumps(dict(snapshot=len(rows),remaining=len(todo))),flush=True)
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as pool:
-        futures={pool.submit(audit_one,row):row for row in todo};last=time.monotonic()
-        while futures:
+        remaining=iter(todo);futures={};last=time.monotonic();exhausted=False
+        while True:
+            stopping=os.environ.get('GGA_PIPELINE_STOP') and Path(os.environ['GGA_PIPELINE_STOP']).exists()
+            while not stopping and not exhausted and len(futures)<args.workers:
+                try:row=next(remaining)
+                except StopIteration:exhausted=True;break
+                futures[pool.submit(audit_one,row)]=row
+            if not futures:break
             done,_=concurrent.futures.wait(futures,timeout=10,return_when=concurrent.futures.FIRST_COMPLETED)
             for f in done:
                 row=futures.pop(f)
