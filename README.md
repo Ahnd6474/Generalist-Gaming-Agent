@@ -317,3 +317,17 @@ Qwen3.5-4B를 공유하는 DAG 에이전트를 `submission/graph_agent.py`로 �
 `python -m training collect --games train --agent graph`로 기록하며,
 `--learn-graph-router runs/graph/router.json`을 지정할 때만 train 게임에서 router를 학습합니다.
 설정은 `config/model_graph.json`, 실행·학습 및 논문 대비 구현 범위는 [모델 호출 그래프 문서](docs/model_call_graph.md)를 참고하세요.
+
+## Qwen3.5-4B GUI 행동 SFT
+
+검증된 GUI 후보를 `python -m training.qwen_data convert --output data/qwen_sft/miniwob-v1`로 변환합니다.
+`python -m training.qwen_sft --data data/qwen_sft/miniwob-v1`는 LoRA 학습 계획을 확인하며, `--run`을 지정할 때만 실제 학습합니다.
+데이터 분할·검증, 수집 자료별 적용 범위, 학습 방법은 [Qwen SFT 문서](docs/qwen_sft.md)를 참고하세요.
+
+## 외부 게임 행동 변환과 학습 준비
+
+Atari·BabyAI·Procgen·Small Worlds·CoinRun 변환기는 `training/native_data.py`입니다. 게임별 원래 행동 ID를 domain과 함께 보존하고, expert 정책과 무작위 정책의 역동역학 자료를 분리합니다. Atari의 네 프레임 채널, BabyAI 기호 관측, terminal/episode 경계를 각각 처리합니다.
+
+`python -m training.native_data convert --data data/qwen_sft/native-v2`로 게임별 예산의 초기 학습 세트를 만들고, `python -m training.qwen_curriculum`으로 역동역학 → native 정책 → GGA GUI의 실행 계획을 확인합니다. `--run`을 명시할 때만 전체 학습합니다. 전용 환경은 `requirements-qwen.txt`, 학교 GPU용 실행 묶음은 `python scripts/prepare_qwen_job.py`로 준비합니다. 원본 490GB와 모델 가중치는 실행 묶음에 포함하지 않습니다.
+
+행동 형식, 평가 split, 적용 범위와 GPU 점검은 [외부 게임 학습 문서](docs/native_training.md)를 참고하세요.

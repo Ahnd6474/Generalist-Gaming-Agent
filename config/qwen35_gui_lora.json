@@ -1,0 +1,48 @@
+{
+  "framework": "ms-swift",
+  "framework_version": "4.6.2",
+  "model": "Qwen/Qwen3.5-4B",
+  "swift_args": {
+    "model_kwargs": {
+      "use_kernels": false
+    },
+    "tuner_type": "lora",
+    "target_modules": [
+      "all-linear"
+    ],
+    "freeze_llm": false,
+    "freeze_vit": true,
+    "freeze_aligner": true,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "torch_dtype": "bfloat16",
+    "num_train_epochs": 1,
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "learning_rate": 0.0001,
+    "warmup_ratio": 0.03,
+    "gradient_checkpointing": true,
+    "max_length": 4096,
+    "max_pixels": 393216,
+    "truncation_strategy": "delete",
+    "packing": false,
+    "split_dataset_ratio": 0,
+    "strict": true,
+    "add_non_thinking_prefix": true,
+    "loss_scale": "default+ignore_empty_think",
+    "save_steps": 200,
+    "eval_steps": 200,
+    "eval_strategy": "steps",
+    "save_strategy": "steps",
+    "save_total_limit": 2,
+    "logging_steps": 10,
+    "dataset_num_proc": 1,
+    "dataloader_num_workers": 2,
+    "report_to": [
+      "none"
+    ],
+    "seed": 20261209
+  }
+}

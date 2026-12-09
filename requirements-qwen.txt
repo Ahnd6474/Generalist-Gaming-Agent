@@ -1,0 +1,11 @@
+# CUDA PyTorch is supplied by the school /opt/tools/pytorch runtime.
+ms-swift==4.6.2
+# datasets 4.8.x requires Hub <2; Transformers 5.26 requires Hub >=2.4.
+transformers==5.24.0
+peft==0.22.0
+datasets==4.8.4
+qwen-vl-utils>=0.0.14
+Pillow>=11
+numpy>=2
+pyarrow>=21
+zstandard>=0.25

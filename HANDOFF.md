@@ -1,5 +1,59 @@
 # 재시작 시 작업 인계
 
+## 2026-12-09: 2-GPU DDP로 본 학습 전환
+
+사용자가 두 GPU 사용을 요청해 할당된 세션 A6000 GPU0/1에 DDP로 전환했다. GPU0의 기존 약5.8GB 점유 프로세스는 종료하지 않았다. NCCL 2-rank all-reduce와 실제 LoRA4step DDP 학습/저장을 먼저 통과했다(.tools/qwen-ddp-smoke-result.json).
+
+현재 출력은 runs/qwen35-curriculum-2gpu-v1이다. primary 상태 data/state/qwen_training.json의 supervisor PID5386 / child PID5389를 따른다. single-GPU의 PID3558/3561 실행은 종료했고 원래 출력은 보존했다. 기존 단일GPU 최신 완전 저장 checkpoint-100에서 optimizer/scheduler와 함께 재개했다. 전환 직전 단일GPU 로그의 미저장 업데이트(최대140step)는 새 실행에서 재계산하므로 이전 로그와 새 로그를 섞어 진행률을 해석하지 말 것.
+
+실행 recipe는 .tools/qwen35-active-recipe-2gpu.json, CUDA_VISIBLE_DEVICES=0,1 / NPROC_PER_NODE=2이다. microbatch1×GPU2×gradient_accumulation8=전체배치16으로 유지했다. gradient checkpointing은 use_reentrant=False, ddp_find_unused_parameters=False, SDPA를 사용한다. 기존처럼 각 단계1epoch,100step 저장/단계 끝 전체 평가다. 최초 확인에서 재개 후120/575step, loss0.09178723/grad_norm0.05457713, 약3.285초/update로 단일GPU 약5.54초 대비 약1.7배였다. 최신 진행은 반드시 새 출력의 logging.jsonl을 다시 읽는다.
+
+training.qwen_sft는 NPROC_PER_NODE>1일 때 torch.distributed.run으로 rank를 시작한다. curriculum의 --resume-first는 첫 단계의 trainer checkpoint를 복원하고 뒤 단계는 이전 LoRA로 초기화한다. 출력은 새 폴더만 허용하므로 기존 경로에 --run을 중복 실행하지 않는다. 총배치와 LR는 유지했지만 world size 변경으로 단일GPU와 비트 단위 동일한 난수·샘플 순서를 주장하지 않는다. 런처/재개 테스트5개와 native17+GUI11개가 통과했다.
+
+## 2026-12-09: Qwen 본 학습 시작
+
+사용자가 학습 시작을 명시했다. 현재 실행은 runs/qwen35-curriculum-v1, 할당된 사용자 세션 A6000 GPU1이다. supervisor PID3558, curriculum PID3561. 상태는 data/state/qwen_training.json, 전체 stdout/stderr는 data/state/qwen_training.log, 단계 진행은 runs/qwen35-curriculum-v1/curriculum.json과 각 stage의 logging.jsonl을 읽는다. 중복 실행 방지는 data/state/qwen_training.lock의 flock이다. 새로운 --run을 동시에 실행하지 말 것.
+
+실행 순서는 01-inverse -> 02-native-policy -> 03-gga-gui, 각1epoch, LoRA16/alpha32/BF16, microbatch1/gradient accumulation16이다. 실행 recipe는 .tools/qwen35-active-recipe.json으로 고정했다. 전체 검증은 단계 끝(epoch), 체크포인트는100step마다, 최근2개를 유지하고 optimizer/RNG도 저장한다. 최초 확인에서 역동역학10/575step, loss0.148/grad_norm0.3566, GPU1 사용률100%였다. 이 수치는 최초 상태이며 최신 logging.jsonl을 다시 읽어야 한다.
+
+공유 A6000 여유0으로 나루 예약 대신 이미 할당된 세션의 유휴 GPU1을 사용했다. GPU0 기존 작업은 유지했다. SSH가 끊어져도 detached supervisor가 현재 세션에서 실행된다. 컨테이너 자체가 종료되면 checkpoint에서 해당 단계를 training.qwen_sft --resume으로 이어간다. --run은 기존 출력 폴더를 덮어쓰지 않는다.
+
+training.qwen_sft와 qwen_curriculum에 --model-path를 추가했다. .tools/models/Qwen3.5-4B의 HF revision attestation을 검사한 뒤 사용하므로 모델/커널을 재다운로드하지 않는다. --recipe도 curriculum 전체에 전달한다. 로컬모델 pin/경로 이탈/인자 전파 테스트3개 및 기존 native17+GUI11개가 통과했다. 본 학습은 smoke adapter가 아닌 원래 사전학습 모델에서 시작했다.
+
+## 2026-12-09: 외부 게임 변환과 Qwen 학습 준비 완료
+
+운영 서버는 /home/kasm-user/Generalist-Gaming-Agent다. 기존 collection READY/5284파일/490GB 원본과 audit/state를 그대로 사용했으며 새 수집은 시작하지 않았다. training/native_data.py가 실제 소비한 원본 234개를 SHA256/기존 audit overlay와 대조해 변환했다.
+
+최종 데이터는 data/qwen_sft/native-v2다. policy train86276 / validation12262, inverse train9197 / validation3483, native 이미지187833개. 기존 MiniWoB GUI는 train29369 / validation8659 / JPEG3597개다. native-v1은 SUPERSEDED.json으로 차단한다. 기존 정확 중복7241건/검증 중복6706건 제외에 더해, 과제 이름을 제외하고 비교한 BabyAI 기호 관측·목표 중복19건을 v2에서 추가 제거했다.
+
+Atari는 RGBA의 4개 grayscale history 채널을 각각 이미지로 보존한다. BabyAI는 방향+147개 기호+목표 문장인 text 입력이다. Procgen은 native 15행동, Small Worlds는 v2 6행동이며 순수 scripted만 정책 SFT에 쓴다. random CoinRun과 Small Worlds의 noisy/random 자료는 2프레임 역동역학으로 분리한다. native_step은 게임 domain+원래 ID로 복원하는 외부 환경 API이고 GGA 브라우저 tool이 아니다. 마지막 GUI 단계가 공식 GGA 행동 형식을 학습한다. 기타 분류/QA/게임 코드에는 행동을 임의 생성하지 않았다.
+
+Atari/BabyAI/Procgen 초기 세트는 게임당 최대1024건/최대2파일, JAT episode당 최대16step의 예산이다. Small Worlds는 단계/split별4096건, CoinRun 역동역학은8192건의 별도 상한이다. 모든 원본 프레임을 materialize한 결과가 아니다. source split/episode/goal/ID/vector/license/revision은 provenance에 보존하며 test/probe 자료는 훈련에 넣지 않는다. CoinRun은 수집된 train만 사용하고 전용 validation을 꾸며내지 않았다.
+
+전용 환경 .tools/qwen-env: ms-swift4.6.2, Transformers5.24.0, PEFT0.22.0, Datasets4.8.4, Hub1.33.0, PyTorch2.14.1+cu126. requirements-qwen.txt 및 constraints requirements-qwen.lock.txt를 함께 사용한다. 5.26과 Datasets4.8.4는 Hub 버전 요구가 충돌한다. USE_HUB_KERNELS=0으로 추가 Hub CUDA 커널 다운로드를 끈다. 모델은 .tools/models/Qwen3.5-4B에 revision851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a로 받았다.
+
+실제 GPU 확인: .tools/qwen-direct-smoke-v2/out/result.json status=passed, A6000의 할당된 사용자 세션 GPU1에서 7step, loss/grad 유한, 검증과 LoRA496 tensors 저장, B 가중치 비영 업데이트, 시각부 adapter 없음. 공유 GPU 첫 작업 beec4075cf는 추가 Mamba CUDA binary 다운로드 중 30분 시간 초과했다. 후속 공유 예약 1b45647b46는 낮 시간 large 등급 여유 GPU가 0장이어서 취소했고, 사용자 세션의 유휴 GPU1에서 timeout900초 제한으로 수정된 검증을 마쳤다. 전체 커리큘럼 학습은 시작하지 않았다. smoke adapter를 본 학습의 초기 adapter로 재사용하지 말 것.
+
+실행 준비물: .tools/qwen-train-job 약1.03GB, training.qwen_curriculum의 inverse -> native policy -> GGA GUI 순서, 각 단계는 이전 LoRA 가중치를 읽고 optimizer를 재설정한다. 기본은 plan 출력이고 --run 때만 학습한다. scripts/prepare_qwen_job.py가 코드+정제 데이터만 묶고 이미지 절대 경로/manifest를 재생성해 검증한다. raw/모델가중치/가상환경/자격 증명은 묶지 않는다. 시간 제한으로 중단하면 training.qwen_sft --resume으로 해당 단계를 이어간다. 자세한 설명은 docs/native_training.md.
+
+공식 게임 자산62개는 동일한 local assets.sha256 목록과 모든 바이트를 대조해 서버에 복원했다. data/audit/local_asset_restore.json 참고. 최종 서버 전체126 tests 오류0/skip15, 신규 native17+기존GUI11 tests 통과. Ruff 및 실제 bundle 검증/학습 dry run 통과. 실제 게임 실행 성공률·전체 SFT 성능은 아직 측정하지 않았다.
+
+D:는 현재 연결된 Windows 환경에 없어, 로컬 복사본은 GitHub Desktop이 사용한 C:/Users/HOME/Documents/GitHub/Generalist-Gaming-Agent다. 서버 Git HEAD가 과거 base이며 dirty 상태라도 reset/checkout하지 말 것. 이전 모델 호출 그래프 커밋70e9129는 보존했다. 이번 변환/학습 준비 변경의 commit/push는 아직 하지 않았다.
+
+## 2026-12-09: 전체 수집 READY + Qwen GUI SFT 변환
+
+서버의 공개 원본 5,284파일 / 489,977,862,940바이트 파이프라인이 2026-12-09 00:46 KST에 완료되어 data/READY.json이 생성됐다. 전수검사 pass5267/filtered17, source_errors/unresolved_issues/복구 오류0. LFS 파일 참조407개(고유 객체404), 수정ZIP3개, PNG프로필CRC9개, 빈에셋2개 제외를 재검증했다. MiniWoB GUI 후보38,028쌍/JPEG3597개. PID40056은 정상 종료했다.
+
+사용자의 Qwen3.5-4B 학습용 변환 요청으로 training/qwen_data.py를 추가하고 서버 data/qwen_sft/miniwob-v1에 실제 변환했다. train29369 / validation8659 / images3597. task family별 heldout + image/episode 중복 차단, source split 보존, SHA256/PIL/공식 action 재검증. 대부분 클릭이므로 GUI 행동 SFT warm-up이며 전체 게임 행동 어댑터나 thinking 학습 자료는 아니다.
+
+training/qwen_sft.py는 ms-swift4.6.2의 언어부 LoRA(rank16/alpha32) 계획을 기본 출력하고 --run을 명시할 때만 학습한다. config/qwen35_gui_lora.json, docs/qwen_sft.md 참고. Qwen 모델 revision은 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a. 실제 모델 다운로드·학습·GPU forward는 아직 하지 않았다.
+
+변환 코드·설정·문서를 로컬에도 복사했다. 신규 테스트11개는 양쪽 통과, 실제 bundle verify/dry run과 Ruff 통과. 전체 검사에서는 로컬 pyarrow/cv2 미설치(97 tests 중 import 오류3, skipped6), 서버 게임 자산4개 누락(109 tests 중 오류4, skipped15)이 남는다. 누락 게임은 off_line/blarglike/asteroid_capitalist/cavebots다. 전체 검사 통과나 실제 GPU 학습 준비 완료로 오해하지 말 것.
+
+앞선 그래프 구현 11개 파일은 로컬 C:/Users/HOME/Documents/GitHub/Generalist-Gaming-Agent에도 동일하게 반영했고 GitHub Desktop으로 main의 70e9129에 커밋·푸시했다. 서버 Git HEAD는 과거 base지만 코드 내용은 해당 커밋과 같다. 서버에서 데이터가 생성된 상태이므로 무작정 checkout/reset/새 수집을 하지 말 것.
+
+
+
 ## 2026-12-08: 학교 서버 모델 호출 그래프 구현
 
 사용자가 SSH 서버에 현재 저장소 설치 및 구현을 지시하여 작업 위치는 학교 세션의 `/home/kasm-user/Generalist-Gaming-Agent`이다. Windows D: 원본을 수정하거나 동기화한 것은 아니다. 변경은 서버 checkout에 있으며 commit/push는 하지 않았다.

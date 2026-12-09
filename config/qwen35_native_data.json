@@ -1,0 +1,11 @@
+{
+  "seed": 20261209,
+  "per_game_records": 1024,
+  "files_per_game": 2,
+  "steps_per_episode": 16,
+  "heldout_game_fraction": 0.1,
+  "smallworlds_records_per_split": 4096,
+  "coinrun_inverse_records": 8192,
+  "include_gui": true,
+  "notes": "Bounded balanced first training set. Increase budgets for larger exports; not every raw frame is materialized."
+}
