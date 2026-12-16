@@ -1,0 +1,125 @@
+{
+  "schema": "interactive-tool-GRPO-v1",
+  "parent": "runs/tool-use-sft-v1/train/final",
+  "grounding": "runs/runtime-sft-v2/train/final",
+  "group_size": 4,
+  "world_size": 2,
+  "groups": [
+    {
+      "game": "general_pong_v1",
+      "seed": 1371000
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1371001
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1371002
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1371003
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1371004
+    }
+  ],
+  "eval_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_maze_v1",
+    "general_tower_v2",
+    "asteroid_capitalist",
+    "cavebots"
+  ],
+  "eval_seeds": [
+    1375001,
+    1375002
+  ],
+  "eval_seconds": {
+    "general_pong_v1": 120,
+    "general_breakout_v1": 60,
+    "general_memory_v1": 60,
+    "general_target_v1": 60,
+    "general_maze_v1": 120,
+    "general_tower_v2": 60,
+    "asteroid_capitalist": 60,
+    "cavebots": 60
+  },
+  "train_seconds": 60,
+  "max_decisions": 512,
+  "train_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "asteroid_capitalist"
+  ],
+  "heldout_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_maze_v1",
+    "general_tower_v2",
+    "asteroid_capitalist",
+    "cavebots"
+  ],
+  "train_seeds": [
+    1371000,
+    1371001,
+    1371002,
+    1371003,
+    1371004
+  ],
+  "sampling_seed": 1373000,
+  "budget_seconds": 7200,
+  "lr": 5e-07,
+  "gamma_per_second": 0.997,
+  "call_cost": 1e-05,
+  "token_cost": 1e-07,
+  "time_cost": 1e-06,
+  "invalid_cost": 0.001,
+  "startup_failure_penalty": 0.02,
+  "max_cost_penalty": 0.01,
+  "save_rollout_tensors": true,
+  "startup_reward": {
+    "wait_cost_per_second": 1e-06,
+    "success_bonus": 0.02,
+    "failure_penalty": 0.02
+  },
+  "reward_balance": {
+    "progress_scale": 1,
+    "progress_cap": 1,
+    "stagnation_penalty": 0,
+    "stagnation_image_threshold": 0.006
+  },
+  "kl": {
+    "reference_checkpoint": "runs/joint-official-main-v2/final",
+    "reference_policy_version": 71,
+    "trainable_sha256": "6276b0e6ca8c380d46243ef8386ff89fdf33cb3cac7b27b184847f17b0dfb16b",
+    "adapter_file_sha256": "6fa39e40acd83361bd4b2657ff0b2be5e146063ddc5f62116487cb82c0e9dd42",
+    "beta": 0.02,
+    "cache_memory_mib": 512,
+    "mode": "penalty_only"
+  },
+  "ppo": {
+    "clip_ratio": 0.2,
+    "target_kl": 0.02,
+    "epochs": 2,
+    "minibatch_calls_per_rank": 16,
+    "normalize_advantages": false,
+    "advantage_epsilon": 1e-08
+  },
+  "runtime": {
+    "max_calls": 4,
+    "max_depth": 3,
+    "max_tokens": 128,
+    "max_time_s": 30,
+    "max_frame_actions": 8
+  }
+}

@@ -70,7 +70,7 @@ class CollectionTests(unittest.TestCase):
             games="train",
             store=folder / "games",
             episodes=1,
-            agent="graph",
+            agent="graph-legacy",
             seed=0,
             output=folder / "episodes",
             seconds=5,

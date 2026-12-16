@@ -1,8 +1,8 @@
-"""Official graph-agent entry point; ship the three sibling implementation files too."""
+"""Dynamic main/sub-agent official entry point. Legacy: graph_interface.GraphAgent."""
 
 if __package__:
-    from .graph_interface import GraphAgent as Agent
+    from .delegation import DelegatingAgent as Agent
 else:
-    from graph_interface import GraphAgent as Agent
+    from delegation import DelegatingAgent as Agent
 
 __all__ = ["Agent"]

@@ -50,7 +50,7 @@ python -m training.qwen_data verify data/qwen_sft/miniwob-v1
 - system/user/이미지 토큰은 정답 loss에서 제외한다. loss_scale=default+ignore_empty_think와 add_non_thinking_prefix를 사용한다.
 - 검증 JSONL을 명시하고 내부 random split은 끈다.
 - max_length=4096, truncation_strategy=delete로 과도한 샘플을 통째로 제외한다. 모델 템플릿 전처리 때 실제 포함/제외 행 수를 확인해야 한다. 이미지 토큰을 잘라서 학습하지 않는다.
-- 전용 환경 설치와 실제 Qwen 템플릿 처리, A6000의 7-step forward/backward 및 LoRA 저장을 검증했다. 전체 학습과 실제 게임 성공률 측정은 아직 하지 않았다.
+- 전용 환경 설치와 실제 Qwen 템플릿 처리, A6000의 7-step forward/backward 및 LoRA 저장을 검증했다. 전체 커리큘럼과 공개 게임의 소규모 실플레이 검사를 마쳤다. 아래 최신 실측 항목을 따른다.
 
 설정은 config/qwen35_gui_lora.json, 실행기는 training/qwen_sft.py다.
 
@@ -82,3 +82,34 @@ python -m training.qwen_sft --data data/qwen_sft/miniwob-v1 --output runs/qwen35
 - [Qwen3.5 학습 가이드](https://swift.readthedocs.io/en/v4.1/BestPractices/Qwen3_5-Best-Practice.html)
 
 외부 게임과 단계별 adapter 이어 학습은 [native_training.md](native_training.md)를 참고한다. 실행 묶음은 .tools/qwen-train-job에 준비하며 본 학습은 별도 명시적 실행이 필요하다.
+
+## 2026-12-09 추론 병목 실측과 캐시 호환
+
+전체 커리큘럼은 완료됐다. 최종 adapter는 runs/qwen35-curriculum-2gpu-v1/03-gga-gui/v0-20261209-173519/checkpoint-1836이다.
+
+현재 ms-swift4.6.2의 Qwen3.5 비-SP 래퍼는 cache_params만 전달하고 kwargs의 새 cache 인자를 버렸다. Transformers5.24.0의 DeltaNet 층은 cache를 받아 convolution/recurrent state를 갱신하므로 상태가 누락됐다. 캐시를 끈 임시 회피는 매 출력 토큰에 전체 텍스트 입력을 재계산하는 비용을 냈다. 현재 버전 조합의 문제이며 캐시 자체의 일반적 한계가 아니다.
+
+submission/qwen_runtime.py의 enable_qwen35_cached_inference는 eval 모드·비-SP·알려진 함수 서명을 확인하고, 해당 인스턴스에만 native forward를 복원한다. 설치 패키지, 전역 클래스, 학습 경로는 변경하지 않으며 Accelerate 외부 hook도 유지한다. 새 추론 프로세스마다 명시적으로 적용해야 한다. HTTP 클라이언트인 submission/agent.py가 원격 모델 서버를 자동 패치하지는 않는다.
+
+    from submission.qwen_runtime import enable_qwen35_cached_inference
+    engine.model.eval()
+    patched_layers = enable_qwen35_cached_inference(engine.model)
+    engine.model.generation_config.use_cache = True
+
+A6000 한 장의 동일 초기 화면/전체 프롬프트3428토큰/출력17토큰 비교:
+
+- 캐시 없음14.567초, 수정 캐시1.473초, 반복1.508초. 응답은 같은 press_key/Space JSON.
+- 전처리 약14ms, 이미지 인코더 약25ms. 이미지 인코더는 캐시 없음에도 요청당1회였다. 반복 계산 병목은 언어부였다.
+- 캐시 없음: 입력길이3428,3429,3430,...으로17회 forward. 복원 후3428토큰 prefill과1토큰씩 decode. prefill약0.85초가 남는다.
+- Asteroid 초기 입력3455토큰/출력26토큰은 수정 후1.851초.
+- .tools/inference-profile-v1/report.json에 CUDA event와 CPU wall time 원자료를 저장했다. stage 시간은 중첩되므로 합산하지 않는다. 모델 로딩/최초 워밍업은 위 비교에서 제외했다.
+- 실제 공개 게임30초씩 재검사 .tools/play-eval-cached-v1: Off Line평균1.924초/15응답, Asteroid2.318초/12응답. 형식27/27 유효,25/27 적용(2개는 종료 후 도착). Off Line46점, Asteroid미시작. 이전60초 평가와 예산이 다르므로 점수 향상 비교로 쓰지 않는다.
+- .tools/test_qwen_cache_compat.py의 캐시 전달·Accelerate hook·중복 적용·학습/SP 거절·기존 패치 보존 검사5건 통과.
+
+## 다음 지도학습의 좌표 회귀 설계
+
+현재 SFT는 응답 토큰 CE이며 좌표 MSE/Huber head는 아직 구현하지 않았다. 생성 JSON을 파싱한 정수에 MSE를 적용하면 argmax/문자열 파싱 때문에 언어 모델까지 미분이 이어지지 않는다. 관측과 행동 query의 출력 전 hidden state에 2차원 회귀 head를 붙이고 x/(W-1), y/(H-1)로 정규화한 정답을 쓰는 방식이 가능하다. 좌표 없는 행동은 좌표 손실을 mask하고 행동 종류·키·지속시간 등의 손실과 결합한다. 출력 전 표현을 사용해 정답 좌표 token이 입력으로 유출되지 않게 한다.
+
+MSE는 유효 타깃이 여럿이면 버튼 사이 평균으로 수렴할 수 있다. GUI train29369행의 동일 이미지/사용자문맥 그룹2999개 중2039개는 서로 다른 행동 JSON을 갖는다(해당 행28409개). 이것만으로 오염이라 판단하지 않는다. 클릭 흔들림·여러 유효 타깃·단계 문맥 누락을 구분해야 한다. bbox/유효영역이 실제로 있는 자료는 영역 손실/heatmap도 검토하되 누락 bbox를 생성하지 않는다.
+
+GUI click29111/move245/press_key13을 반복하는 것만으로 키 유지·방향 조작·연속 제어가 학습되지는 않는다. 관측-행동 시점 정합성을 검토한 성공 시연과 키보드/held/sequence 자료를 보강하고 실제 점수·target-hit·입력별 성능으로 확인한다. 이 문단은 후속 설계이며 새 학습을 시작한 기록이 아니다.

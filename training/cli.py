@@ -78,8 +78,8 @@ def _collect(args):
     reward_scale = getattr(args, "graph_reward_scale", 1.0)
     if not math.isfinite(reward_scale) or reward_scale <= 0:
         raise ValueError("graph reward scale must be positive and finite")
-    if learn_router and args.agent != "graph":
-        raise ValueError("--learn-graph-router requires --agent graph")
+    if learn_router and args.agent != "graph-legacy":
+        raise ValueError("--learn-graph-router is legacy-only; use --agent graph-legacy, or training.joint_online for shared-Qwen RL")
     definitions = [(game_id, get_game(game_id, args.store)) for game_id in selected]
     if learn_router and any(
         definition.split != "train" for _, definition in definitions
@@ -89,7 +89,11 @@ def _collect(args):
         )
     if args.agent == "random":
         agent = RandomAgent(args.seed)
-    elif args.agent == "graph":
+    elif args.agent in {"graph", "subagents"}:
+        from submission.delegation import DelegatingAgent
+
+        agent = DelegatingAgent()
+    elif args.agent == "graph-legacy":
         from submission.call_graph import GraphConfig
         from submission.graph_interface import GraphAgent
 
@@ -101,9 +105,9 @@ def _collect(args):
         if learn_router and learn_router.exists():
             agent.router.load(learn_router)
     elif args.agent == "llm":
-        from submission.agent import Agent
+        from submission.llm_interface import LLMAgent
 
-        agent = Agent()
+        agent = LLMAgent()
     else:
         agent = load_agent(args.agent)
     failed = 0
@@ -206,7 +210,7 @@ def main(argv=None):
         help="sample, train, validation, test, all or comma-separated ids",
     )
     collect.add_argument(
-        "--agent", default="random", help="random, llm, graph, or path to an Agent file"
+        "--agent", default="random", help="random, llm, graph/subagents (call-return), graph-legacy, or path to an Agent file"
     )
     collect.add_argument(
         "--learn-graph-router",

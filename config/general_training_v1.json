@@ -1,0 +1,134 @@
+{
+  "schema": "general-game-training-v1",
+  "abilities": {
+    "continuous": [
+      "general_pong_v1",
+      "general_breakout_v1"
+    ],
+    "combat": [
+      "general_invaders_v1"
+    ],
+    "timing": [
+      "general_gravity_v1"
+    ],
+    "planning": [
+      "general_maze_v1",
+      "general_laser_v1"
+    ],
+    "memory": [
+      "general_memory_v1"
+    ],
+    "pointing": [
+      "general_target_v1"
+    ],
+    "resources": [
+      "general_dive_v1",
+      "general_tower_v2"
+    ],
+    "strategy": [
+      "external_2048_v2",
+      "general_mines_v1"
+    ],
+    "official_rehearsal": [
+      "off_line",
+      "asteroid_capitalist",
+      "blarglike"
+    ]
+  },
+  "heldout_games": [
+    "cavebots"
+  ],
+  "eval_games": [
+    "off_line",
+    "asteroid_capitalist",
+    "blarglike",
+    "cavebots"
+  ],
+  "eval_seeds": [
+    981001,
+    981002
+  ],
+  "eval_seconds": 120,
+  "train_seed_start": 971000,
+  "train_seed_stop": 979000,
+  "model": ".tools/models/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "parent": "runs/main-point-sft-v1/train/final",
+  "grounding_parent": "runs/main-point-sft-v1/train/final",
+  "parent_pins": {
+    "adapter/adapter_model.safetensors": "0d4e7310641e9f04687e5604e6dbd37fc2cf798c7343ae4c707c9a4dcf9b59d2",
+    "point_head.safetensors": "f8639ee383b0d8fe53e9cde532d7a17023c35116565a12b399b79f62d64da7e1",
+    "point_head.json": "b2883b107ad090424300122c70071735ff3215a3010c8eff3c29fea7d889b76e"
+  },
+  "readiness": ".tools/general-prepare-v1/readiness.json",
+  "sft_data": ".tools/general-prepare-v1/action-sft",
+  "world_size": 2,
+  "rollout_mode": "fixed-step",
+  "step_frames": 4,
+  "grounding_mode": "frozen-parent-branch",
+  "rank": 8,
+  "temperature": 0.6,
+  "max_pixels": 65536,
+  "point_pixels": 262144,
+  "episodes": 4000,
+  "seconds": 30,
+  "max_decisions": 128,
+  "budget_hours": 72,
+  "minimum_free_gib": 50,
+  "lr": 5e-07,
+  "lr_final": 1e-07,
+  "gamma_per_second": 0.997,
+  "seed": 123,
+  "eval_every": 256,
+  "save_every": 25,
+  "reward_floors": {
+    "general_gravity_v1": 66
+  },
+  "runtime": {
+    "max_calls": 4,
+    "max_depth": 3,
+    "max_tokens": 128,
+    "max_time_s": 30,
+    "max_frame_actions": 8
+  },
+  "kl": {
+    "reference_checkpoint": "runs/joint-official-main-v2/final",
+    "reference_policy_version": 71,
+    "trainable_sha256": "6276b0e6ca8c380d46243ef8386ff89fdf33cb3cac7b27b184847f17b0dfb16b",
+    "adapter_file_sha256": "6fa39e40acd83361bd4b2657ff0b2be5e146063ddc5f62116487cb82c0e9dd42",
+    "beta": 0.02,
+    "cache_memory_mib": 512,
+    "mode": "penalty_only"
+  },
+  "ppo": {
+    "clip_ratio": 0.2,
+    "target_kl": 0.02,
+    "epochs": 2,
+    "minibatch_calls_per_rank": 16,
+    "normalize_advantages": true,
+    "advantage_epsilon": 1e-08
+  },
+  "eval_external_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_invaders_v1",
+    "general_gravity_v1",
+    "general_maze_v1",
+    "general_laser_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_dive_v1",
+    "general_tower_v2",
+    "external_2048_v2",
+    "general_mines_v1"
+  ],
+  "eval_external_seconds": 30,
+  "reward_metrics": {
+    "general_tower_v2": "kill_points"
+  },
+  "reward_references": {},
+  "reward_calibration": {
+    "path": ".tools/general-prepare-v1/gravity-start-only.json",
+    "sha256": "3576c67098e90fb81b1caf3953efbdc42cdf38c23121a4a859eabd09afa6b622"
+  }
+}

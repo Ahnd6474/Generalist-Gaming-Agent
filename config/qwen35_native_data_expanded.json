@@ -1,0 +1,11 @@
+{
+  "seed": 20261209,
+  "per_game_records": 8192,
+  "files_per_game": 8,
+  "steps_per_episode": 64,
+  "heldout_game_fraction": 0.1,
+  "smallworlds_records_per_split": 32768,
+  "coinrun_inverse_records": 8192,
+  "include_gui": true,
+  "notes": "Expanded expert-native candidate: 8x per-game record cap; original seed and held-out game fraction retained. Random CoinRun inverse budget unchanged. Planned only; realized rows depend on source limits and deduplication."
+}

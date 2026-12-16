@@ -1,9 +1,156 @@
 # Generalist-Gaming-Agent
 
+현재 컴퓨터의 로컬 작업 경로는 **`C:\Users\HOME\Documents\GitHub\Generalist-Gaming-Agent`**입니다. 2026-12-16 서버의 최신 코드·설정·문서를 이 경로로 동기화했습니다. 과거 문서에 남은 D: 경로는 다른 컴퓨터에서 작성한 이력입니다.
+
+장기 학습은 `dshs-7e5eb360`의 `/home/kasm-user/Generalist-Gaming-Agent/runs/tool-grpo-long-v1`에서 계속 실행합니다. 최신 상태는 서버의 `owner-state.json`, `run-state.json`, `latest.json`을 확인합니다.
+
+## 도구 선택 GRPO 단기 실험 완료 (2026-12-15)
+
+정책1176에서 같은게임·시드의4후보를비교하는 GRPO를 GPU2장으로 실행해 정책1179를 저장했습니다.
+실제 token확률·입력·호출비용·실행경계보상원장을 연결했고, reference71/좌표1080을 고정했습니다.
+후보20개 중3그룹에서18 Adam step을 적용했습니다. 실제학습은12플레이/217응답/출력4,906token으로연결검증용파일럿규모입니다. Pong동률그룹은건너뛰고 Breakout확률불일치그룹은격리했습니다.
+
+새시드8게임 전후32판의 정규화macro는 **0.183503→0.199030, 약8.5% 상승**했습니다.
+Memory2/2→5/4쌍, Asteroid60/540→720/830은개선했지만 Breakout100/362→0/0·Target평균하락·Tower한판미시작이남았습니다.
+추가새시드서브진단8판에서는전후모두4/4서브성공이라, 특정평가/샘플링조건에서의불안정성을확인했습니다.
+주평가와사후진단을분리했고 기본정책으로승격하지않았습니다.
+
+최대old-policy KL .004872(<target.02), reference71 beta.02/clip.2 유지.
+117회귀/Ruff·실제확률/모델/optimizer/두rank RNG/소스/기존파일보존검증통과, 모든작업종료입니다.
+[방법·후보별대조·전게임점수·서브퇴행·재현CLI](docs/tool_grpo_pilot.md).
+서버체크포인트 runs/tool-grpo-v2/final, D:미연결로서버만반영/commit·push없음.
+
+## 객체 선택 교정·Pong 추적 SFT 비교 완료 (2026-12-15)
+
+객체 ID/순서 교정, 카드 선택 가능 상태, 중복 조회 제어와 공개 픽셀 패들 추적을 추가하고 정책1272를 저장했습니다.
+실제8게임×2새시드×3조건48판 비교에서 **전체 정규화 평균은0.165823→0.149282→0.112984로 하락**했습니다.
+조건은1176기존/1176수정실행기/1272추가SFT입니다. 기본 정책으로 승격하지 않았습니다.
+
+Pong120초 득실점은 기존0–3/0–2에서 최종1–0/2–0, Breakout은70/80에서120/182로 개선했습니다.
+반면 Memory는3/3→1/0쌍, Target은1199/1684→942/589로 하락했습니다.
+객체 목표 검증4/24→11/24, 반환 후 재조회1/6→0/6이나 첫 항목 오선택3/24는 남았습니다.
+실게임 vision144→38회로 줄면서 wait_change12→85회가 늘어 대기 선택 편향이 남았습니다.
+
+105회귀/Ruff·모델/optimizer/데이터/소스/좌표1080/reference71 보존 검사 통과.
+모든 작업 종료/PPO중단 유지, D:미연결로 서버에만 반영했고 commit/push는 하지 않았습니다.
+[설계·교정 자료·전게임 점수·실패 분석·복원 방법](docs/object_tracking_sft.md).
+
+## 도구 사용 SFT·실제 게임 비교 완료 (2026-12-15)
+
+main/skill의호출선택·반환후응답·오류복구·도구없는직접행동을지도해정책1176을저장했습니다.
+기존1080의좌표용LoRA/head는고정했습니다. 검증30개CE .661174→.057600,
+tool이름라벨일치3/17→11/17, 반환값변형single-response검사값사용0/9→9/9입니다.
+단객체ID는반환목록을읽지만첫항목을고르는편향이남아교사대상선택은0/3이었습니다.
+
+| 새시드8게임의정규화macro | 1080+도구 | SFT1176 | 같은1176+형식정규화 |
+|---|---:|---:|---:|
+| 전체8종 |0.121773|0.176125|0.183332|
+| 수집6종 |0.153250|0.207125|0.216583|
+| 공식2종 |0.027344|0.083125|0.083576|
+
+원SFT비교32판과별도형식정규화진단16판을완료했습니다.
+형식어댑터는요청한Game입력명·인자를보존하고namespace만교정하며원모델로그를유지합니다.
+Pong/Maze/Tower는아직0점이고Cave는시작회복을확인한정도입니다.
+정규화진단은같은시드재사용이며독립sealedtest가아닙니다.
+[데이터·학습·전게임점수·반환값검사·한계](docs/tool_use_sft.md).
+69회귀/Ruff/저장본finite·optimizer·모델/좌표/reference보존검증통과.
+모든실험종료/PPO중단유지, 기본정책자동승격없음.
+
+## 이전 실험: 선택형 도구 구현·실제 비교 (2026-12-15)
+
+객체조회·객체ID행동 외에 행동효과확인, 짧은입력프로그램, 변화대기, main/skill 공유메모를 추가했습니다.
+모델이호출·복귀를선택하는방식이며 고정게임별라우터가 아닙니다.
+정책1080 가중치를 고정해8게임×2시드×2조건32판을평가했습니다.
+정규화평균은 **0.227406→0.161730으로 하락**했습니다.
+Asteroid는개선됐지만 Breakout/Target은하락했고 새도구를기본실행기로승격하지않았습니다.
+
+자율호출 vision25/effect3/object_action1/input_program1, wait_change/notes0.
+Asteroid의800ms키입력은실제로실행됐으나 조회결과활용·호출지연이남았습니다.
+55회귀·Ruff·별도native도구연동검사를통과했습니다.
+[도구설계·전수결과·범위·한계](docs/public_tools_experiment.md), runs/public-tools-v1/comparison.json 참고.
+옵트인연구용진입점 submission/tool_entrypoint.py, 모든실험종료/PPO중단유지입니다.
+
+## 완료: 실행기 교정·복습 SFT v2 (2026-12-15)
+
+좌표 head의 큰·불확실한 보정을 거부하고, 다음 정상 관측의 공개 픽셀로 Target 추적·카드 반복 회피를 적용했습니다.
+수정한 공식 복습 표집으로 정책1080 SFT를 완료하고, 같은959+수정실행기32판과 새1080+동일실행기32판을 실제 게임에서 비교했습니다.
+
+| 정규화 macro 평균 | 959 원실행기 | 959 수정실행기 | 새1080 수정실행기 |
+|---|---:|---:|---:|
+| 수집12게임 |0.085166|0.120239|0.141746|
+| 공식4게임 |0.015184|0.035232|0.031517|
+
+동일959에서 Memory 같은카드 연속클릭은21→1회, Target 좌표 기준 이미지 나이는 약2.7초→50~75ms로 줄었습니다.
+빠른픽셀경로는16~25ms지만 Qwen 전체 호출은 여전히약2초입니다.
+추가SFT의 수집게임 평균은 올랐으나 공식게임과 일부게임은 하락해1080을 기본정책으로 승격하지 않았습니다.
+각게임2개 재사용시드의 기술적비교입니다. [전게임 결과·수정·학습·한계](docs/runtime_sft_v2.md)와
+runs/runtime-sft-v2/comparison.json 참고. 44회귀검사·Ruff통과, 모든실험종료, PPO는계속중단상태입니다.
+
+## 이전 실험: 성공 시연 SFT·실제 평가 (2026-12-15)
+
+PPO838을 저장·중단하고 새12게임 성공 시연36판으로 main·sub-agent CE120회와 좌표head600회를 학습해 정책959를 저장했습니다. 전후32판씩과 head 제외6판을 실제 게임에서 평가했습니다. **전반적인 점수는 개선되지 않았습니다.** 새12게임의 정규화 평균0.09746→0.08517, 공식4게임0.07744→0.01518입니다. 새 게임의10초 내 시작 관측은15/24→20/24로 늘었지만, 좌표head 회귀·카드 반복·추론 지연이 남았습니다.
+
+[데이터·실제 결과·실패 분석·복습 표집 수정](docs/success_demonstration_sft.md)에 기록했습니다. 959는 실험 후보로 보존하고 기본 정책으로 승격하지 않았습니다. PPO는 계속 중단 상태입니다. [이전 12게임 PPO 준비 기록](docs/general_training_ready.md)도 보존합니다.
+
 Kaggle Generalist Gaming Agent 대회를 위한 게임 에이전트와 학습 기반 코드입니다.
 LLM/VLM 행동 인터페이스, 공개 게임 4개의 로컬 점수 판독기, 외부 웹 게임 등록,
 화면·행동·보상 수집 및 월드 모델용 시퀀스 로더를 제공합니다.
 저장 데이터로 학습하는 offline 학습기와 경험을 모으며 갱신하는 online 학습기도 포함합니다.
+
+## main 반환 후 행동·좌표 head SFT 결과
+
+[행동 정답 데이터·좌표 head·MSE SFT와 실제 게임 평가](docs/main_point_sft.md)를 완료했습니다.
+학습513/검증158개, 행동CE96step 및 좌표head800step에서 검증MSE best100step을 선택했습니다.
+실제 게임30판과 별도 무행동4판을 확인했고, **행동SFT의 실제 점수 향상을 확인했습니다.**
+
+| 실제 게임 원점수평균 | 부모730 | 행동SFT만 | SFT+좌표head |
+|---|---:|---:|---:|
+| Off Line |46|46.5|64|
+| Asteroid |5|855|825|
+| Blarglike |1|1|1|
+| Cavebots |24.75|46.75|110.25|
+
+앞의3게임은 각60초·2시드, Cavebots는120초·4시드입니다.
+Cavebots 10초내시작은1/4→1/4→4/4, 같은시드 무행동대조는94였습니다.
+좌표head가모든게임에서추가우위를주지는않았고 Blarglike의진행은개선되지않았습니다.
+검증main정답일치11/32→31/32, 좌표MSE .0269→.00403,
+41회귀·저장본weights/optimizer/reference71·실제head적용검증을통과했습니다.
+체크포인트는 runs/main-point-sft-v1/train/final(827), 상태는완료입니다.
+현재head는기존token-only PPO에바로연결할수없으며 좌표확률/ratio연결이필요합니다.
+
+## 보상·좌표·반복 교정 A/B 결과
+
+**짧은 A/B 학습과 실제 게임 평가를 완료했지만, 교정 B의 일관된 성능 향상은 확인하지 못했습니다.**
+[설정·실제 점수·실패 사례·검증 보고서](docs/behavior_ab_experiment.md)에 기록했습니다.
+같은 정책730/Adam에서 각각12판·PPO6배치를 학습해 A736/B744를 저장했습니다.
+모델 게임평가48판과 별도 무행동대조4판을 완료했습니다.
+Cavebots 학습후 원점수평균은 A70.50/B69.25, B학습전103.25, 무행동대조94였습니다.
+좌표예약평가는 A3/8→3/8, B0/8→0/8로 개선되지 않았습니다.
+
+실행 시점 보상 귀속, 시작·진행 보상 분리, 좌표/반복 교정 경로는 구현했습니다.
+B의 실제 보상347행과 미실행11개 sample의return=None 처리,
+체크포인트 유한성·Adam step·reference71/SHA 불변을 검증했고 회귀124개가 통과했습니다.
+정책71 고정 KL penalty(beta.02), PPO clip.2/old-policy targetKL.02를 유지했습니다.
+현재 data/state/qwen_training.json과 runs/ppo-ab-behavior-v1/run-state.json은 완료 상태입니다.
+이번 실험 뒤 새 장기 학습으로 자동 전환하지 않았습니다.
+
+이전72시간 PPO는12월14일18:15KST 정책730으로 정상 종료했습니다.
+[행동·보상 진단](docs/ppo_behavior_diagnosis.md), [PPO 설명](docs/joint_ppo.md),
+[이전 병렬 RL](docs/parallel_joint_rl.md), [시작 실패 교정](docs/startup_correction.md),
+[고정 KL 실행](docs/joint_kl_control.md), [장기 운영 기록](docs/joint_official_long.md)을 보존합니다.
+
+## 메인·서브 agent 공동 강화학습
+
+정책26에서 수행한 60에피소드 추가 공동 RL은 정책71로 완료됐습니다. [추가 실행 v2](docs/joint_official_more_v2.md)에서 설정·상태·로그를 확인하세요.
+
+메인과 sub-agent의 허용 연산을 분리한 JSON 프롬프트를 적용했습니다. 수정 내용과 고정 모델 비교는 [메인 return 오류 수정](docs/delegation_prompt_fix.md)을 참고하세요. 같은 가중치의 16회 실제 플레이 비교 결과는 [게임 점수 비교](docs/prompt_gameplay_comparison.md)에 기록했습니다.
+
+기존 SFT를 중단하고 수행한 공식 게임 공동 RL 30에피소드 본 실행은 완료됐습니다. 설정·상태·로그는 [본 실행 안내](docs/joint_official_main.md)를 참고하세요.
+
+고정 라우터 대신 메인이 coach/critic/perceive/skill을 호출하고 결과를 받아 복귀하는 실행기를 추가했습니다.
+공유 Qwen3.5-4B LoRA를 공식 공개 게임의 실제 플레이 보상으로 함께 업데이트합니다.
+기본 graph 진입점과 --agent graph/subagents가 이 실행기를 사용합니다. 기존 경로는 graph-legacy입니다.
+학습 방식·공개 게임 분리·실행 명령과 한계는 [공동 강화학습 문서](docs/joint_subagent_rl.md), 실제 GPU 역전파·재개·게임 점수는 [실행 검증 결과](docs/joint_subagent_rl_results.md)를 참고하세요.
 
 ## 데이터 준비: 수집·정제·검증 통합 실행
 
@@ -331,3 +478,33 @@ Atari·BabyAI·Procgen·Small Worlds·CoinRun 변환기는 `training/native_data
 `python -m training.native_data convert --data data/qwen_sft/native-v2`로 게임별 예산의 초기 학습 세트를 만들고, `python -m training.qwen_curriculum`으로 역동역학 → native 정책 → GGA GUI의 실행 계획을 확인합니다. `--run`을 명시할 때만 전체 학습합니다. 전용 환경은 `requirements-qwen.txt`, 학교 GPU용 실행 묶음은 `python scripts/prepare_qwen_job.py`로 준비합니다. 원본 490GB와 모델 가중치는 실행 묶음에 포함하지 않습니다.
 
 행동 형식, 평가 split, 적용 범위와 GPU 점검은 [외부 게임 학습 문서](docs/native_training.md)를 참고하세요.
+
+## 전체 수집 코퍼스 스트리밍 학습
+
+전체 수집 파일의 사용·보존·제외 사유와 상한 없는 지연 변환은 training/full_corpus.py, 2-GPU 학습은 training/full_sft.py를 사용한다. 이미지 복제 없이 원본을 읽어 변환하며 검증 split과 기존 최종 모델을 보존한다. 게임 코드 보조학습과 실제 행동 시연을 구분한다. 현재 실행·재개·한계는 [전량 학습 운영 문서](docs/full_corpus_training.md)를 따른다.
+
+
+## 3일 예산으로 추가 지도학습
+
+전체 원본은 보존하면서, 게임/행동별 표본·최대8스텝 시연·무손실 격자 표기·토큰 길이별 배치로 Qwen3.5-4B를 학습합니다.
+데이터의 원본 단위/유효 행/GUI 고유 화면 수와 실행 범위는 [데이터 구성 보고서](docs/data_composition.md)에,
+이전 병목 실측은 [학습 성능 보고서](docs/training_performance.md)에 기록했습니다.
+설정은 config/training_balanced_72h.json, 현재 실행 상태는 data/state/qwen_training.json입니다.
+3일 과정은 균형 있게 선택한 표본을 학습하며, 전체 raw frame을 한 번씩 소비했다는 뜻이 아닙니다.
+
+
+## 실제 게임 평가와 그래프 학습
+
+현재 adapter를 고정한 실제 시간 평가, 실행 검증형 실패 교정, 노드별 SFT 준비, 에피소드 return 기반 그래프 라우터 학습은 [graph curriculum 문서](docs/graph_curriculum.md)를 따른다. 진행 중인 72시간 본학습과 별도로 실행한다.
+
+
+### GRPO 학습 속도 최적화 (2026-12-16)
+
+두 A6000에서 실제 Memory G4 그룹의 업데이트가 457.68초에서 379.91초로 줄었다(17.0% 시간 감소, 1.205배 처리량). 같은 72개 응답과 trajectory weight를 문맥 비용에 따라 GPU에 균등 배정한다. 원래 모델 커널·정밀도·정책71·full-vocabulary KL·확률 검증·rollback은 유지한다. 재배정으로 minibatch 구성은 달라진다. 게임 진행 시간을 포함한 전체 본학습 단축률과 게임 점수 개선은 별도 측정이 필요하다.
+
+옵트인 preset은 `config/tool_grpo_fast_v1.json`; `scripts.prepare_tool_grpo --config config/tool_grpo_fast_v1.json --out runs/NEW --check`로 검사한다. 제공 preset은 부모1176의 5그룹 파일럿이며 새 장기 학습은 시작하지 않았다. [측정·검증·운영 문서](docs/tool_grpo_speed.md) 참조.
+
+
+### 도구 GRPO 장기 학습 (2026-12-16)
+
+정책1179의 Adam·rank RNG를 이어받는 GPU2장 장기 실행 설정은 `config/tool_grpo_long_v1.json`이다. 외부12게임+공식Asteroid에서 G4 후보비교, 유효300그룹 목표/최대72시간. 정책71·full KL·PPO clip·실제 확률검증과 GPU 균형화를 유지한다. 주기 평가·원자적 저장·제한된 재개를 연결했다. 실제 상태는 `runs/tool-grpo-long-v1/owner-state.json`, `run-state.json`, `latest.json`에서 확인한다. [운영 및 평가 문서](docs/tool_grpo_long.md).

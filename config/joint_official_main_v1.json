@@ -1,0 +1,68 @@
+{
+  "train_games": [
+    "off_line",
+    "asteroid_capitalist",
+    "blarglike"
+  ],
+  "heldout_games": [
+    "cavebots"
+  ],
+  "train_seeds": [
+    6101,
+    6102,
+    6103,
+    6104,
+    6105,
+    6106,
+    6107,
+    6108,
+    6109,
+    6110,
+    6111,
+    6112,
+    6113,
+    6114,
+    6115,
+    6116,
+    6117,
+    6118,
+    6119,
+    6120,
+    6121,
+    6122,
+    6123,
+    6124,
+    6125,
+    6126,
+    6127,
+    6128,
+    6129,
+    6130
+  ],
+  "eval_seeds": [
+    5101,
+    5102
+  ],
+  "episodes": 30,
+  "seconds": 120,
+  "gamma_per_second": 0.997,
+  "lr": 1e-06,
+  "temperature": 0.6,
+  "rank": 8,
+  "max_pixels": 65536,
+  "call_cost": 0.0001,
+  "token_cost": 1e-06,
+  "time_cost": 1e-05,
+  "invalid_cost": 0.001,
+  "seed": 123,
+  "max_decisions": 128,
+  "diagnostic_delegate_first": false,
+  "require_joint_gradient": false,
+  "runtime": {
+    "max_calls": 6,
+    "max_depth": 3,
+    "max_tokens": 96,
+    "max_time_s": 30,
+    "max_frame_actions": 8
+  }
+}

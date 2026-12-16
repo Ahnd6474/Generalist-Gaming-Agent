@@ -1,6 +1,8 @@
-"""GGA entry point; ship llm_interface.py alongside this file."""
+"""Default GGA entry point: shared-model main/sub-agent call-return runtime."""
 
 if __package__:
-    from .llm_interface import LLMAgent as Agent
+    from .delegation import DelegatingAgent as Agent
 else:
-    from llm_interface import LLMAgent as Agent
+    from delegation import DelegatingAgent as Agent
+
+__all__ = ["Agent"]

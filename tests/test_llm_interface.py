@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 from gga.agent_worker import load_agent
 from gga.protocol import Observation, tools, validate
-from submission.agent import Agent
+from submission.flat_agent import Agent
 from submission.llm_interface import (
     BackendError, ChatCompletionsBackend, LLMConfig, parse_response,
 )

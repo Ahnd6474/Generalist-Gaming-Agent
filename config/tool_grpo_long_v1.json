@@ -1,0 +1,4066 @@
+{
+  "schema": "interactive-tool-GRPO-v1",
+  "parent": "runs/tool-grpo-v2/final",
+  "grounding": "runs/runtime-sft-v2/train/final",
+  "group_size": 4,
+  "world_size": 2,
+  "groups": [
+    {
+      "game": "general_target_v1",
+      "seed": 1581000
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581001
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581002
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581003
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581004
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581005
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581006
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581007
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581008
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581009
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581010
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581011
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581012
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581013
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581014
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581015
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581016
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581017
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581018
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581019
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581020
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581021
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581022
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581023
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581024
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581025
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581026
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581027
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581028
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581029
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581030
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581031
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581032
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581033
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581034
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581035
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581036
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581037
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581038
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581039
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581040
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581041
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581042
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581043
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581044
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581045
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581046
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581047
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581048
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581049
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581050
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581051
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581052
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581053
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581054
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581055
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581056
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581057
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581058
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581059
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581060
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581061
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581062
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581063
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581064
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581065
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581066
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581067
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581068
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581069
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581070
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581071
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581072
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581073
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581074
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581075
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581076
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581077
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581078
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581079
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581080
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581081
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581082
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581083
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581084
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581085
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581086
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581087
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581088
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581089
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581090
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581091
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581092
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581093
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581094
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581095
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581096
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581097
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581098
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581099
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581100
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581101
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581102
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581103
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581104
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581105
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581106
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581107
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581108
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581109
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581110
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581111
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581112
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581113
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581114
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581115
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581116
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581117
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581118
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581119
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581120
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581121
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581122
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581123
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581124
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581125
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581126
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581127
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581128
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581129
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581130
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581131
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581132
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581133
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581134
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581135
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581136
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581137
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581138
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581139
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581140
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581141
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581142
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581143
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581144
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581145
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581146
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581147
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581148
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581149
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581150
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581151
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581152
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581153
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581154
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581155
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581156
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581157
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581158
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581159
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581160
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581161
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581162
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581163
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581164
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581165
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581166
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581167
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581168
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581169
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581170
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581171
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581172
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581173
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581174
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581175
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581176
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581177
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581178
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581179
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581180
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581181
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581182
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581183
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581184
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581185
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581186
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581187
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581188
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581189
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581190
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581191
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581192
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581193
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581194
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581195
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581196
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581197
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581198
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581199
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581200
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581201
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581202
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581203
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581204
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581205
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581206
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581207
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581208
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581209
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581210
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581211
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581212
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581213
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581214
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581215
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581216
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581217
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581218
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581219
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581220
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581221
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581222
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581223
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581224
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581225
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581226
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581227
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581228
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581229
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581230
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581231
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581232
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581233
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581234
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581235
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581236
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581237
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581238
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581239
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581240
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581241
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581242
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581243
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581244
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581245
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581246
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581247
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581248
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581249
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581250
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581251
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581252
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581253
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581254
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581255
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581256
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581257
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581258
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581259
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581260
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581261
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581262
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581263
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581264
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581265
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581266
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581267
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581268
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581269
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581270
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581271
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581272
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581273
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581274
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581275
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581276
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581277
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581278
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581279
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581280
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581281
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581282
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581283
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581284
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581285
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581286
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581287
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581288
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581289
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581290
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581291
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581292
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581293
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581294
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581295
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581296
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581297
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581298
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581299
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581300
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581301
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581302
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581303
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581304
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581305
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581306
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581307
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581308
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581309
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581310
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581311
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581312
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581313
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581314
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581315
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581316
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581317
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581318
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581319
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581320
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581321
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581322
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581323
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581324
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581325
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581326
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581327
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581328
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581329
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581330
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581331
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581332
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581333
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581334
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581335
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581336
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581337
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581338
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581339
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581340
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581341
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581342
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581343
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581344
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581345
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581346
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581347
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581348
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581349
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581350
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581351
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581352
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581353
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581354
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581355
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581356
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581357
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581358
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581359
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581360
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581361
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581362
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581363
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581364
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581365
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581366
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581367
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581368
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581369
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581370
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581371
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581372
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581373
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581374
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581375
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581376
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581377
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581378
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581379
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581380
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581381
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581382
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581383
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581384
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581385
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581386
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581387
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581388
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581389
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581390
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581391
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581392
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581393
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581394
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581395
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581396
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581397
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581398
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581399
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581400
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581401
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581402
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581403
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581404
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581405
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581406
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581407
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581408
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581409
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581410
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581411
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581412
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581413
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581414
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581415
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581416
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581417
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581418
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581419
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581420
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581421
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581422
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581423
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581424
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581425
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581426
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581427
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581428
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581429
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581430
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581431
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581432
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581433
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581434
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581435
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581436
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581437
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581438
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581439
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581440
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581441
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581442
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581443
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581444
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581445
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581446
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581447
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581448
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581449
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581450
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581451
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581452
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581453
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581454
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581455
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581456
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581457
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581458
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581459
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581460
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581461
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581462
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581463
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581464
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581465
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581466
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581467
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581468
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581469
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581470
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581471
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581472
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581473
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581474
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581475
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581476
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581477
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581478
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581479
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581480
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581481
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581482
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581483
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581484
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581485
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581486
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581487
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581488
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581489
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581490
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581491
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581492
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581493
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581494
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581495
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581496
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581497
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581498
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581499
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581500
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581501
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581502
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581503
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581504
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581505
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581506
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581507
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581508
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581509
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581510
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581511
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581512
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581513
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581514
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581515
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581516
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581517
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581518
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581519
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581520
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581521
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581522
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581523
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581524
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581525
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581526
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581527
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581528
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581529
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581530
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581531
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581532
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581533
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581534
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581535
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581536
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581537
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581538
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581539
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581540
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581541
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581542
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581543
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581544
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581545
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581546
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581547
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581548
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581549
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581550
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581551
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581552
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581553
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581554
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581555
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581556
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581557
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581558
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581559
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581560
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581561
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581562
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581563
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581564
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581565
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581566
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581567
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581568
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581569
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581570
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581571
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581572
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581573
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581574
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581575
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581576
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581577
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581578
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581579
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581580
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581581
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581582
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581583
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581584
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581585
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581586
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581587
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581588
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581589
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581590
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581591
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581592
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581593
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581594
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581595
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581596
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581597
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581598
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581599
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581600
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581601
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581602
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581603
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581604
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581605
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581606
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581607
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581608
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581609
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581610
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581611
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581612
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581613
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581614
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581615
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581616
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581617
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581618
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581619
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581620
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581621
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581622
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581623
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581624
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581625
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581626
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581627
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581628
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581629
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581630
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581631
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581632
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581633
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581634
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581635
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581636
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581637
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581638
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581639
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581640
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581641
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581642
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581643
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581644
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581645
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581646
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581647
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581648
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581649
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581650
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581651
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581652
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581653
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581654
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581655
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581656
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581657
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581658
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581659
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581660
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581661
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581662
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581663
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581664
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581665
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581666
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581667
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581668
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581669
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581670
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581671
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581672
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581673
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581674
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581675
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581676
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581677
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581678
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581679
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581680
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581681
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581682
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581683
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581684
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581685
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581686
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581687
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581688
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581689
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581690
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581691
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581692
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581693
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581694
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581695
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581696
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581697
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581698
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581699
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581700
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581701
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581702
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581703
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581704
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581705
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581706
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581707
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581708
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581709
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581710
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581711
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581712
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581713
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581714
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581715
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581716
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581717
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581718
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581719
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581720
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581721
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581722
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581723
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581724
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581725
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581726
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581727
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581728
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581729
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581730
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581731
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581732
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581733
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581734
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581735
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581736
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581737
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581738
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581739
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581740
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581741
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581742
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581743
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581744
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581745
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581746
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581747
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581748
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581749
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581750
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581751
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581752
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581753
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581754
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581755
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581756
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581757
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581758
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581759
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581760
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581761
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581762
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581763
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581764
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581765
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581766
+    },
+    {
+      "game": "general_target_v1",
+      "seed": 1581767
+    },
+    {
+      "game": "general_memory_v1",
+      "seed": 1581768
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1581769
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1581770
+    },
+    {
+      "game": "general_invaders_v1",
+      "seed": 1581771
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1581772
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1581773
+    },
+    {
+      "game": "general_laser_v1",
+      "seed": 1581774
+    },
+    {
+      "game": "general_gravity_v1",
+      "seed": 1581775
+    },
+    {
+      "game": "general_dive_v1",
+      "seed": 1581776
+    },
+    {
+      "game": "external_2048_v2",
+      "seed": 1581777
+    },
+    {
+      "game": "general_mines_v1",
+      "seed": 1581778
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1581779
+    }
+  ],
+  "eval_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_maze_v1",
+    "general_tower_v2",
+    "asteroid_capitalist",
+    "cavebots"
+  ],
+  "eval_seeds": [
+    1375001,
+    1375002
+  ],
+  "eval_seconds": {
+    "general_pong_v1": 120,
+    "general_breakout_v1": 60,
+    "general_memory_v1": 60,
+    "general_target_v1": 60,
+    "general_maze_v1": 120,
+    "general_tower_v2": 60,
+    "asteroid_capitalist": 60,
+    "cavebots": 60
+  },
+  "train_seconds": 60,
+  "max_decisions": 512,
+  "train_games": [
+    "general_target_v1",
+    "general_memory_v1",
+    "asteroid_capitalist",
+    "general_breakout_v1",
+    "general_invaders_v1",
+    "general_pong_v1",
+    "general_maze_v1",
+    "general_laser_v1",
+    "general_gravity_v1",
+    "general_dive_v1",
+    "external_2048_v2",
+    "general_mines_v1",
+    "general_tower_v2"
+  ],
+  "heldout_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_maze_v1",
+    "general_tower_v2",
+    "asteroid_capitalist",
+    "cavebots"
+  ],
+  "train_seeds": [
+    1581000,
+    1581001,
+    1581002,
+    1581003,
+    1581004,
+    1581005,
+    1581006,
+    1581007,
+    1581008,
+    1581009,
+    1581010,
+    1581011,
+    1581012,
+    1581013,
+    1581014,
+    1581015,
+    1581016,
+    1581017,
+    1581018,
+    1581019,
+    1581020,
+    1581021,
+    1581022,
+    1581023,
+    1581024,
+    1581025,
+    1581026,
+    1581027,
+    1581028,
+    1581029,
+    1581030,
+    1581031,
+    1581032,
+    1581033,
+    1581034,
+    1581035,
+    1581036,
+    1581037,
+    1581038,
+    1581039,
+    1581040,
+    1581041,
+    1581042,
+    1581043,
+    1581044,
+    1581045,
+    1581046,
+    1581047,
+    1581048,
+    1581049,
+    1581050,
+    1581051,
+    1581052,
+    1581053,
+    1581054,
+    1581055,
+    1581056,
+    1581057,
+    1581058,
+    1581059,
+    1581060,
+    1581061,
+    1581062,
+    1581063,
+    1581064,
+    1581065,
+    1581066,
+    1581067,
+    1581068,
+    1581069,
+    1581070,
+    1581071,
+    1581072,
+    1581073,
+    1581074,
+    1581075,
+    1581076,
+    1581077,
+    1581078,
+    1581079,
+    1581080,
+    1581081,
+    1581082,
+    1581083,
+    1581084,
+    1581085,
+    1581086,
+    1581087,
+    1581088,
+    1581089,
+    1581090,
+    1581091,
+    1581092,
+    1581093,
+    1581094,
+    1581095,
+    1581096,
+    1581097,
+    1581098,
+    1581099,
+    1581100,
+    1581101,
+    1581102,
+    1581103,
+    1581104,
+    1581105,
+    1581106,
+    1581107,
+    1581108,
+    1581109,
+    1581110,
+    1581111,
+    1581112,
+    1581113,
+    1581114,
+    1581115,
+    1581116,
+    1581117,
+    1581118,
+    1581119,
+    1581120,
+    1581121,
+    1581122,
+    1581123,
+    1581124,
+    1581125,
+    1581126,
+    1581127,
+    1581128,
+    1581129,
+    1581130,
+    1581131,
+    1581132,
+    1581133,
+    1581134,
+    1581135,
+    1581136,
+    1581137,
+    1581138,
+    1581139,
+    1581140,
+    1581141,
+    1581142,
+    1581143,
+    1581144,
+    1581145,
+    1581146,
+    1581147,
+    1581148,
+    1581149,
+    1581150,
+    1581151,
+    1581152,
+    1581153,
+    1581154,
+    1581155,
+    1581156,
+    1581157,
+    1581158,
+    1581159,
+    1581160,
+    1581161,
+    1581162,
+    1581163,
+    1581164,
+    1581165,
+    1581166,
+    1581167,
+    1581168,
+    1581169,
+    1581170,
+    1581171,
+    1581172,
+    1581173,
+    1581174,
+    1581175,
+    1581176,
+    1581177,
+    1581178,
+    1581179,
+    1581180,
+    1581181,
+    1581182,
+    1581183,
+    1581184,
+    1581185,
+    1581186,
+    1581187,
+    1581188,
+    1581189,
+    1581190,
+    1581191,
+    1581192,
+    1581193,
+    1581194,
+    1581195,
+    1581196,
+    1581197,
+    1581198,
+    1581199,
+    1581200,
+    1581201,
+    1581202,
+    1581203,
+    1581204,
+    1581205,
+    1581206,
+    1581207,
+    1581208,
+    1581209,
+    1581210,
+    1581211,
+    1581212,
+    1581213,
+    1581214,
+    1581215,
+    1581216,
+    1581217,
+    1581218,
+    1581219,
+    1581220,
+    1581221,
+    1581222,
+    1581223,
+    1581224,
+    1581225,
+    1581226,
+    1581227,
+    1581228,
+    1581229,
+    1581230,
+    1581231,
+    1581232,
+    1581233,
+    1581234,
+    1581235,
+    1581236,
+    1581237,
+    1581238,
+    1581239,
+    1581240,
+    1581241,
+    1581242,
+    1581243,
+    1581244,
+    1581245,
+    1581246,
+    1581247,
+    1581248,
+    1581249,
+    1581250,
+    1581251,
+    1581252,
+    1581253,
+    1581254,
+    1581255,
+    1581256,
+    1581257,
+    1581258,
+    1581259,
+    1581260,
+    1581261,
+    1581262,
+    1581263,
+    1581264,
+    1581265,
+    1581266,
+    1581267,
+    1581268,
+    1581269,
+    1581270,
+    1581271,
+    1581272,
+    1581273,
+    1581274,
+    1581275,
+    1581276,
+    1581277,
+    1581278,
+    1581279,
+    1581280,
+    1581281,
+    1581282,
+    1581283,
+    1581284,
+    1581285,
+    1581286,
+    1581287,
+    1581288,
+    1581289,
+    1581290,
+    1581291,
+    1581292,
+    1581293,
+    1581294,
+    1581295,
+    1581296,
+    1581297,
+    1581298,
+    1581299,
+    1581300,
+    1581301,
+    1581302,
+    1581303,
+    1581304,
+    1581305,
+    1581306,
+    1581307,
+    1581308,
+    1581309,
+    1581310,
+    1581311,
+    1581312,
+    1581313,
+    1581314,
+    1581315,
+    1581316,
+    1581317,
+    1581318,
+    1581319,
+    1581320,
+    1581321,
+    1581322,
+    1581323,
+    1581324,
+    1581325,
+    1581326,
+    1581327,
+    1581328,
+    1581329,
+    1581330,
+    1581331,
+    1581332,
+    1581333,
+    1581334,
+    1581335,
+    1581336,
+    1581337,
+    1581338,
+    1581339,
+    1581340,
+    1581341,
+    1581342,
+    1581343,
+    1581344,
+    1581345,
+    1581346,
+    1581347,
+    1581348,
+    1581349,
+    1581350,
+    1581351,
+    1581352,
+    1581353,
+    1581354,
+    1581355,
+    1581356,
+    1581357,
+    1581358,
+    1581359,
+    1581360,
+    1581361,
+    1581362,
+    1581363,
+    1581364,
+    1581365,
+    1581366,
+    1581367,
+    1581368,
+    1581369,
+    1581370,
+    1581371,
+    1581372,
+    1581373,
+    1581374,
+    1581375,
+    1581376,
+    1581377,
+    1581378,
+    1581379,
+    1581380,
+    1581381,
+    1581382,
+    1581383,
+    1581384,
+    1581385,
+    1581386,
+    1581387,
+    1581388,
+    1581389,
+    1581390,
+    1581391,
+    1581392,
+    1581393,
+    1581394,
+    1581395,
+    1581396,
+    1581397,
+    1581398,
+    1581399,
+    1581400,
+    1581401,
+    1581402,
+    1581403,
+    1581404,
+    1581405,
+    1581406,
+    1581407,
+    1581408,
+    1581409,
+    1581410,
+    1581411,
+    1581412,
+    1581413,
+    1581414,
+    1581415,
+    1581416,
+    1581417,
+    1581418,
+    1581419,
+    1581420,
+    1581421,
+    1581422,
+    1581423,
+    1581424,
+    1581425,
+    1581426,
+    1581427,
+    1581428,
+    1581429,
+    1581430,
+    1581431,
+    1581432,
+    1581433,
+    1581434,
+    1581435,
+    1581436,
+    1581437,
+    1581438,
+    1581439,
+    1581440,
+    1581441,
+    1581442,
+    1581443,
+    1581444,
+    1581445,
+    1581446,
+    1581447,
+    1581448,
+    1581449,
+    1581450,
+    1581451,
+    1581452,
+    1581453,
+    1581454,
+    1581455,
+    1581456,
+    1581457,
+    1581458,
+    1581459,
+    1581460,
+    1581461,
+    1581462,
+    1581463,
+    1581464,
+    1581465,
+    1581466,
+    1581467,
+    1581468,
+    1581469,
+    1581470,
+    1581471,
+    1581472,
+    1581473,
+    1581474,
+    1581475,
+    1581476,
+    1581477,
+    1581478,
+    1581479,
+    1581480,
+    1581481,
+    1581482,
+    1581483,
+    1581484,
+    1581485,
+    1581486,
+    1581487,
+    1581488,
+    1581489,
+    1581490,
+    1581491,
+    1581492,
+    1581493,
+    1581494,
+    1581495,
+    1581496,
+    1581497,
+    1581498,
+    1581499,
+    1581500,
+    1581501,
+    1581502,
+    1581503,
+    1581504,
+    1581505,
+    1581506,
+    1581507,
+    1581508,
+    1581509,
+    1581510,
+    1581511,
+    1581512,
+    1581513,
+    1581514,
+    1581515,
+    1581516,
+    1581517,
+    1581518,
+    1581519,
+    1581520,
+    1581521,
+    1581522,
+    1581523,
+    1581524,
+    1581525,
+    1581526,
+    1581527,
+    1581528,
+    1581529,
+    1581530,
+    1581531,
+    1581532,
+    1581533,
+    1581534,
+    1581535,
+    1581536,
+    1581537,
+    1581538,
+    1581539,
+    1581540,
+    1581541,
+    1581542,
+    1581543,
+    1581544,
+    1581545,
+    1581546,
+    1581547,
+    1581548,
+    1581549,
+    1581550,
+    1581551,
+    1581552,
+    1581553,
+    1581554,
+    1581555,
+    1581556,
+    1581557,
+    1581558,
+    1581559,
+    1581560,
+    1581561,
+    1581562,
+    1581563,
+    1581564,
+    1581565,
+    1581566,
+    1581567,
+    1581568,
+    1581569,
+    1581570,
+    1581571,
+    1581572,
+    1581573,
+    1581574,
+    1581575,
+    1581576,
+    1581577,
+    1581578,
+    1581579,
+    1581580,
+    1581581,
+    1581582,
+    1581583,
+    1581584,
+    1581585,
+    1581586,
+    1581587,
+    1581588,
+    1581589,
+    1581590,
+    1581591,
+    1581592,
+    1581593,
+    1581594,
+    1581595,
+    1581596,
+    1581597,
+    1581598,
+    1581599,
+    1581600,
+    1581601,
+    1581602,
+    1581603,
+    1581604,
+    1581605,
+    1581606,
+    1581607,
+    1581608,
+    1581609,
+    1581610,
+    1581611,
+    1581612,
+    1581613,
+    1581614,
+    1581615,
+    1581616,
+    1581617,
+    1581618,
+    1581619,
+    1581620,
+    1581621,
+    1581622,
+    1581623,
+    1581624,
+    1581625,
+    1581626,
+    1581627,
+    1581628,
+    1581629,
+    1581630,
+    1581631,
+    1581632,
+    1581633,
+    1581634,
+    1581635,
+    1581636,
+    1581637,
+    1581638,
+    1581639,
+    1581640,
+    1581641,
+    1581642,
+    1581643,
+    1581644,
+    1581645,
+    1581646,
+    1581647,
+    1581648,
+    1581649,
+    1581650,
+    1581651,
+    1581652,
+    1581653,
+    1581654,
+    1581655,
+    1581656,
+    1581657,
+    1581658,
+    1581659,
+    1581660,
+    1581661,
+    1581662,
+    1581663,
+    1581664,
+    1581665,
+    1581666,
+    1581667,
+    1581668,
+    1581669,
+    1581670,
+    1581671,
+    1581672,
+    1581673,
+    1581674,
+    1581675,
+    1581676,
+    1581677,
+    1581678,
+    1581679,
+    1581680,
+    1581681,
+    1581682,
+    1581683,
+    1581684,
+    1581685,
+    1581686,
+    1581687,
+    1581688,
+    1581689,
+    1581690,
+    1581691,
+    1581692,
+    1581693,
+    1581694,
+    1581695,
+    1581696,
+    1581697,
+    1581698,
+    1581699,
+    1581700,
+    1581701,
+    1581702,
+    1581703,
+    1581704,
+    1581705,
+    1581706,
+    1581707,
+    1581708,
+    1581709,
+    1581710,
+    1581711,
+    1581712,
+    1581713,
+    1581714,
+    1581715,
+    1581716,
+    1581717,
+    1581718,
+    1581719,
+    1581720,
+    1581721,
+    1581722,
+    1581723,
+    1581724,
+    1581725,
+    1581726,
+    1581727,
+    1581728,
+    1581729,
+    1581730,
+    1581731,
+    1581732,
+    1581733,
+    1581734,
+    1581735,
+    1581736,
+    1581737,
+    1581738,
+    1581739,
+    1581740,
+    1581741,
+    1581742,
+    1581743,
+    1581744,
+    1581745,
+    1581746,
+    1581747,
+    1581748,
+    1581749,
+    1581750,
+    1581751,
+    1581752,
+    1581753,
+    1581754,
+    1581755,
+    1581756,
+    1581757,
+    1581758,
+    1581759,
+    1581760,
+    1581761,
+    1581762,
+    1581763,
+    1581764,
+    1581765,
+    1581766,
+    1581767,
+    1581768,
+    1581769,
+    1581770,
+    1581771,
+    1581772,
+    1581773,
+    1581774,
+    1581775,
+    1581776,
+    1581777,
+    1581778,
+    1581779
+  ],
+  "sampling_seed": 1583000,
+  "budget_seconds": 259200,
+  "lr": 5e-07,
+  "gamma_per_second": 0.997,
+  "call_cost": 1e-05,
+  "token_cost": 1e-07,
+  "time_cost": 1e-06,
+  "invalid_cost": 0.001,
+  "startup_failure_penalty": 0.02,
+  "max_cost_penalty": 0.01,
+  "save_rollout_tensors": true,
+  "startup_reward": {
+    "wait_cost_per_second": 1e-06,
+    "success_bonus": 0.02,
+    "failure_penalty": 0.02
+  },
+  "reward_balance": {
+    "progress_scale": 1,
+    "progress_cap": 1,
+    "stagnation_penalty": 0,
+    "stagnation_image_threshold": 0.006
+  },
+  "kl": {
+    "reference_checkpoint": "runs/joint-official-main-v2/final",
+    "reference_policy_version": 71,
+    "trainable_sha256": "6276b0e6ca8c380d46243ef8386ff89fdf33cb3cac7b27b184847f17b0dfb16b",
+    "adapter_file_sha256": "6fa39e40acd83361bd4b2657ff0b2be5e146063ddc5f62116487cb82c0e9dd42",
+    "beta": 0.02,
+    "cache_memory_mib": 512,
+    "mode": "penalty_only"
+  },
+  "ppo": {
+    "clip_ratio": 0.2,
+    "target_kl": 0.02,
+    "epochs": 2,
+    "minibatch_calls_per_rank": 16,
+    "normalize_advantages": false,
+    "advantage_epsilon": 1e-08
+  },
+  "runtime": {
+    "max_calls": 4,
+    "max_depth": 3,
+    "max_tokens": 128,
+    "max_time_s": 30,
+    "max_frame_actions": 8
+  },
+  "execution": {
+    "engine": "balanced",
+    "balance": true,
+    "cache_memory_mib": 2048,
+    "max_exchange_mib": 1024
+  },
+  "train_seconds_by_game": {
+    "general_pong_v1": 120,
+    "general_maze_v1": 120
+  },
+  "reward_metrics": {
+    "general_tower_v2": "kill_points"
+  },
+  "reward_floors": {
+    "general_gravity_v1": 66
+  },
+  "reward_references": {
+    "general_pong_v1": 7,
+    "general_breakout_v1": 1000,
+    "general_invaders_v1": 1000,
+    "general_gravity_v1": 500,
+    "general_maze_v1": 1,
+    "general_laser_v1": 6,
+    "general_memory_v1": 8,
+    "general_target_v1": 2000,
+    "general_dive_v1": 250,
+    "general_tower_v2": 2000,
+    "external_2048_v2": 2048,
+    "general_mines_v1": 1
+  },
+  "long_run": {
+    "target_updates": 300,
+    "eval_every_updates": 50,
+    "final_reserve_seconds": 3600,
+    "minimum_free_gib": 50,
+    "max_restarts": 2,
+    "parent_pins": {
+      "learner.pt": "933ee626e2d161597e364b9621b600162fd7500a623f105544b6bf832f191e64",
+      "tool_runtime.json": "69aaf85d8ed29c672e772215dae3c679f18b9025ac28bf4a01deea1f538c1c25",
+      "policy.json": "d60767ccc024064acc2bcfee459e8491e0beaf83868e4bd2f2e97cc65eb9a64b",
+      "frozen_grounding.json": "49e9ed6bbaf96dd0e37ea568d9c95a6bc0b6910a9be0fcd0068f401276be3e5f",
+      "processor/tokenizer.json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+      "processor/tokenizer_config.json": "6251cee2b75106eeefa73b46dca324ee5ef16e4f6f42d91230e5699958d5ab4f",
+      "processor/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "processor/processor_config.json": "f6f31c1e07242eb21f591a9bad154bb38132cf599794e441661d4648caab2a5f",
+      "adapter/README.md": "a159d0507287d193cdc1c27fb0eaa104ac8637c009016aa53bdbb190493cd651",
+      "adapter/adapter_config.json": "cfdf159a10ab9e8318507275589afb2181ce2c12a70d5fd3d245130057bb926a",
+      "adapter/adapter_model.safetensors": "b42f3508aa64d9455a03df69b77b75d75bfa04e8ad318f1864a2d767fedb36c9"
+    },
+    "baseline_path": "runs/tool-grpo-v2/after.json",
+    "baseline_sha256": "52a3bb54f2594ef2de9cdecb3771029d962226963cfdfe65f9d6e690149719db",
+    "eval_sampling_seed": 1373000,
+    "test_seeds": [
+      1589001,
+      1589002
+    ],
+    "test_sampling_seed": 1593000
+  }
+}
