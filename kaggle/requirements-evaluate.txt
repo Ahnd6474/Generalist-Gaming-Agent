@@ -1,0 +1,4 @@
+# Optional schema-constrained evaluation only. Install these local wheels with
+# --no-index --no-deps; reuse the existing packaging, pydantic and PyYAML.
+lm-format-enforcer==0.11.3
+interegular==0.3.3
