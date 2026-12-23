@@ -1,5 +1,7 @@
 # Kaggle 11시간 지도학습 + PPO
 
+**최종 상태:** [버전4 결과](kaggle_longtrain_v4_results.md)를 확인했다. SFT454step·정책712와 PPO 첫 cycle27step·정책713은 저장됐으나, 약4시간31분 후 다음 cycle의 확률 일치 검사 오류로 종료됐다. 아래는 계획과 시작 시점 기록이며 현재 실행 중 상태가 아니다. PPO 후 전체 평가는 없다.
+
 2026-12-22 [GGA V1 버전4](https://www.kaggle.com/code/dannyahn/gga-v1)에 장기 학습을 업로드했다. Qwen3-VL-4B-Thinking·RTX Pro 6000·비공개·Internet OFF를 유지한다. 모델은 실제 정책258 adapter에서 초기화하고 optimizer는 새 학습용으로 만든다. 이전 문서의 정책71은 이 모델의 가중치가 아니므로 유지했다고 주장하지 않는다.
 
 2026-12-22 15:19 UTC 실행 로그에서 **실제 SFT 5/454 optimizer step**, 최근 teacher CE loss **0.8268**을 확인했다. 현재는 SFT 단계이며 PPO는 아직 시작하지 않았다. 전체15게임의 정답5,413개가 실제 입력으로 인코딩됐고 누락 게임은 없다. 이 시점 기록은 `.tools/kaggle-gga-v1/v4-start-verification.json`, 원본 로그는 `remote-v4-stream.log`에 보존한다. 이후의 실행 상태를 이 시작 기록으로 대신하지 않는다.
