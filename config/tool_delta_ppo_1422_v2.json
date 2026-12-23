@@ -1,0 +1,393 @@
+{
+  "schema": "owned-local-delta-PPO-v2",
+  "parent": "runs/tool-delta-ppo-v3/final",
+  "grounding": "runs/runtime-sft-v2/train/final",
+  "group_size": 4,
+  "world_size": 2,
+  "groups": [
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621000
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621001
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621002
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621003
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621004
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621005
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621006
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621007
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621008
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621009
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621010
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621011
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621012
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621013
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621014
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621015
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621016
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621017
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621018
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621019
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621020
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621021
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621022
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621023
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621024
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621025
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621026
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621027
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621028
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621029
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621030
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621031
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621032
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621033
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621034
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621035
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621036
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621037
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621038
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621039
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621040
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621041
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621042
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621043
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621044
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 1621045
+    },
+    {
+      "game": "general_maze_v1",
+      "seed": 1621046
+    },
+    {
+      "game": "general_breakout_v1",
+      "seed": 1621047
+    },
+    {
+      "game": "general_pong_v1",
+      "seed": 1621048
+    },
+    {
+      "game": "general_tower_v2",
+      "seed": 1621049
+    }
+  ],
+  "eval_games": [
+    "asteroid_capitalist",
+    "general_maze_v1",
+    "general_breakout_v1",
+    "general_pong_v1",
+    "general_tower_v2",
+    "general_target_v1",
+    "general_memory_v1",
+    "cavebots"
+  ],
+  "eval_seeds": [
+    1625001,
+    1625002,
+    1625003,
+    1625004
+  ],
+  "eval_seconds": {
+    "asteroid_capitalist": 60,
+    "general_maze_v1": 120,
+    "general_breakout_v1": 60,
+    "general_pong_v1": 120,
+    "general_tower_v2": 60,
+    "general_target_v1": 60,
+    "general_memory_v1": 60,
+    "cavebots": 60
+  },
+  "train_seconds": 60,
+  "max_decisions": 512,
+  "train_games": [
+    "asteroid_capitalist",
+    "general_maze_v1",
+    "general_breakout_v1",
+    "general_pong_v1",
+    "general_tower_v2"
+  ],
+  "heldout_games": [
+    "asteroid_capitalist",
+    "general_maze_v1",
+    "general_breakout_v1",
+    "general_pong_v1",
+    "general_tower_v2",
+    "general_target_v1",
+    "general_memory_v1",
+    "cavebots"
+  ],
+  "train_seeds": [
+    1621000,
+    1621001,
+    1621002,
+    1621003,
+    1621004,
+    1621005,
+    1621006,
+    1621007,
+    1621008,
+    1621009,
+    1621010,
+    1621011,
+    1621012,
+    1621013,
+    1621014,
+    1621015,
+    1621016,
+    1621017,
+    1621018,
+    1621019,
+    1621020,
+    1621021,
+    1621022,
+    1621023,
+    1621024,
+    1621025,
+    1621026,
+    1621027,
+    1621028,
+    1621029,
+    1621030,
+    1621031,
+    1621032,
+    1621033,
+    1621034,
+    1621035,
+    1621036,
+    1621037,
+    1621038,
+    1621039,
+    1621040,
+    1621041,
+    1621042,
+    1621043,
+    1621044,
+    1621045,
+    1621046,
+    1621047,
+    1621048,
+    1621049
+  ],
+  "sampling_seed": 1623000,
+  "budget_seconds": 28800,
+  "lr": 5e-07,
+  "gamma_per_second": 1.0,
+  "call_cost": 1e-05,
+  "token_cost": 1e-07,
+  "time_cost": 1e-06,
+  "invalid_cost": 0.001,
+  "startup_failure_penalty": 0.02,
+  "max_cost_penalty": 0.01,
+  "save_rollout_tensors": true,
+  "startup_reward": {
+    "wait_cost_per_second": 1e-06,
+    "success_bonus": 0.02,
+    "failure_penalty": 0.02
+  },
+  "reward_balance": {
+    "progress_scale": 1,
+    "progress_cap": 1,
+    "stagnation_penalty": 0,
+    "stagnation_image_threshold": 0.006
+  },
+  "kl": {
+    "reference_checkpoint": "runs/joint-official-main-v2/final",
+    "reference_policy_version": 71,
+    "trainable_sha256": "6276b0e6ca8c380d46243ef8386ff89fdf33cb3cac7b27b184847f17b0dfb16b",
+    "adapter_file_sha256": "6fa39e40acd83361bd4b2657ff0b2be5e146063ddc5f62116487cb82c0e9dd42",
+    "beta": 0.02,
+    "cache_memory_mib": 512,
+    "mode": "penalty_only"
+  },
+  "ppo": {
+    "clip_ratio": 0.2,
+    "target_kl": 0.02,
+    "epochs": 2,
+    "minibatch_calls_per_rank": 16,
+    "normalize_advantages": false,
+    "advantage_epsilon": 1e-08
+  },
+  "runtime": {
+    "max_calls": 4,
+    "max_depth": 3,
+    "max_tokens": 128,
+    "max_time_s": 30,
+    "max_frame_actions": 8
+  },
+  "execution": {
+    "engine": "balanced",
+    "balance": true,
+    "cache_memory_mib": 2048,
+    "max_exchange_mib": 1024
+  },
+  "parent_policy_version": 1422,
+  "delta_ppo": {
+    "global_weight": 1.0,
+    "local_weight": 0.25,
+    "damage_penalty": 0.025,
+    "wall_penalty": 0.002,
+    "maze_weight": 0.2,
+    "pause_penalty": 0.025,
+    "cost_cap": 0.01,
+    "local_return_cap": 1.0,
+    "gamma_per_second": 1.0
+  },
+  "train_seconds_by_game": {
+    "general_maze_v1": 240,
+    "general_pong_v1": 120
+  },
+  "reward_metrics": {
+    "general_tower_v2": "kill_points"
+  },
+  "reward_references": {
+    "general_tower_v2": 2000
+  },
+  "local_delta": {
+    "local_weight": 0.5,
+    "global_std_floor": 0.02,
+    "trajectory_budget": 64
+  },
+  "reset_optimizer": true,
+  "success_warmup": {
+    "data": ".tools/local-delta-v2/success",
+    "epochs": 4,
+    "lr": 2e-06,
+    "evaluate": true
+  },
+  "final_eval_reserve_seconds": 3600
+}

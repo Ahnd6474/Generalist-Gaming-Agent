@@ -6,7 +6,7 @@ import copy
 import json
 
 from submission.graph_interface import structured_response
-from submission.grounded_tools import SCHEMAS, GroundedToolbox
+from submission.grounded_tools import GroundedToolbox
 from submission.public_tools import SCHEMAS as OLD_SCHEMAS
 
 from .tool_namespace import NamespaceBackend, NamespaceToolAgent
@@ -22,12 +22,13 @@ class GroundedNamespaceBackend(NamespaceBackend):
         if (
             isinstance(value, dict)
             and value.get("op") == "act"
-            and value.get("tool") == "track_paddle"
+            and value.get("tool")
+            in {"track_paddle", "navigate_maze", "hold_pointer", "release_inputs"}
             and request.get("metadata", {}).get("agent_role") in {"main", "skill"}
         ):
             canonical = {
                 "op": "tool",
-                "name": "track_paddle",
+                "name": value["tool"],
                 "args": value.get("args", value.get("params", {})),
             }
             if "memory" in value:
@@ -76,20 +77,31 @@ class GroundedToolAgent(NamespaceToolAgent):
         request = super().build_agent_request(obs, tools, frame, elapsed)
         if frame.agent in {"main", "skill"}:
             old = json.dumps(OLD_SCHEMAS, separators=(",", ":"))
-            new = json.dumps(SCHEMAS, separators=(",", ":"))
+            available = self.toolbox.schemas(obs)
+            new = json.dumps(available, separators=(",", ":"))
             if request["messages"][0]["content"].count(old) != 1:
                 raise ValueError("host schema upgrade mismatch")
             request["messages"][0]["content"] = request["messages"][0][
                 "content"
             ].replace(old, new)
+            for part in request["messages"][1]["content"]:
+                if part.get("type") != "text":
+                    continue
+                try:
+                    value = json.loads(part["text"])
+                except (ValueError, TypeError):
+                    continue
+                if isinstance(value, dict) and value.get("active_agent") == frame.agent:
+                    value["host_tools_available"] = list(available)
+                    part["text"] = json.dumps(value)
             request["messages"][0]["content"] += (
                 "\nOBJECT/READ CONTRACT: Object order is arbitrary and IDs are opaque. "
                 "Select by the task, visible state, selectable flag, face group and geometry; never by first list position. "
                 "Do not click revealed/matched cards. Use current returned objects before re-reading. "
                 "A repeated vision call on the same observation yields a fresh normal observation instead of another internal model call. "
-                "For a visible controllable paddle and moving ball, track_paddle runs a bounded pixel-control lease; "
-                "prefer it over repeated directional taps. It never presses a start/serve key. "
-                "On no_motion_observed, consult public controls and the visible start/serve state. "
+                "Only the advertised host tools apply to the current public controls and visible scene. "
+                "A click is a short tap for UI/buttons/cards. Follow the documented game controls. "
+                "Choose a direct physical action when its public control is clear; advisory calls must produce an executable recommendation, not another generic request to inspect. "
                 'Emit one JSON object only, starting with {"op":.'
             )
             request["messages"][1]["content"].append(
@@ -101,7 +113,11 @@ class GroundedToolAgent(NamespaceToolAgent):
                                 "already_inspected_this_observation": self.toolbox.last_vision
                                 == (obs.frame, obs.elapsed_s),
                                 "duplicate_read_yields": self.toolbox.duplicate_yields,
-                                "paddle_tracking_available": self.toolbox.paddle_available,
+                                "paddle_tracking_available": "track_paddle"
+                                in available,
+                                "pointer_hold_available": "hold_pointer" in available,
+                                "maze_navigation_available": "walls block"
+                                in obs.info.get("controls", "").lower(),
                                 "tracking_lease_active": self.toolbox.tracker
                                 is not None,
                             }
@@ -109,7 +125,21 @@ class GroundedToolAgent(NamespaceToolAgent):
                     ),
                 }
             )
-            request["metadata"]["host_tools_version"] = "grounded-tools-v2"
+            if "hold_pointer" in available:
+                request["messages"][0]["content"] += (
+                    " Use hold_pointer for documented continuous left-button firing, optional simultaneous movement and automatic release. release_inputs stops it immediately."
+                )
+            if "track_paddle" in available:
+                request["messages"][0]["content"] += (
+                    " For a visible paddle/ball, track_paddle uses a bounded public-pixel control lease; it never starts/serves the game."
+                )
+            if "navigate_maze" in available:
+                request["messages"][0]["content"] += (
+                    " navigate_maze plans bounded multi-cell taps from visible pixels."
+                )
+            request["metadata"]["host_tools_version"] = (
+                "grounded-tools-v3-explicit-hold"
+            )
         return request
 
     def step(self, obs, tools):

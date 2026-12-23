@@ -59,6 +59,8 @@ def documented_key(key, controls):
     if not isinstance(key, str):
         return False
     text = controls.lower()
+    if len(key) == 1 and key.lower() in "wasd" and re.search(r"\bwasd\b", text):
+        return True
     if key == "Space":
         return "space" in text
     if key.startswith("Arrow") and key[5:] in {"Left", "Right", "Up", "Down"}:

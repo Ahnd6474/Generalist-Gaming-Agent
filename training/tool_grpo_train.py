@@ -21,6 +21,22 @@ def pins(names):
     return {n: sha(ROOT / n) for n in names}
 
 
+def validate_evaluation(row, *, hybrid, supervised_only=False):
+    """Keep failed policy episodes visible in SFT comparisons, with zero credit."""
+    if row["status"] != "complete":
+        raise ValueError("native evaluation failed")
+    if hybrid and not row["delta_ppo"]["valid"]:
+        if not supervised_only:
+            raise ValueError(
+                "delta evaluation integrity failed: " + str(row["delta_ppo"])
+            )
+        # A completed policy may reset its game. Retain native readings and the
+        # invalid ledger for diagnosis, but never award normalized evaluation
+        # credit or turn this trajectory into a training/reward sample.
+        row["evaluation_integrity_failure"] = dict(row["delta_ppo"])
+        row["score"] = 0.0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
@@ -55,9 +71,28 @@ def main():
     if sha(run / "config.json") != protocol["config_sha256"]:
         raise ValueError("run config pin mismatch")
     long = cfg.get("long_run")
-    if long:
+    hybrid = cfg.get("delta_ppo") is not None
+    if hybrid:
+        from .action_delta import options as delta_options
+        from .action_delta import targets as delta_targets
+
+        delta_options(cfg["delta_ppo"])
+        if cfg.get("local_delta") is not None:
+            from functools import partial
+
+            from .local_delta import options as local_options
+            from .local_delta import targets as local_targets
+
+            local_options(cfg["local_delta"])
+            delta_targets = partial(local_targets, local_config=cfg["local_delta"])
+        if long:
+            raise ValueError(
+                "delta PPO requires an isolated pilot, not a live long run"
+            )
+    if long or hybrid:
         from . import tool_grpo_long as lifecycle
 
+    if long:
         lifecycle.validate_long(cfg)
     progress = {
         "next_group": 0,
@@ -149,11 +184,21 @@ def main():
             )
             p.restore(resume_path)
             p.configure_grounding(ROOT / cfg["grounding"])
-            if long:
+            if long or hybrid:
                 lifecycle.restore_rank_rng(p, rank, world)
                 for group in p.optimizer.param_groups:
                     group["lr"] = cfg["lr"]
                 p.stats["optimizer_continuation"] = True
+                if cfg.get("reset_optimizer"):
+                    p.optimizer = torch.optim.AdamW(
+                        [v for v in p.model.parameters() if v.requires_grad],
+                        lr=cfg["lr"],
+                        weight_decay=0,
+                    )
+                    p.stats["optimizer_continuation"] = False
+                    p.stats["optimizer_reset_reason"] = (
+                        "new owned-local advantage units; preserve weights and rank RNG, reset stale moments"
+                    )
             else:
                 p.optimizer = torch.optim.AdamW(
                     [v for v in p.model.parameters() if v.requires_grad],
@@ -165,7 +210,14 @@ def main():
                 p, ROOT / cfg["kl"]["reference_checkpoint"], cfg["kl"]
             )
             p.stats.update(
-                algorithm="interactive-outcome-GRPO-PPO-Clip", token_ppo_compatible=True
+                algorithm="verified-success-supervised-CE-reference71"
+                if cfg.get("supervised_only")
+                else (
+                    "hybrid-action-delta-PPO"
+                    if hybrid
+                    else "interactive-outcome-GRPO-PPO-Clip"
+                ),
+                token_ppo_compatible=True,
             )
             return p
 
@@ -173,17 +225,19 @@ def main():
         initial = ctx.same("parent-digest", parameter_digest(p.model))
         ctx.same("initial-Adam", optimizer_digest(p.optimizer))
         ctx.same("fixed-grounding", p.verify_grounding())
-        if long:
+        if long or hybrid:
             proof = {
                 "checkpoint": str(resume_path),
                 "policy_version": p.version,
                 "optimizer_state_entries": len(p.optimizer.state),
                 "optimizer_max_step": max(
-                    float(x.get("step", 0)) for x in p.optimizer.state.values()
+                    (float(x.get("step", 0)) for x in p.optimizer.state.values()),
+                    default=0,
                 ),
                 "optimizer_sha256": optimizer_digest(p.optimizer),
                 "weights_sha256": initial,
                 "rank_rng_restored": True,
+                "optimizer_reset": bool(cfg.get("reset_optimizer")),
                 "progress": progress,
             }
             if rank == 0:
@@ -198,39 +252,50 @@ def main():
             for game in cfg["eval_games"]:
                 ctx.stage("source-check", check_source)
                 selected_seeds = cfg["eval_seeds"] if seeds is None else seeds
-                seed = selected_seeds[rank]
-                ecfg = {
-                    **cfg,
-                    "eval_seeds": selected_seeds,
-                    "seconds": cfg["eval_seconds"].get(game, 60),
-                }
-                if long:
-                    ecfg["sampling_seed"] = (
-                        long["eval_sampling_seed"]
-                        if sampling_seed is None
-                        else sampling_seed + rank
+                for seed in selected_seeds[rank::world]:
+                    ecfg = {
+                        **cfg,
+                        "eval_seeds": selected_seeds,
+                        "seconds": cfg["eval_seconds"].get(game, 60),
+                        "sampling_seed": cfg.get(
+                            "eval_sampling_seed", cfg["sampling_seed"]
+                        ),
+                    }
+                    if long:
+                        ecfg["sampling_seed"] = (
+                            long["eval_sampling_seed"]
+                            if sampling_seed is None
+                            else sampling_seed + rank
+                        )
+
+                    def play(game=game, seed=seed, ecfg=ecfg):
+                        return tool_ppo_rollout.play_aligned_episode(
+                            p,
+                            rankdir,
+                            ecfg,
+                            game_id=game,
+                            seed=seed,
+                            label=label + "-" + game + "-" + str(seed),
+                            learn=False,
+                        )[0]
+
+                    row, _ = ctx.stage(label + "-" + game, play)
+
+                    def validate_row(row=row):
+                        validate_evaluation(
+                            row,
+                            hybrid=hybrid,
+                            supervised_only=bool(cfg.get("supervised_only")),
+                        )
+
+                    ctx.stage(label + "-" + game + "-validate", validate_row)
+                    rows.append(row)
+                    p.samples.clear()
+                    p.calls = []
+                    dump(
+                        rankdir / (label + ".json"),
+                        {"status": "running", "episodes": rows},
                     )
-
-                def play(game=game, seed=seed, ecfg=ecfg):
-                    return tool_ppo_rollout.play_aligned_episode(
-                        p,
-                        rankdir,
-                        ecfg,
-                        game_id=game,
-                        seed=seed,
-                        label=label + "-" + game + "-" + str(seed),
-                        learn=False,
-                    )[0]
-
-                row, _ = ctx.stage(label + "-" + game, play)
-                if row["status"] != "complete":
-                    raise ValueError("native evaluation failed")
-                rows.append(row)
-                p.samples.clear()
-                p.calls = []
-                dump(
-                    rankdir / (label + ".json"), {"status": "running", "episodes": rows}
-                )
             if parameter_digest(p.model) != before:
                 raise ValueError("evaluation changed weights")
             result = [r for part in ctx.gather(rows) for r in part]
@@ -267,12 +332,16 @@ def main():
                         raise FileExistsError(path)
                     metadata = {
                         "completed_groups": group_index,
-                        "parent_policy": 1179 if long else 1176,
+                        "parent_policy": cfg["parent_policy_version"]
+                        if hybrid
+                        else (1179 if long else 1176),
                         "group_size": 4,
-                        "outcome_grpo": True,
+                        "outcome_grpo": not hybrid,
+                        "delta_ppo": hybrid,
+                        "supervised_only": bool(cfg.get("supervised_only")),
                         "fixed_grounding": p.verify_grounding(),
                     }
-                    if long:
+                    if long or cfg.get("local_delta") is not None:
                         metadata["progress"] = dict(progress)
                         lifecycle.atomic_save(p, path, metadata)
                     else:
@@ -285,7 +354,8 @@ def main():
                             "grounding_checkpoint": cfg["grounding"],
                             "sampling_probabilities": "actual generation scores, temperature .6, no top-k/top-p truncation",
                             "reference71": True,
-                            "outcome_grpo": True,
+                            "outcome_grpo": not hybrid,
+                            "delta_ppo": hybrid,
                         },
                     )
 
@@ -325,7 +395,42 @@ def main():
                     )
                 checkpoint("initial", 0)
         else:
-            evaluate("before")
+            if cfg.get("baseline_reuse"):
+                from .ppo_continuation import reuse
+
+                status("reuse_verified_baseline", training_active=False)
+                rows, _ = ctx.stage(
+                    "verify-same-policy-baseline",
+                    lambda: reuse(cfg, run, initial) if rank == 0 else None,
+                )
+                ctx.broadcast(rows)
+            else:
+                evaluate("before")
+        if cfg.get("success_warmup"):
+            from .local_delta_warmup import run as success_warmup
+
+            status("success_warmup", training_active=True)
+            success_warmup(p, ctx, cfg["success_warmup"], cfg, update_group_policy, run)
+            checkpoint("success-warmup", 0)
+            # CE and PPO have different gradient scales; do not reuse CE moments.
+            p.optimizer = torch.optim.AdamW(
+                [v for v in p.model.parameters() if v.requires_grad],
+                lr=cfg["lr"],
+                weight_decay=0,
+            )
+            ctx.same("fresh-PPO-Adam", optimizer_digest(p.optimizer))
+            if rank == 0:
+                dump(
+                    run / "ppo-optimizer-reset.json",
+                    {
+                        "policy_version": p.version,
+                        "state_entries": len(p.optimizer.state),
+                        "lr": cfg["lr"],
+                        "reason": "fresh moments for calibrated owned-local PPO after CE",
+                    },
+                )
+            if cfg["success_warmup"].get("evaluate", True):
+                evaluate("after-warmup")
         reason = None
         for gi, group in enumerate(cfg["groups"]):
             if gi < progress["next_group"]:
@@ -335,6 +440,20 @@ def main():
                     cfg, run, progress, started, stop["requested"]
                 )
                 reasons = ctx.gather(reason)
+                if any(reasons):
+                    reason = next(x for x in reasons if x)
+                    break
+            if cfg.get("local_delta") is not None:
+                remaining = cfg["budget_seconds"] - (time.time() - started)
+                reasons = ctx.gather(
+                    "stop_requested"
+                    if stop["requested"] or (run / "STOP").exists()
+                    else (
+                        "evaluation_reserve"
+                        if remaining < cfg.get("final_eval_reserve_seconds", 2400)
+                        else None
+                    )
+                )
                 if any(reasons):
                     reason = next(x for x in reasons if x)
                     break
@@ -375,7 +494,7 @@ def main():
                 row, samples = result
                 eligible = set(row["eligible_sample_ids"])
                 tokens = sum(s.tokens.numel() for s in samples if s.id in eligible)
-                if not tokens and not long:
+                if not tokens and not long and not hybrid:
                     raise ValueError("candidate has no executed sampled tokens")
                 task_score = (
                     lifecycle.group_score(
@@ -383,7 +502,7 @@ def main():
                         rankdir / ("group-" + str(gi) + "-candidate-" + str(candidate)),
                         cfg,
                     )
-                    if long
+                    if long or hybrid
                     else row["score"]
                 )
                 if long:
@@ -414,9 +533,21 @@ def main():
                         "calls": len(samples),
                         "eligible_tokens": tokens,
                         "initial_fingerprint": row["initial_fingerprint"],
+                        **({"delta_ppo": row["delta_ppo"]} if hybrid else {}),
                     }
                 )
-                episodes.append((candidate, samples, eligible, tokens))
+                delta = (
+                    json.loads(
+                        (
+                            rankdir
+                            / ("group-" + str(gi) + "-candidate-" + str(candidate))
+                            / "delta-credit.json"
+                        ).read_text()
+                    )
+                    if hybrid
+                    else None
+                )
+                episodes.append((candidate, samples, eligible, tokens, delta))
                 local_samples.extend(samples)
             gathered = [r for part in ctx.gather(local_rows) for r in part]
             gathered.sort(key=lambda r: r["candidate"])
@@ -438,7 +569,7 @@ def main():
                 [r["outcome"] for r in gathered], [r["utility"] for r in gathered]
             )
             status("group_update", training_active=True, group=gi, game=group["game"])
-            if long and any(r["eligible_tokens"] == 0 for r in gathered):
+            if (long or hybrid) and any(r["eligible_tokens"] == 0 for r in gathered):
                 update = {
                     "updated": False,
                     "reason": "no eligible sampled tokens in a candidate",
@@ -448,7 +579,14 @@ def main():
                     "updated": False,
                     "reason": "initial public states differ; group quarantined",
                 }
-            elif not relative["informative"]:
+            elif hybrid and any(not r["delta_ppo"]["valid"] for r in gathered):
+                update = {
+                    "updated": False,
+                    "reason": "delta reward integrity; entire group quarantined",
+                }
+            elif not relative["informative"] and not (
+                hybrid and any(r["delta_ppo"]["nonzero_returns"] for r in gathered)
+            ):
                 update = {
                     "updated": False,
                     "reason": "equal task outcomes; cost-only preference skipped",
@@ -456,10 +594,23 @@ def main():
             else:
                 returns = []
                 weights = []
-                for candidate, samples, eligible, tokens in episodes:
+                for candidate, samples, eligible, tokens, delta in episodes:
                     advantage = relative["advantages"][candidate]
+                    per_call = (
+                        delta_targets(
+                            delta,
+                            [r["outcome"] for r in gathered],
+                            candidate,
+                            cfg["delta_ppo"],
+                        )
+                        if hybrid
+                        else None
+                    )
                     returns.extend(
-                        advantage if s.id in eligible else None for s in samples
+                        (per_call[str(s.id)] if hybrid else advantage)
+                        if s.id in eligible
+                        else None
+                        for s in samples
                     )
                     weights.extend(
                         1 / (4 * tokens) if s.id in eligible else 0 for s in samples
@@ -474,6 +625,15 @@ def main():
                     ppo=cfg["ppo"],
                     sample_weights=weights,
                 )
+                if hybrid:
+                    update.update(
+                        algorithm="hybrid-action-delta-PPO",
+                        advantage_estimator="standardized global LOO + owned-interval local units - bounded own cost; no value head"
+                        if cfg.get("local_delta") is not None
+                        else "global leave-one-out outcome + execution-anchored MC delta return - bounded own cost; no value head",
+                        local_reward_config=cfg.get("local_delta"),
+                        reward_config=cfg["delta_ppo"],
+                    )
             ctx.same("post-group-policy", parameter_digest(p.model))
             ctx.same("post-group-Adam", optimizer_digest(p.optimizer))
             p.verify_grounding()
@@ -493,7 +653,7 @@ def main():
                 append(run / "groups.jsonl", report)
             p.samples.clear()
             p.calls = []
-            if long:
+            if long or cfg.get("local_delta") is not None:
                 entry = (
                     {
                         "path": str(
@@ -559,7 +719,12 @@ def main():
                     long["test_sampling_seed"],
                 )
         else:
-            checkpoint("final", len(cfg["groups"]))
+            checkpoint(
+                "final",
+                progress["next_group"]
+                if cfg.get("local_delta") is not None
+                else len(cfg["groups"]),
+            )
             evaluate("after")
         p.reference.verify()
         p.verify_grounding()

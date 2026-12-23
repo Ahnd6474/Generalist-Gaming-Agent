@@ -1,0 +1,205 @@
+{
+  "schema": "tower-hold-supervised-v1",
+  "parent": "runs/tool-memory-ppo-v1/final",
+  "grounding": "runs/runtime-sft-v2/train/final",
+  "group_size": 4,
+  "world_size": 2,
+  "groups": [],
+  "eval_games": [
+    "asteroid_capitalist",
+    "general_maze_v1",
+    "general_breakout_v1",
+    "general_pong_v1",
+    "general_tower_v2",
+    "general_target_v1",
+    "general_memory_v1",
+    "cavebots"
+  ],
+  "eval_seeds": [
+    1665001,
+    1665002
+  ],
+  "eval_seconds": {
+    "asteroid_capitalist": 60,
+    "general_maze_v1": 120,
+    "general_breakout_v1": 60,
+    "general_pong_v1": 120,
+    "general_tower_v2": 120,
+    "general_target_v1": 60,
+    "general_memory_v1": 60,
+    "cavebots": 60
+  },
+  "train_seconds": 60,
+  "max_decisions": 512,
+  "train_games": [
+    "asteroid_capitalist",
+    "general_breakout_v1",
+    "general_maze_v1",
+    "general_memory_v1",
+    "general_pong_v1",
+    "general_target_v1",
+    "general_tower_v2"
+  ],
+  "heldout_games": [
+    "asteroid_capitalist",
+    "general_maze_v1",
+    "general_breakout_v1",
+    "general_pong_v1",
+    "general_tower_v2",
+    "general_target_v1",
+    "general_memory_v1",
+    "cavebots"
+  ],
+  "train_seeds": [
+    1622000,
+    1622001,
+    1622002,
+    1622100,
+    1622101,
+    1622102,
+    1622200,
+    1622201,
+    1622202,
+    1622400,
+    1622401,
+    1622402,
+    1622500,
+    1622501,
+    1622502,
+    1622600,
+    1661000,
+    1661001,
+    1661002,
+    1661003,
+    1661004,
+    1661005,
+    1661006,
+    1661007,
+    1661008,
+    1661009,
+    1661010,
+    1661011,
+    1661120,
+    1661121,
+    1661122,
+    1661123,
+    1661124,
+    1661125,
+    1661126,
+    1661127,
+    1661128,
+    1661129,
+    1661130,
+    1661131,
+    1661132,
+    1661133,
+    1661134,
+    1661135,
+    1661200,
+    1661201,
+    1661202,
+    1661203,
+    1661300,
+    1661301,
+    1661302,
+    1661303
+  ],
+  "sampling_seed": 1663000,
+  "budget_seconds": 21600,
+  "lr": 5e-07,
+  "gamma_per_second": 1.0,
+  "call_cost": 1e-05,
+  "token_cost": 1e-07,
+  "time_cost": 1e-06,
+  "invalid_cost": 0.001,
+  "startup_failure_penalty": 0.02,
+  "max_cost_penalty": 0.01,
+  "save_rollout_tensors": true,
+  "startup_reward": {
+    "wait_cost_per_second": 1e-06,
+    "success_bonus": 0.02,
+    "failure_penalty": 0.02
+  },
+  "reward_balance": {
+    "progress_scale": 1,
+    "progress_cap": 1,
+    "stagnation_penalty": 0,
+    "stagnation_image_threshold": 0.006
+  },
+  "kl": {
+    "reference_checkpoint": "runs/joint-official-main-v2/final",
+    "reference_policy_version": 71,
+    "trainable_sha256": "6276b0e6ca8c380d46243ef8386ff89fdf33cb3cac7b27b184847f17b0dfb16b",
+    "adapter_file_sha256": "6fa39e40acd83361bd4b2657ff0b2be5e146063ddc5f62116487cb82c0e9dd42",
+    "beta": 0.02,
+    "cache_memory_mib": 512,
+    "mode": "penalty_only"
+  },
+  "ppo": {
+    "clip_ratio": 0.2,
+    "target_kl": 0.02,
+    "epochs": 2,
+    "minibatch_calls_per_rank": 16,
+    "normalize_advantages": false,
+    "advantage_epsilon": 1e-08
+  },
+  "runtime": {
+    "max_calls": 4,
+    "max_depth": 3,
+    "max_tokens": 128,
+    "max_time_s": 30,
+    "max_frame_actions": 8
+  },
+  "execution": {
+    "engine": "balanced",
+    "balance": true,
+    "cache_memory_mib": 2048,
+    "max_exchange_mib": 1024
+  },
+  "parent_policy_version": 1471,
+  "delta_ppo": {
+    "global_weight": 1.0,
+    "local_weight": 0.25,
+    "damage_penalty": 0.025,
+    "wall_penalty": 0.002,
+    "maze_weight": 0.2,
+    "pause_penalty": 0.025,
+    "cost_cap": 0.01,
+    "local_return_cap": 1.0,
+    "gamma_per_second": 1.0
+  },
+  "train_seconds_by_game": {
+    "general_maze_v1": 240,
+    "general_pong_v1": 120,
+    "general_memory_v1": 120
+  },
+  "reward_metrics": {
+    "general_tower_v2": "kill_points"
+  },
+  "reward_references": {
+    "general_tower_v2": 2000
+  },
+  "local_delta": {
+    "local_weight": 0.5,
+    "global_std_floor": 0.02,
+    "trajectory_budget": 64
+  },
+  "reset_optimizer": true,
+  "final_eval_reserve_seconds": 2400,
+  "eval_sampling_seed": 1663000,
+  "supervised_only": true,
+  "success_warmup": {
+    "data": ".tools/tower-hold-v2/data",
+    "epochs": 4,
+    "lr": 1e-06,
+    "evaluate": false
+  },
+  "curriculum_notes": {
+    "stage": "verified Tower/Asteroid hold SFT with Memory/Target/Pong/Maze replay; no PPO updates in this stage",
+    "expected_rows": 640,
+    "comparison": "fresh parent1471 with new runtime versus SFT with same runtime;8games2seeds before/after; Tower120s",
+    "hold": "explicit timed left-button hold + movement + release; UI click remains a100ms tap",
+    "reference": "fixed71 beta.02 / old-policy targetKL.02 / frozen1080 / GPU2",
+    "sampling": "Tower80% executed main actions; Asteroid112 hold labels/160rows; contextual interruption only"
+  }
+}

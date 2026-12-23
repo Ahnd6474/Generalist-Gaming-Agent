@@ -83,12 +83,14 @@ def call_credit(transitions, cfg):
                 "planning_yield",
                 "host_tool_object_yield",
                 "host_tool_track_yield",
+                "host_tool_maze_yield",
             }:
                 deferred = list(ids)
             elif not ids and source in {
                 "late_grounded_skill",
                 "host_tool_object_action",
                 "host_tool_paddle_track",
+                "host_tool_maze_nav",
             }:
                 if deferred:
                     active, deferred = deferred, []
@@ -98,7 +100,11 @@ def call_credit(transitions, cfg):
                 and source != "delegating_fallback"
             ):
                 active, deferred = list(ids), []
-        if source in {"host_tool_object_lost", "host_tool_object_not_actionable"}:
+        if source in {
+            "host_tool_object_lost",
+            "host_tool_object_not_actionable",
+            "host_tool_maze_lost",
+        }:
             if deferred:
                 sid = deferred[-1]
                 delayed_penalties[sid] = (
@@ -126,6 +132,7 @@ def call_credit(transitions, cfg):
                 "object_not_actionable",
                 "object_not_found",
                 "no_visible_paddle_capability",
+                "maze_not_confidently_visible",
             }
             if (
                 ids
@@ -156,6 +163,7 @@ def call_credit(transitions, cfg):
                     "tool": event.get("tool_call", {}).get("name"),
                     "executed_decision": executed,
                     "eligible_for_update": attempted,
+                    "invalid_decision": invalid,
                     "reward_start_s": row["elapsed_s"],
                     "observed_progress_return": returns[index] if executed else None,
                     "own_cost": cost,

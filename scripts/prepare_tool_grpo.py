@@ -11,7 +11,6 @@ import time
 from pathlib import Path
 
 from training import ROOT
-from training.object_tracking_eval import SOURCE as PRIOR_SOURCE
 
 
 def sha(path):
@@ -27,16 +26,29 @@ def main():
     args = ap.parse_args()
     if args.check and args.launch:
         ap.error("--check and --launch are mutually exclusive")
+    from training.object_tracking_eval import SOURCE as PRIOR_SOURCE
+
     cfg = json.loads(args.config.read_text())
+    hybrid = cfg.get("delta_ppo") is not None
+    if hybrid:
+        from training.action_delta import options
+
+        options(cfg["delta_ppo"])
+        if cfg.get("long_run") or cfg["ppo"]["normalize_advantages"]:
+            raise ValueError("isolated hybrid pilot with supplied advantages required")
     from training.tool_grpo_fast_config import execution_options
 
     execution = execution_options(cfg.get("execution"))
     run = args.out.resolve()
     if not run.is_relative_to((ROOT / "runs").resolve()):
         raise ValueError("run must stay under this repository's runs directory")
-    if cfg["world_size"] != 2 or cfg["group_size"] != 4 or len(cfg["eval_seeds"]) != 2:
+    if (
+        cfg["world_size"] != 2
+        or cfg["group_size"] != 4
+        or (len(cfg["eval_seeds"]) < 2 or len(cfg["eval_seeds"]) % 2)
+    ):
         raise ValueError(
-            "this pilot requires two GPUs, four candidates and two eval seeds"
+            "this pilot requires two GPUs, four candidates and an even number of eval seeds"
         )
     if set(cfg["train_seeds"]) & set(cfg["eval_seeds"]):
         raise ValueError("train/eval seed overlap")
@@ -47,6 +59,20 @@ def main():
         from training.tool_grpo_long import validate_long
 
         validate_long(cfg)
+    elif hybrid:
+        if (
+            meta["policy_version"],
+            meta["rank"],
+            meta["temperature"],
+            meta["max_pixels"],
+        ) != (cfg["parent_policy_version"], 8, 0.6, 65536):
+            raise ValueError("hybrid parent configuration mismatch")
+        if (
+            cfg["kl"]["reference_policy_version"] != 71
+            or cfg["kl"]["beta"] != 0.02
+            or cfg["ppo"]["target_kl"] != 0.02
+        ):
+            raise ValueError("keep policy71 and registered KL controls")
     elif (
         meta["policy_version"],
         meta["rank"],
@@ -80,6 +106,29 @@ def main():
         "scripts/prepare_tool_grpo.py",
     ]
     additions.append("training/tool_grpo_fast_config.py")
+    if hybrid:
+        additions += [
+            "training/action_delta.py",
+            "training/delta_telemetry.py",
+            "training/tool_grpo_long.py",
+            "tests/test_action_delta.py",
+            "scripts/prepare_delta_ppo.py",
+        ]
+        from training.registry import get_game
+
+        for game_id in sorted(set(cfg["train_games"] + cfg["eval_games"])):
+            game = get_game(game_id)
+            if (
+                game_id != "asteroid_capitalist"
+                and game_id in cfg["train_games"]
+                and game.split != "train"
+            ):
+                raise ValueError("hybrid game is not in training split: " + game_id)
+            if (ROOT / "data/games" / game_id / "game.json").exists():
+                additions += [
+                    f"data/games/{game_id}/game.json",
+                    f"data/games/{game_id}/reader.js",
+                ]
     if execution is not None:
         additions += ["training/tool_grpo_fast.py", "tests/test_tool_grpo_fast.py"]
     if cfg.get("long_run"):
@@ -116,6 +165,50 @@ def main():
                     f"data/games/{game_id}/reader.js",
                 ]
         additions.append(".tools/general-prepare-v1/readiness.json")
+    if cfg.get("local_delta") is not None:
+        from training.local_delta import options as local_options
+        from training.local_delta_warmup import verify
+
+        local_options(cfg["local_delta"])
+        from training.ppo_continuation import validate_optimizer
+
+        validate_optimizer(cfg, meta, parent)
+        if cfg.get("success_warmup"):
+            data, manifest = verify(cfg["success_warmup"])
+            if set(manifest["seeds"]) & set(cfg["eval_seeds"]):
+                raise ValueError("success/eval seed overlap")
+        additions += [
+            "training/local_delta.py",
+            "training/local_delta_data.py",
+            "training/local_delta_warmup.py",
+            "submission/maze_pixels.py",
+            "tests/test_local_delta.py",
+            "tests/test_maze_pixels.py",
+            "training/tool_sft_data.py",
+            "scripts/eval_delegation_prompt.py",
+        ]
+        if cfg.get("success_warmup"):
+            additions += [
+                str((data / name).relative_to(ROOT))
+                for name in ["manifest.json", *manifest["files_sha256"]]
+            ]
+        additions += ["training/ppo_continuation.py", "tests/test_memory_ppo.py"]
+        if cfg.get("supervised_only"):
+            if cfg["groups"] or not cfg.get("success_warmup"):
+                raise ValueError(
+                    "supervised-only stage requires verified data and no PPO groups"
+                )
+            additions += [
+                "submission/held_pointer.py",
+                "training/tower_hold_data.py",
+                "tests/test_pointer_hold.py",
+                "tests/test_supervised_evaluation.py",
+            ]
+        if cfg.get("baseline_reuse"):
+            from training.ppo_continuation import baseline
+
+            baseline(cfg, meta["trainable_sha256"])
+            additions.append(cfg["baseline_reuse"]["path"])
     config_path = args.config.resolve()
     if not config_path.is_relative_to(ROOT):
         raise ValueError("config must be in this repository")
@@ -150,7 +243,9 @@ def main():
         "groups": len(cfg["groups"]),
         "group_size": 4,
         "training_candidates": 4 * len(cfg["groups"]),
-        "evaluation_cases": 2 * len(cfg["eval_games"]) * 2,
+        "evaluation_cases": (3 if cfg.get("success_warmup", {}).get("evaluate") else 2)
+        * len(cfg["eval_games"])
+        * len(cfg["eval_seeds"]),
         "source_files": len(source),
         "preserved_files": len(preserved),
         "launch_requested": args.launch,
@@ -178,7 +273,11 @@ def main():
     run.mkdir(parents=True)
     (run / "config.json").write_text(json.dumps(cfg, indent=2))
     protocol = {
-        "schema": "tool-GRPO-long-v1" if cfg.get("long_run") else "tool-GRPO-pilot-v1",
+        "schema": "owned-local-delta-PPO-v2"
+        if cfg.get("local_delta") is not None
+        else "hybrid-action-delta-PPO-v1"
+        if hybrid
+        else ("tool-GRPO-long-v1" if cfg.get("long_run") else "tool-GRPO-pilot-v1"),
         "created_unix": time.time(),
         "parent_checkpoint": cfg["parent"],
         "grounding_checkpoint": cfg["grounding"],
@@ -193,7 +292,11 @@ def main():
         "preserved_sha256": preserved,
         "config_sha256": sha(run / "config.json"),
         "promotion": False,
-        "method": "interactive outcome GRPO, equal trajectory weights, PPO clip and target KL, fixed71 penalty",
+        "method": "owned-interval calibrated local auxiliary + standardized global leave-one-out PPO; fixed71; separate verified-success CE"
+        if cfg.get("local_delta") is not None
+        else "hybrid action-delta MC + global leave-one-out outcome PPO; fixed71"
+        if hybrid
+        else "interactive outcome GRPO, equal trajectory weights, PPO clip and target KL, fixed71 penalty",
     }
     (run / "protocol.json").write_text(json.dumps(protocol, indent=2))
     snapshot.mkdir(parents=True)

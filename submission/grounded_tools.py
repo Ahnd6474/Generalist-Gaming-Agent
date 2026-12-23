@@ -21,6 +21,24 @@ SCHEMAS["track_paddle"] = {
     "args": {"duration_ms": 5000},
     "returns": "Bounded public-pixel ball tracking and paddle interception. Next normal observations only; stop on lost/static scene.",
 }
+SCHEMAS["navigate_maze"] = {
+    "args": {"max_cells": 12},
+    "returns": "Visible-maze public-pixel path, at most16 taps with releases. Refuses uncertain geometry; no DOM/native state.",
+}
+SCHEMAS["hold_pointer"] = {
+    "args": {
+        "x": 400,
+        "y": 300,
+        "button": "left",
+        "keys": ["ArrowUp"],
+        "duration_ms": 2000,
+    },
+    "returns": "Explicit aim + left-button hold, optionally with documented movement keys, for100..5000ms. Automatically releases all inputs. A new program or release_inputs can interrupt it.",
+}
+SCHEMAS["release_inputs"] = {
+    "args": {},
+    "returns": "Cancel the running input program and release every key and mouse button.",
+}
 
 
 def reflected(value, low, high):
@@ -240,6 +258,18 @@ class PaddleTracker:
 
 
 class GroundedToolbox(PublicToolbox):
+    def schemas(self, obs):
+        from .held_pointer import supported
+
+        value = copy.deepcopy(SCHEMAS)
+        if paddle_scene(obs) is None:
+            value.pop("track_paddle")
+        if "walls block" not in obs.info.get("controls", "").lower():
+            value.pop("navigate_maze")
+        if not supported(obs):
+            value.pop("hold_pointer")
+        return value
+
     def __init__(self):
         super().__init__()
         self.pairs = PairMemory()
@@ -256,6 +286,8 @@ class GroundedToolbox(PublicToolbox):
         self.pending_track = None
         self.paddle_available = False
         self.current_paddle_scene = None
+        self.pending_maze = None
+        self.maze_until = -1
 
     def detect(self, obs):
         if self.current_paddle_scene is None:
@@ -412,6 +444,40 @@ class GroundedToolbox(PublicToolbox):
 
         if not isinstance(args, dict):
             raise TypeError("tool args must be an object")
+        if name in {"hold_pointer", "release_inputs"}:
+            from .held_pointer import hold, release
+
+            if name == "release_inputs" and args:
+                raise ValueError("release_inputs takes no arguments")
+            action = hold(obs, args) if name == "hold_pointer" else release(obs)
+            self.tracker = self.pending_track = self.pending_maze = (
+                self.pending_object
+            ) = self.wait = None
+            self.maze_until = -1
+            return {
+                "status": "requested",
+                "auto_release": True,
+                "duration_ms": args.get("duration_ms", 2000)
+                if name == "hold_pointer"
+                else 0,
+            }, action
+        if name == "navigate_maze":
+            from .maze_pixels import scene
+
+            if set(args) - {"max_cells"}:
+                raise ValueError("navigate_maze takes max_cells only")
+            count = args.get("max_cells", 12)
+            if type(count) is not int or not 1 <= count <= 16:
+                raise ValueError("max_cells must be1..16")
+            if scene(obs) is None:
+                return {"status": "maze_not_confidently_visible"}, None
+            self.pending_maze = count
+            self.tracker = None
+            self.pending_track = None
+            self.pending_object = None
+            return {"status": "maze_navigation_requested", "max_cells": count}, Action(
+                "skip", {}, {"source": "host_tool_maze_yield"}
+            )
         if name == "vision":
             if args:
                 raise ValueError("vision takes empty args")
@@ -467,6 +533,23 @@ class GroundedToolbox(PublicToolbox):
     def service(self, obs):
         from gga.protocol import Action
 
+        if self.pending_maze is not None:
+            from .maze_pixels import action
+
+            count = self.pending_maze
+            self.pending_maze = None
+            a, result = action(obs, count)
+            if a is not None:
+                self.maze_until = obs.elapsed_s + result["duration_ms"] / 1000 + 0.2
+            if a is None:
+                a = Action("skip", {}, {"source": "host_tool_maze_lost"})
+            return a, {"tool": "navigate_maze", "result": result}
+        if self.maze_until >= 0 and (
+            obs.elapsed_s < self.maze_until or obs.program_left_s > 0
+        ):
+            return Action("skip", {}, {"source": "host_tool_maze_wait"}), None
+
+        self.maze_until = -1
         if self.pending_track is not None:
             duration = self.pending_track
             self.pending_track = None

@@ -113,6 +113,12 @@ def play_aligned_episode(
     policy.torch.manual_seed(sampling_seed)
     policy.torch.cuda.manual_seed_all(sampling_seed)
     game = get_game(game_id)
+    browser_class = TrainingBrowser
+    if cfg.get("delta_ppo") is not None:
+        from .delta_telemetry import DeltaTrainingBrowser, instrument_delta
+
+        game = instrument_delta(game)
+        browser_class = DeltaTrainingBrowser
     folder = out / label
     folder.mkdir(parents=True, exist_ok=False)
     os.environ["GGA_SEED"] = str(seed)
@@ -132,7 +138,7 @@ def play_aligned_episode(
     agent.diagnostic_decision_id = None
     g = Game(game_id)
     g.spec, g.reader = game.spec, game.reader
-    g._browser = TrainingBrowser(game, seed)
+    g._browser = browser_class(game, seed)
     tracker = BestScoreReward(game.spec.scoring)
     if learn:
         tracker.startup = StartupReward(cfg["startup_reward"])
@@ -167,7 +173,14 @@ def play_aligned_episode(
         last_obs = obs
         row["initial_fingerprint"] = initial_fingerprint(obs)
         for step in range(cfg.get("max_decisions", 128)):
-            if g.is_terminal() or obs.info.get("remaining_s") == 0:
+            if (
+                g.is_terminal()
+                or obs.info.get("remaining_s") == 0
+                or (
+                    cfg.get("delta_ppo") is not None
+                    and (g.reading or {}).get("state") == "terminal"
+                )
+            ):
                 break
             policy.calls = []
             started = time.monotonic()
@@ -186,7 +199,14 @@ def play_aligned_episode(
             # This is a reward-only timestamp, not a picture handed to the LLM.
             last_obs = pre
             reading = dict(g.reading or {})
-            ended = g.is_terminal() or pre.info.get("remaining_s") == 0
+            ended = (
+                g.is_terminal()
+                or pre.info.get("remaining_s") == 0
+                or (
+                    cfg.get("delta_ppo") is not None
+                    and reading.get("state") == "terminal"
+                )
+            )
             if pending is not None:
                 emit(close_interval(pending, pre, reading, tracker, cfg, final=ended))
                 pending = None
@@ -268,6 +288,64 @@ def play_aligned_episode(
             base["post_effect_observation"] = public_obs(folder, post)
             base["visible_change"] = image_change(obs.image, post.image)
             g.get_score()
+            current = dict(g.reading or {})
+            before_detail, after_detail = (
+                reading.get("details", {}),
+                current.get("details", {}),
+            )
+            if (
+                cfg.get("delta_ppo") is not None
+                and after_detail.get("__delta_input_blocked", 0)
+                > before_detail.get("__delta_input_blocked", 0)
+                and after_detail.get("__delta_input_accepted", 0)
+                == before_detail.get("__delta_input_accepted", 0)
+            ):
+                # Native terminal happened between the pre-read and input dispatch.
+                # Observe that tiny interval under OLD control, then mask this reply.
+                gap = {
+                    **base,
+                    "elapsed_s": pre.elapsed_s,
+                    "action": {
+                        "tool": "skip",
+                        "params": {},
+                        "meta": {"source": "native_terminal_gap"},
+                    },
+                    "calls": [],
+                    "sample_ids": [],
+                    "tokens": 0,
+                    "inference_s": 0.0,
+                    "trace": {},
+                    "invalid": False,
+                    "repeat_count": 0,
+                    "execution": {
+                        "ok": False,
+                        "error": "observed-old-control-terminal-gap",
+                    },
+                }
+                emit(close_interval(gap, post, current, tracker, cfg, final=True))
+                emit(
+                    {
+                        **base,
+                        "step": step + 1,
+                        "elapsed_s": post.elapsed_s,
+                        "reading_before": current,
+                        "reading_after": current,
+                        "execution": {
+                            "ok": False,
+                            "error": "episode-ended-before-execution",
+                        },
+                        "duration_s": 0.0,
+                        "reward": None,
+                        "reward_source": "unexecuted",
+                        "startup_reward": None,
+                        "startup_events": [],
+                        "score_delta": None,
+                        "inference_cost": 0.0,
+                        "game_reward_valid": False,
+                    }
+                )
+                complete = True
+                break
             if first_playing is None and (g.reading or {}).get("state") == "playing":
                 first_playing = post.elapsed_s
             pending = base
@@ -308,6 +386,7 @@ def play_aligned_episode(
             model_calls=len(samples),
             tokens=sum(s.tokens.numel() for s in samples),
             first_playing_observation_s=first_playing,
+            native_terminal=(g.reading or {}).get("state") == "terminal",
         )
         if hasattr(tracker, "startup"):
             row["startup"] = tracker.startup.summary()
@@ -361,6 +440,35 @@ def play_aligned_episode(
     if learn and any(not s.inputs or s.old_logps is None for s in samples):
         raise ValueError("inference-only sample in training rollout")
     dump(folder / "tool-credit.json", ledger)
+    if cfg.get("delta_ppo") is not None:
+        from .action_delta import RewardIntegrityError, credit, events
+
+        if cfg.get("local_delta") is not None:
+            from functools import partial
+
+            from . import local_delta
+
+            events = local_delta.events
+            credit = partial(local_delta.credit, local_config=cfg["local_delta"])
+
+        try:
+            delta = credit(
+                transitions,
+                events(game_id, transitions, game.spec.scoring, cfg["delta_ppo"]),
+                ledger,
+                cfg["delta_ppo"],
+            )
+            dump(folder / "delta-credit.json", delta)
+            row["delta_ppo"] = {
+                "valid": True,
+                "nonzero_events": delta["nonzero_events"],
+                "nonzero_returns": delta["nonzero_returns"],
+                "event_total": delta["event_total"],
+                "unowned_event_count": delta["unowned_event_count"],
+            }
+        except RewardIntegrityError as exc:
+            row["delta_ppo"] = {"valid": False, "error": str(exc)}
+            dump(folder / "delta-credit.json", row["delta_ppo"])
     row["call_cost_total"] = ledger["total_call_cost"]
     row["effect_credit_intervals"] = sum(
         bool(r["effect_owner_sample_ids"]) for r in ledger["intervals"]

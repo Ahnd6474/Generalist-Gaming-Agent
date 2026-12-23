@@ -50,6 +50,13 @@ def worker(rank, root, mode):
     p = tiny()
     ss, rr, ww = data(p)
     ids = [0, 1, 2] if rank == 0 else [3]
+    extra = {}
+    if mode == "supervised":
+        rr = [None] * len(ss)
+        for sample in ss:
+            sample.old_logps = None
+        p.optimizer = torch.optim.AdamW(p.model.parameters(), lr=2e-6, weight_decay=0)
+        extra = {"objective": "supervised", "teacher_mask": [True] * len(ids)}
     before = parameter_digest(p.model)
     if mode == "fault" and rank == 1:
         original = p.optimizer.step
@@ -77,6 +84,7 @@ def worker(rank, root, mode):
             cfg=KL,
             ppo=PPO,
             sample_weights=[ww[i] for i in ids],
+            **extra,
         )
     except ParallelStageError as exc:
         result["error"] = str(exc)
@@ -225,6 +233,18 @@ class FastTests(unittest.TestCase):
                 for x in b
             ]
             self.assertEqual(len(set(keys)), 4)
+
+    def test_supervised_successes_are_not_fabricated_ppo_samples(self):
+        rows = self.pair("supervised")
+        self.assertEqual(rows[0]["after"], rows[1]["after"])
+        for row in rows:
+            self.assertNotEqual(row["before"], row["after"])
+            self.assertTrue(row["report"]["updated"])
+            self.assertEqual(row["report"]["objective"], "supervised")
+            self.assertEqual(row["report"]["reward_samples"], 0)
+            self.assertEqual(row["report"]["supervised_samples"], 4)
+            self.assertEqual(row["report"]["epochs_completed"], 1)
+            self.assertEqual(len(row["optimizer"]["state"]), 1)
 
     def test_rank_fault_rolls_back_after_reassignment(self):
         for row in self.pair("fault"):
