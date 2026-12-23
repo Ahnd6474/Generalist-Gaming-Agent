@@ -1,0 +1,40 @@
+{
+  "schema": "gga-ocr-bundle-v1",
+  "models": {
+    "det": "models/PP-OCRv6_det_small.onnx",
+    "rec": "models/PP-OCRv6_rec_small.onnx",
+    "cls": "models/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+    "dict": "models/characters.txt"
+  },
+  "runtime_versions": {
+    "rapidocr": "3.10.1",
+    "onnxruntime": "1.32.0"
+  },
+  "provider": "CPUExecutionProvider",
+  "upstream": "https://github.com/RapidAI/RapidOCR",
+  "sources": {
+    "PP-OCRv6_det_small.onnx": {
+      "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6/det/PP-OCRv6_det_small.onnx",
+      "license": "Apache-2.0"
+    },
+    "PP-OCRv6_rec_small.onnx": {
+      "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv6/rec/PP-OCRv6_rec_small.onnx",
+      "license": "Apache-2.0"
+    },
+    "ch_ppocr_mobile_v2.0_cls_mobile.onnx": {
+      "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+      "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv4/cls/ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+      "license": "Apache-2.0"
+    }
+  },
+  "files_sha256": {
+    "models/characters.txt": "b8b5cba807b350e112ac056c44177c87fc8c394d244f69660cda4d8102c85ae3",
+    "models/ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c",
+    "models/PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+    "models/PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+    "licenses/LICENSE": "3e0af25fdd06aa9586ae97adb00ea927ebe5a3805ac77d2d3a81ce5f55693333",
+    "licenses/MODEL_LICENSES.md": "7eb62bd5765467f8b6f1b610054b414c0e21cb9e32b1b70fb487b13363e6798a"
+  }
+}
