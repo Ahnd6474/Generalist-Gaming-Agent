@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import json
 import math
+import os
+import sys
 import time
 from pathlib import Path
 
@@ -58,6 +60,12 @@ def run(cfg, output):
     from structured_actions import complete
 
     started=time.monotonic()
+    from importlib.metadata import version as package_version
+    environment={name:package_version(name) for name in ['torch','transformers','peft','bitsandbytes']}
+    if environment['transformers']!='5.24.0' or environment['peft']!='0.22.0':
+        raise ValueError('diagnostic environment differs from original training: '+str(environment))
+    dump(output/'environment.json',environment)
+    print('LOSS_AUDIT_ENVIRONMENT',environment,flush=True)
     root=Path(cfg['input'])
     manifest=json.loads((root/'policy-loss-audit-input.json').read_text())
     for name, expected in manifest['files_sha256'].items():
