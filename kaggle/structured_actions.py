@@ -113,6 +113,9 @@ def complete(policy, request):
 
     torch = policy.torch
     started = time.monotonic()
+    profiling = bool(getattr(policy, 'profile_inference', False))
+    profile = {'allowed_s': 0., 'boundary_s': 0., 'allowed_calls': 0} if profiling else None
+    stamp = time.monotonic()
     schema = request.get('response_schema')
     if not schema:
         raise ValueError('structured generation requires the current role/tool response schema')
@@ -126,16 +129,31 @@ def complete(policy, request):
     enforcer = TokenEnforcer(policy._json_tokenizer_data, parser)
 
     def allowed(batch, sent):
-        return enforcer.get_allowed_tokens(sent.tolist()).allowed_tokens
+        if not profiling:return enforcer.get_allowed_tokens(sent.tolist()).allowed_tokens
+        tick = time.monotonic()
+        result = enforcer.get_allowed_tokens(sent.tolist()).allowed_tokens
+        profile['allowed_s'] += time.monotonic()-tick
+        profile['allowed_calls'] += 1
+        return result
+    if profiling:profile['schema_setup_s'] = time.monotonic()-stamp
+    stamp = time.monotonic()
     inputs, closed = close_thinking(policy.encode(request), tokenizer, torch)
+    if profiling:profile['encode_s'] = time.monotonic()-stamp
+    stamp = time.monotonic()
     cpu_inputs = {k: v.detach().cpu().clone() for k, v in inputs.items()}
+    if profiling:profile['experience_copy_s'] = time.monotonic()-stamp
+    stamp = time.monotonic()
     inputs = inputs.to(policy.model.device)
+    if profiling:profile['h2d_enqueue_s'] = time.monotonic()-stamp
     n = inputs['input_ids'].shape[1]
 
     class Boundary(StoppingCriteria):
         def __call__(self, ids, scores, **kwargs):
-            return torch.tensor([complete_json_object(tokenizer.decode(row[n:], skip_special_tokens=True))
-                                 for row in ids], device=ids.device, dtype=torch.bool)
+            tick = time.monotonic() if profiling else 0
+            result = torch.tensor([complete_json_object(tokenizer.decode(row[n:], skip_special_tokens=True))
+                                  for row in ids], device=ids.device, dtype=torch.bool)
+            if profiling:profile['boundary_s'] += time.monotonic()-tick
+            return result
 
     generation = GenerationConfig(max_new_tokens=request.get('max_tokens', 128), do_sample=True,
         temperature=policy.temperature, top_k=0, top_p=1., repetition_penalty=1.,
@@ -143,14 +161,18 @@ def complete(policy, request):
         pad_token_id=policy.model.generation_config.pad_token_id,
         use_cache=True, return_dict_in_generate=True, output_scores=True, disable_compile=True)
     policy.model.eval()
+    stamp = time.monotonic()
     with torch.inference_mode():
         result = policy.model.generate(**inputs, generation_config=generation,
             prefix_allowed_tokens_fn=allowed, stopping_criteria=StoppingCriteriaList([Boundary()]))
+    if profiling:profile['generate_wall_s'] = time.monotonic()-stamp
+    stamp = time.monotonic()
     tokens = result.sequences[0, n:].detach().cpu().clone()
     if not len(tokens):
         raise ValueError('empty schema-constrained response')
     logps = torch.stack([score[0].float().log_softmax(-1)[int(token)].detach().cpu()
                          for score, token in zip(result.scores, tokens)])
+    if profiling:profile['score_and_token_copy_s'] = time.monotonic()-stamp
     text = tokenizer.decode(tokens, skip_special_tokens=True)
     valid = complete_json_object(text)
     policy.next_id += 1
@@ -168,6 +190,7 @@ def complete(policy, request):
         'structured_decoding': {'library': 'lm-format-enforcer==0.11.3',
             'complete_json': valid, 'thinking_prefix_closed': closed,
             'mask_replay': True, 'probabilities': 'identical JSON support for sampling/current/old/reference PPO'}})
+    if profiling:policy.calls[-1]['inference_profile'] = profile
     return response
 
 

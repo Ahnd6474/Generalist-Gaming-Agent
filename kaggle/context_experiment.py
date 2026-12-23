@@ -15,13 +15,13 @@ from context_interventions import PROFILES,profiles_factorial,transform,request_
 from pipeline_common import dump,episode_metrics
 
 
-def setup(cfg):
+def setup(cfg,*,check_model_environment=True):
     runtime=Path(cfg['runtime']).resolve()
     sys.path[:0]=[str(runtime),str(runtime/'generalist-gaming-agent')]
     os.environ['GGA_HARNESS_ROOT']=str(runtime/'generalist-gaming-agent')
     from importlib.metadata import version
-    env={n:version(n) for n in ['torch','transformers','peft','bitsandbytes']}
-    if env['transformers']!='5.24.0' or env['peft']!='0.22.0':raise ValueError('training package versions differ')
+    env={n:version(n) for n in ['torch','transformers','peft','bitsandbytes']} if check_model_environment else {'scope':'CPU environment worker; no model loaded'}
+    if check_model_environment and (env['transformers']!='5.24.0' or env['peft']!='0.22.0'):raise ValueError('training package versions differ')
     from training import tool_ppo_rollout,registry
     from agent_runtime import install_classes
     from gga.game import Game
