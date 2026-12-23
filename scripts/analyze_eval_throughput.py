@@ -43,7 +43,17 @@ def analyze(folder,out):
     score_rows=[]
     for game in games:
         score_rows.append({'game':game,**{condition:[episodes[game,seed,condition]['raw_score'] for seed in seeds] for condition in conditions}})
-    report={'status':status,'summary':summary,'scores_by_game':score_rows,'seeds':seeds,
+    profiles=json.loads((folder/'bottleneck-profile.json').read_text())
+    profile_pairs=[]
+    for case in sorted({r['case'] for r in profiles}):
+        pair={r['mode']:r for r in profiles if r['case']==case}
+        old,new=pair['legacy'],pair['evaluation']
+        profile_pairs.append({'case':case,'same_response':old['response']==new['response'],
+            'legacy_generation_s':old['profile']['generate_wall_s'],'eval_generation_s':new['profile']['generate_wall_s'],
+            'legacy_output_tokens':old['usage']['completion_tokens'],'eval_output_tokens':new['usage']['completion_tokens'],
+            'legacy_score_copy_s':old['profile']['score_and_token_copy_s'],
+            'legacy_forward':old['forward'],'eval_forward':new['forward']})
+    report={'status':status,'summary':summary,'scores_by_game':score_rows,'seeds':seeds,'profile_pairs':profile_pairs,
         'limits':['two seeds per game; not a significance claim','raw scores not averaged across games',
             'same policy/harness/precision; timing includes browser startup and IPC',
             'legacy reference runs the old decoder through the same IPC scaffold, not the old single-process program']}
