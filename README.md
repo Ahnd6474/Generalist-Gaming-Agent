@@ -6,7 +6,9 @@
 
 [고정 검증 loss 실측](docs/policy_loss_comparison_results.md):15게임·106입력에서 정책258·712·713의 행동 선택·좌표·memory CE와 정책별128회 skip 선택을 비교했다. SFT의 조건부 CE는 개선됐고 PPO 한 cycle 후에는 거의 같았다. [조회 후 skip 정답 교정](docs/policy_loss_comparison.md)으로5,410개 학습 자료를 별도 준비했다.
 
-[정책712 실제 문맥 제거 실험](docs/context_skip_diagnosis_results.md): Tower·Memory32판과 동일 입력256회에서 행동 피드백 채널 제거 시 반복 skip이 줄었다. Memory 점수는 개선됐으나 Tower 타워 설치·처치점수는 여전히0이다. 피드백 압축 수정안의 전체16게임 비교는 별도 진행하며 기본 하네스는 유지한다.
+[정책712 실제 문맥 제거 실험](docs/context_skip_diagnosis_results.md): Tower·Memory32판과 동일 입력256회에서 행동 피드백 채널 제거 시 반복 skip이 줄었다. Memory 점수는 개선됐으나 Tower 타워 설치·처치점수는 여전히0이다. 후속 압축 수정안은 아래64판에서 따로 비교했고 기본 하네스는 유지한다.
+
+[피드백 압축 실제64판 결과](docs/context_feedback_comparison_results.md): 시작23/32→27/32, model skip713→12. 양쪽 원점수가 있는23쌍은 개선13·동일6·퇴행4이며 Tower·Cavebots의 시작 실패와 Gravity·Target·off_line 퇴행이 남았다. 기본 하네스는 유지하고 압축 후보를 별도 평가 옵션으로 둔다.
 
 [평가 병목·게임 병렬 실행](docs/evaluation_throughput.md): 로컬 CPU 측정과 평가 전용 디코더·공유 모델/독립 환경 실행기를 준비했다. 기존 평가1환경과 최적화1·2·4환경의 실제128판 비교를 Pro6000에서 실행 중이다. GPU 처리량·지연·게임 점수의 개선량은 완료 후 판단한다.
 

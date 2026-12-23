@@ -1,5 +1,7 @@
 # 정책712 반복 skip의 실제 문맥 제거 결과
 
+후속 압축 하네스의 전체16게임64판과 세부320회도 완료됐다. [완료 결과와 남은 퇴행](context_feedback_comparison_results.md)을 참조한다. 아래는 최초32판의 원인 분리 결과다.
+
 2026-12-23 UTC 확인. [Kaggle 실험](https://www.kaggle.com/code/dannyahn/gga-context-ablation-policy712)은 버전1·2 모두 COMPLETE다. RTX Pro6000·Internet OFF로 제출했으며 두 실행은 동일한 게임 시드와 모델 설정을 사용한다. 독립적인 네 게임 시드를 평가한 것으로 해석하지 않는다. 실제 기본 모델은 Qwen3-VL-4B-Thinking이다.
 
 각 실행은 Tower120초·Memory60초, 각2시드1775001·1775002, 네 문맥 조건으로16판을 수행했다. 합계32판이다. 실제 첫 skip·반복 skip 입력8개에 대해 각8조건×2회 재생성하여 실행당128회, 합계256회도 검사했다. 재생성은 실제 추가 게임 플레이가 아니다. 두 실행의 adapter digest는 동일한 `c9f176a23216edf1da6744fcb0d57053208f2eac84c244510a6d396ceb05e3e4`이며, 전후 가중치 불변과 optimizer 미생성을 확인했다.
