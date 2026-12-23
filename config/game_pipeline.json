@@ -1,0 +1,151 @@
+{
+  "schema": "gga-all-game-cycle-v1",
+  "training_stage": "sft_eval",
+  "agent_harness": "tool_contract_v2",
+  "sft_checkpoint_steps": 10,
+  "sft_max_response_tokens": 512,
+  "require_all_games": true,
+  "train_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_invaders_v1",
+    "general_gravity_v1",
+    "general_maze_v1",
+    "general_laser_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_dive_v1",
+    "general_tower_v2",
+    "external_2048_v2",
+    "general_mines_v1",
+    "off_line",
+    "asteroid_capitalist",
+    "blarglike"
+  ],
+  "group_size": 4,
+  "world_size": 1,
+  "cycles": 1,
+  "train_seed": 1771000,
+  "sampling_seed": 1773000,
+  "model_seed": 1770000,
+  "eval_seeds": [
+    1775001,
+    1775002
+  ],
+  "eval_sampling_seed": 1779000,
+  "model": "/kaggle/input/your-local-qwen-model",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "initialization": "fresh",
+  "initial_checkpoint": null,
+  "reference_kind": "base",
+  "reference_checkpoint": null,
+  "reference71_sha256": "6fa39e40acd83361bd4b2657ff0b2be5e146063ddc5f62116487cb82c0e9dd42",
+  "temperature": 0.6,
+  "max_pixels": 65536,
+  "max_sequence_length": 8192,
+  "max_tokens": 128,
+  "learning_rate": 5e-07,
+  "warmup_lr": 1e-06,
+  "warmup_epochs": 2,
+  "sft_data": "/kaggle/working/gga-multigame-data",
+  "ppo_epochs": 2,
+  "clip_ratio": 0.2,
+  "kl_beta": 0.02,
+  "target_kl": 0.02,
+  "minibatch_calls_per_rank": 16,
+  "train_seconds": 60,
+  "train_seconds_by_game": {
+    "general_maze_v1": 240,
+    "general_pong_v1": 120,
+    "general_tower_v2": 120
+  },
+  "eval_seconds": 60,
+  "eval_seconds_by_game": {
+    "general_maze_v1": 120,
+    "general_pong_v1": 120,
+    "general_tower_v2": 120
+  },
+  "max_seconds": 18000,
+  "evaluation_reserve_seconds": 3000,
+  "startup_failure_penalty": 0.02,
+  "reward_metrics": {
+    "general_tower_v2": "kill_points"
+  },
+  "reward_references": {
+    "general_tower_v2": 2000,
+    "general_gravity_v1": 500
+  },
+  "reward_floors": {
+    "general_gravity_v1": 66
+  },
+  "local_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_tower_v2",
+    "general_memory_v1",
+    "general_maze_v1",
+    "asteroid_capitalist"
+  ],
+  "rollout": {
+    "runtime": {
+      "max_calls": 4,
+      "max_depth": 3,
+      "max_tokens": 128,
+      "max_time_s": 30,
+      "max_frame_actions": 8
+    },
+    "max_decisions": 512,
+    "gamma_per_second": 1.0,
+    "call_cost": 1e-05,
+    "token_cost": 1e-07,
+    "time_cost": 1e-06,
+    "invalid_cost": 0.001,
+    "save_rollout_tensors": true,
+    "startup_reward": {
+      "wait_cost_per_second": 1e-06,
+      "success_bonus": 0.02,
+      "failure_penalty": 0.02
+    },
+    "reward_balance": {
+      "progress_scale": 1,
+      "progress_cap": 1,
+      "stagnation_penalty": 0,
+      "stagnation_image_threshold": 0.006
+    },
+    "delta_ppo": {
+      "global_weight": 1.0,
+      "local_weight": 0.25,
+      "damage_penalty": 0.025,
+      "wall_penalty": 0.002,
+      "maze_weight": 0.2,
+      "pause_penalty": 0.025,
+      "cost_cap": 0.01,
+      "local_return_cap": 1.0,
+      "gamma_per_second": 1.0
+    },
+    "local_delta": {
+      "local_weight": 0.5,
+      "global_std_floor": 0.02,
+      "trajectory_budget": 64
+    }
+  },
+  "eval_games": [
+    "general_pong_v1",
+    "general_breakout_v1",
+    "general_invaders_v1",
+    "general_gravity_v1",
+    "general_maze_v1",
+    "general_laser_v1",
+    "general_memory_v1",
+    "general_target_v1",
+    "general_dive_v1",
+    "general_tower_v2",
+    "external_2048_v2",
+    "general_mines_v1",
+    "off_line",
+    "asteroid_capitalist",
+    "blarglike",
+    "cavebots"
+  ],
+  "max_update_calls_per_episode": 16
+}

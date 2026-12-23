@@ -1,0 +1,90 @@
+{
+  "schema": "gga-chromium-system-libs-v1",
+  "platform": "linux-x86_64",
+  "source_distribution": "Debian12 bookworm",
+  "libraries": {
+    "libatk-1.0.so.0": {
+      "path": "lib/libatk-1.0.so.0",
+      "size": 161712,
+      "sha256": "7ec2256db8a26fb7f8b56576034a088164ef3846046db10639260c040151c362",
+      "package": "libatk1.0-0",
+      "version": "2.46.0-5",
+      "source": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatk1.0-0_2.46.0-5_amd64.deb",
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.4"
+      ]
+    },
+    "libatk-bridge-2.0.so.0": {
+      "path": "lib/libatk-bridge-2.0.so.0",
+      "size": 243496,
+      "sha256": "dc8b92956a80f918b4a236d552a14905ad2b9e67637e30c31dfd4e7867645da6",
+      "package": "libatk-bridge2.0-0",
+      "version": "2.46.0-5",
+      "source": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.3",
+        "2.3.4",
+        "2.4",
+        "2.7"
+      ]
+    },
+    "libatspi.so.0": {
+      "path": "lib/libatspi.so.0",
+      "size": 235768,
+      "sha256": "f0cd21c1b3eef379021c6c73e6b2e52fdc9c2baea1d5d0fe11634f5f5508e5a3",
+      "package": "libatspi2.0-0",
+      "version": "2.46.0-5",
+      "source": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatspi2.0-0_2.46.0-5_amd64.deb",
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.3",
+        "2.3.4",
+        "2.4",
+        "2.7"
+      ]
+    },
+    "libXcomposite.so.1": {
+      "path": "lib/libXcomposite.so.1",
+      "size": 14344,
+      "sha256": "3237a4b4f9b728bc77f20b912017070dc98747dfbb1525440d0301cefd3ab21a",
+      "package": "libxcomposite1",
+      "version": "0.4.5-1",
+      "source": "https://deb.debian.org/debian/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1_amd64.deb",
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.4"
+      ]
+    },
+    "libXi.so.6": {
+      "path": "lib/libXi.so.6",
+      "size": 76160,
+      "sha256": "b5ecdc4892a59349238f5c5ed560c1634af7e2fc3c82a533345a7712fd2fbdd6",
+      "package": "libxi6",
+      "version": "1.8-1+b1",
+      "source": "https://deb.debian.org/debian/pool/main/libx/libxi/libxi6_1.8-1+b1_amd64.deb",
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.3.4",
+        "2.4",
+        "2.14"
+      ]
+    },
+    "libXfixes.so.3": {
+      "path": "lib/libXfixes.so.3",
+      "size": 26736,
+      "sha256": "a9e0b36916394b36351fbb017a80e5ec09c0454e6f1bf1125cb2b66cb1bbc6e6",
+      "package": "libxfixes3",
+      "version": "6.0.0-2",
+      "source": "https://deb.debian.org/debian/pool/main/libx/libxfixes/libxfixes3_6.0.0-2_amd64.deb",
+      "glibc_symbol_versions": [
+        "2.2.5",
+        "2.4",
+        "2.14"
+      ]
+    }
+  },
+  "system_files_modified": false,
+  "linux_execution_tested": false
+}

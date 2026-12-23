@@ -1,0 +1,73 @@
+{
+  "schema": "gga-chromium-system-libs-sources-v1",
+  "source_distribution": "Debian12 bookworm",
+  "packages": [
+    {
+      "name": "libatk1.0-0",
+      "version": "2.46.0-5",
+      "filename": "libatk1.0-0_2.46.0-5_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatk1.0-0_2.46.0-5_amd64.deb",
+      "sha256": "909dd661e03760a9ba1529bfc772f259cec8431999ee38b7c5521186237cdd98",
+      "soname": "libatk-1.0.so.0"
+    },
+    {
+      "name": "libatk-bridge2.0-0",
+      "version": "2.46.0-5",
+      "filename": "libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatk-bridge2.0-0_2.46.0-5_amd64.deb",
+      "sha256": "fbb07714fdd3fdee7b63fd8595053f4fa8021d8e350a5de6281c6ce7cd4f158f",
+      "soname": "libatk-bridge-2.0.so.0"
+    },
+    {
+      "name": "libatspi2.0-0",
+      "version": "2.46.0-5",
+      "filename": "libatspi2.0-0_2.46.0-5_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/libatspi2.0-0_2.46.0-5_amd64.deb",
+      "sha256": "1c0332f3b712a8e5ee56800bbcab83a8f92098874094f2b0bdfd6b7fd45e8b83",
+      "soname": "libatspi.so.0"
+    },
+    {
+      "name": "libxcomposite1",
+      "version": "0.4.5-1",
+      "filename": "libxcomposite1_0.4.5-1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxcomposite/libxcomposite1_0.4.5-1_amd64.deb",
+      "sha256": "4c26ebf519d2ebc22fc1416dee45e12c4c4ef68aa9b2ed890356830df42b652a",
+      "soname": "libXcomposite.so.1"
+    },
+    {
+      "name": "libxi6",
+      "version": "1.8-1+b1",
+      "filename": "libxi6_1.8-1+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxi/libxi6_1.8-1+b1_amd64.deb",
+      "sha256": "6c2fb5f241b311788990122c6e693915867cd8ed9d6da2e3524aec7ed3cdb4c0",
+      "soname": "libXi.so.6"
+    },
+    {
+      "name": "libxfixes3",
+      "version": "6.0.0-2",
+      "filename": "libxfixes3_6.0.0-2_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/libx/libxfixes/libxfixes3_6.0.0-2_amd64.deb",
+      "sha256": "1cd616396ff2ecae77e6e8b5b7695d414f0146de2d147837a2a02165f99e1a2c",
+      "soname": "libXfixes.so.3"
+    }
+  ],
+  "sources": [
+    {
+      "filename": "at-spi2-core_2.46.0-5.dsc",
+      "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/at-spi2-core_2.46.0-5.dsc",
+      "sha256": "20eb07c845705c27c2ebd0075460ae165e01256a584d7bc623d519c40ee5ebb8"
+    },
+    {
+      "filename": "at-spi2-core_2.46.0.orig.tar.xz",
+      "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/at-spi2-core_2.46.0.orig.tar.xz",
+      "sha256": "aa0c86c79f7a8d67bae49a5b7a5ab08430c608cffe6e33bf47a72f41ab03c3d0",
+      "size": 540600
+    },
+    {
+      "filename": "at-spi2-core_2.46.0-5.debian.tar.xz",
+      "url": "https://deb.debian.org/debian/pool/main/a/at-spi2-core/at-spi2-core_2.46.0-5.debian.tar.xz",
+      "sha256": "7a92050f01349c6dda1ff15f2141959bd618a776b6d43e956f7a51b5a7fd7cb3",
+      "size": 18996
+    }
+  ]
+}

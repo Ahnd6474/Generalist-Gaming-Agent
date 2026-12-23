@@ -1,0 +1,9 @@
+{
+  "name": "bitsandbytes",
+  "version": "0.51.0",
+  "filename": "bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+  "size": 50225216,
+  "sha256": "9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4",
+  "url": "https://files.pythonhosted.org/packages/e8/15/89ced4ff66a257326286e1bc0e95066d880fb468c3d376dbbec6300745bf/bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl",
+  "source": "https://pypi.org/pypi/bitsandbytes/0.51.0/json"
+}

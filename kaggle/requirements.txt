@@ -1,0 +1,12 @@
+# Keep Kaggle's CUDA PyTorch/torchvision pair; do not replace torch here.
+# Transformers/PEFT retain the prior pins; bitsandbytes is updated for the current loader.
+# Python >=3.11. Prepare Linux wheels and transitive dependencies before Internet OFF.
+transformers==5.24.0
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+safetensors==0.8.0
+Pillow>=11,<14
+numpy>=2,<3
+playwright==1.65.3
+# The matching Linux Chromium browser and its OS libraries are separate from pip.
