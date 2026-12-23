@@ -36,8 +36,8 @@ def request(name='skip',**extra):
 
 class EvaluationInferenceTest(unittest.TestCase):
     def test_mixed_schemas_padding_stopping_and_training_experience_omission(self):
-        policy=toy_policy();requests=[request(),request('vision',prefix='longer user context\nassistant\n<think>\n')]
-        responses,records=complete_batch(policy,requests,[51,52])
+        policy=toy_policy();requests=[request(),request('vision',prefix='longer user context\nassistant\n<think>\n'),request(max_tokens=4)]
+        responses,records=complete_batch(policy,requests,[51,52,53])
         for i,name in enumerate(('skip','vision')):
             self.assertEqual(json.loads(responses[i]['choices'][0]['message']['content']),{'op':'tool','name':name,'args':{}})
             self.assertEqual(responses[i]['choices'][0]['finish_reason'],'stop')
@@ -45,6 +45,8 @@ class EvaluationInferenceTest(unittest.TestCase):
             self.assertIsNone(records[i]['behavior_logps']);self.assertTrue(records[i]['evaluation_only'])
         self.assertNotEqual(responses[0]['usage']['prompt_tokens'],responses[1]['usage']['prompt_tokens'])
         self.assertEqual(policy.samples[0].tokens[-1].item(),ord('}'))
+        self.assertEqual(responses[2]['choices'][0]['finish_reason'],'length')
+        self.assertEqual(responses[2]['usage']['completion_tokens'],4)
 
     def test_multimodal_image_order_and_types_are_not_mixed(self):
         import torch
