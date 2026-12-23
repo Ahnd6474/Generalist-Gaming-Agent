@@ -75,6 +75,8 @@ def run_sft_batches(policy, ctx, records, cfg, progress, save, stopping, out):
                     "batch": index + 1,
                     "batches": len(batches),
                     "loss": report["minibatches"][-1]["loss"],
+                    "loss_fields": report["minibatches"][-1].get("loss_fields", {}),
+                    "loss_reduction": report["minibatches"][-1].get("loss_reduction", "row_mean_token_ce"),
                     "objective": "teacher CE, no PPO KL",
                 }
                 dump(out / "sft-progress.json", stats)

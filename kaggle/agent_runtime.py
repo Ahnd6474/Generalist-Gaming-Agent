@@ -597,6 +597,7 @@ def supervised_rows(rows, rejected=None, root=None, structured=False):
             {"messages": messages, "metadata": {"agent_role": row["role"]}}
         )
         value["messages"] = request["messages"]
+        value["response_schema"] = copy.deepcopy(request['response_schema'])
         value["target"] = canonical_target(row["target"])
         state, _, _ = payloads(value["messages"])
         target = value["target"]
