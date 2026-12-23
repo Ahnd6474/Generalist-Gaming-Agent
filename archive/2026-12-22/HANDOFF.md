@@ -1,3 +1,103 @@
+# 2026-12-22 最新: Internet OFF / 모든 가용 게임·도구 노트북
+
+사용자: data ZIP/폴더 위치로 읽기, Internet OFF(설치는 사용자가 설정), Tower 전용 대신 전게임+여러tool. 사용자가 기존 bundle폴더 전체를 Kaggle GGA data Dataset에 업로드한 스크린샷 제공. 실경로미확인이라 /kaggle/input에서 gga-rendered-sft-v1/v2 manifest 자동탐색, 폴더/ZIP둘다지원. 새 주파일 kaggle/multigame_tools_offline_rtx_pro_6000.ipynb(16cells/232350bytes). 기존 bundle 재업로드 불필요, 새 nb만 교체. GPU는 직전 사용자 승인 RTX PRO6000 / BF16. 브라우저조작/upload/실학습이번턴없음.
+
+새 독립 kaggle/train_multigame.py + multigame_data.py, config/kaggle_multigame_sft.json, 재생성 scripts/build_kaggle_multigame.py. nb에코드/기존공개도구5모듈/gga protocol inputs lockstep 포함. 기본pip실행안함, 선택시로컬wheel --no-index --find-links만; HF/PIP/WANDB offline 강제, from_pretrained local_files_only True, 실제localMODEL_DIR만허용. model없으면실패,HubID다운로드안함. 기존학교가중치없어 MODE fresh/base명시유지.
+
+기존640행을공개request+target내용으로dedup624native행, 실제tool재생성434행합쳐1058행. 전게임7종(Tower293/Ast226/Memory188/Target92/Maze96/Pong94/Breakout69). host10종(vision/effect/input_program/wait_change/notes/object_action/track_paddle/navigate_maze/hold_pointer/release_inputs)모두정답포함. main993/coach22/critic24/skill16/perceive3;act451/tool479/call63/return65. 리플레이 native_event_verified=False + public_tool_replay/source_native_event_verified/tool_call_verified증빙, native새성공이나PPO리워드아님. tasks명시,실제publictools호출/현재ID선택/잘못된ID회복/중복조회양보/notes읽고값사용/순수픽셀변화; 미래프레임조작없음.
+
+game_balanced schedule은각게임모든행포함후작은게임반복→293*7=2051라벨/65batch round.8192token상한/global32/LR1e-6/KLbeta.02 oldtarget.02/5stepatomic저장/조건일치resume. 기존7게임자료만있으므로 '전체15게임학습'주장금지. Invaders/Gravity/Laser/Dive/Mines/2048/off_line/Blarglike8종누락. Cavebotsheldout유지. coverage.json항상누락표시;REQUIRE_ALL_15_TRAIN_GAMES=True면전부있어야실행. 추가호환정답폴더ZIP연결시병합가능. 원본게임코드를정답으로간주안함.
+
+로컬실제bundle변환/공개도구재생검증1058행Passed; tests.test_kaggle_multigame7 + 기존kaggle_sft9 총16Passed, Ruff/compile. .tools/kaggle-multigame-v1/data-v3 및 verification.json증거. failed data/data-verified부분빌드폴더는보존,학습용은data-v3만. GPU/모델로드/실게임평가안함. docs/kaggle_multigame_offline.md 및README최신링크. 아래A6000/인터넷설치안내는이전버전.
+
+# 2026-12-22 준비 완료: RTX A6000 노트북 SFT
+
+사용자 지시: Kaggle 학습 준비 → notebook으로, RTX A6000 기준. 주 실행물 kaggle/tower_sft_a6000.ipynb(15cells/코드내장), config/kaggle_tower_sft.json(A6000 이름검사/BF16/NF4/globalbatch32/LR1e-6/4round), kaggle/train_sft.py 독립실행기(legacy training 소스 수정없음). RTX A6000 1/2장 manual SUM gradient, 동일global response-token denominator. full640분포CPU캐시 대신 batch별 reference/old 계산. 실제GPU실측없음.
+
+로컬원격가중치없음 유지. notebook 기본 MODE=fresh/REFERENCE_KIND=base 명시: Qwen3.5-4B에서 새학습, 기존1474/정책71실험재개가아님. --initial-checkpoint는 복구한학교가중치+policy71(정해진SHA) weights-only/newAdam/curriculum; --resume은새Kagglecheckpoint optimizer/scaler/cursor/rankRNG/old-anchor/data+code+dtype+world identity검사. ref71없으면 기본오류, --fresh --base-reference를명시한경로만 basefrozen을사용. KLbeta.02/oldtarget.02 responseCE. 기존 좌표head/vision학습안함, 게임평가없음.
+
+5optimizer업데이트/round경계/정상budget·signal에서 atomic checkpoint, 최신2개이상보존. frozen71 원본바이트포함(또는base표기), adapter/training.pt/old_round/processor/metadata/SHA. /kaggle/working/gga-sft 출력을 Save Version으로 보존해야 다음세션재개가능; 강제kill은최근주기저장까지만. 학교 learner.pt를 새optimizer로묵시로드금지.
+
+scripts/prepare_kaggle_sft.py가기존640행manifest/SHA검사→학교동일request_for로실제프롬프트재구성→publicimage/JSON만export. .tools/kaggle-sft-v1/bundle.zip **21,617,203bytes**,517pinnedfiles/640rows. 데이터 SHA 81dd1901c32d9b1fafa42e8f03823e71ecd49e3020d75cf18165ca1a27057b6e. 코드/nb/config/docs+data만포함,원본Qwen/ref71/1474가중치미포함. 기존bundle출력존재하면새--out사용. Notebook DATA_DIR mount수정후실행;코드가nb안에있어clone불필요.
+
+CPU tests/test_kaggle_sft.py **9검사통과**: data SHA/경로·split·검증·정답누출,2rank표집/cursor,partial save/보존2/변조,ref71SHA/재개identity,이미지/EOS/길이무절단,serial/shard CE+KL gradient1e-12등가,nb코드일치·셀syntax. Ruff/py_compile/실제bundle --fresh --base-reference --check/ZIP CRC+전체SHA통과. .tools/kaggle-sft-v1/verification.json 증거. 실제A6000/Kaggle학습/모델다운로드/upload/commit/push는하지않음. docs/kaggle_sft.md/README갱신.
+
+# 2026-12-22 조회: 원격 인증 실패, 로컬 SFT3라운드 기록 보존
+
+최신 runs/tower-hold-sft-v3의 실제 현재 상태는 미확인이다. GitSSH/Node로 기존 dshs-7e5eb360 재접속 시 exit255 Permission denied(publickey). 세션 종료/데이터 삭제를 단정하지 말 것. 아래 running 서술은12/18 과거 상태. 학습 재시작/모델변경 없음.
+
+로컬 .tools/tower-hold-v3/local-latest.json 마지막 heartbeat 2026-12-18 17:07:35KST. SFT3라운드 reports(15+20+20=55Adam step), policy1472/1473/1474, loss.5320309/.4613641/.4060908. 첫round oldKL.0227747>target.02 조기종료라3full epochs 아님. reports weights_changedTrue/ref71unchangedTrue. before16/after0, 실게임개선미확인. 로컬에 trained .pt/.safetensors 없음; 정책번호/SHA만으로 복구불가. 원격final/success-warmup checkpoint존재는접속복구후조회. docs/tower_hold_sft_results.md 및 .tools/tower-hold-v3/recovery-audit-20261222.json 증거. 기존시연640/images/config/source/baseline/json은C:보존.
+
+# 현재 실행: Tower・Asteroid hold SFT (2026-12-18)
+
+현재 로컬 C:\Users\HOME\Documents\GitHub\Generalist-Gaming-Agent, 서버 dshs-7e5eb360:/home/kasm-user/Generalist-Gaming-Agent. 최신 run은 **runs/tower-hold-sft-v3**, owner1712491/worker1712494. PID와 상태는 재조회. source590개/preserved100개 pin 중이므로 소스·설정·데이터 편집/중복 실행 금지. 기존 Memory PPO는4그룹/40 Adam step, 정책1471/final 저장·정상종료, source75/model100 SHA보존True. Memory [1,0,1,0] 회복없음. docs/memory_ppo_v1_results.md 최종 갱신.
+
+새 hold_pointer는100..5000ms native sequence+명시적 빈 입력 해제, release_inputs 중단; native click100ms 유지. 공개 조작설명 기반 contextual 도구목록. Tower selectBuild 토글 교사수정(Escape→1→배치증가검증).12Tower시연 전부6towers/2waves/kill150/lives20, viewport4종 고정맵;16Ast새시드 검증성공+새Memory4/Target4+기존Pong/Maze/Breakout복습.640행 Tower240(실행192),Ast160(hold112/start16/taskrelease8),Memory128,Target32,Pong32,Maze32,Breakout16. main574. 실제processor전체검사Passed maxprompt3771/target73. .tools/tower-hold-v2/data는 현재v3가pin한 데이터이므로 편집금지.
+
+config/tower_hold_sft_v3.json supervised_only, groups=[] **SFT만**, freshAdam LR1e-6 CE4회, ref71beta.02/targetoldKL.02/frozen1080, GPU2. parent1471 weights bcef7a2f0d48fa4d771c139e0d0552f714804ea4f00ce016433330405bac16f8, freshAdam0/rankRNG2 확인. before16→CE→checkpoint→after16.8games2seed1665001/2,Tower/Maze/Pong120s others60.전후같은새runtime. 모델개선은 아직 평가전이며시연성공을혼동금지.
+
+v1 표집교정 위해 사전평가중 중단(학습0);v2 사전Maze에서정책NewMaze리셋을무결성실패로검출(학습0).v2 source589/model100보존True후SFT평가에서완료무효판은정규화0/원본보존하도록수정.PPO는여전히무결성실패중단.새v3실행중.74회귀+마지막수정후관련54회귀통과.로컬66구현소스서버SHA일치,데이터/증거560파일SHA확인.원본실패폴더/스냅샷보존.
+
+서버 .tools/tower-hold-v3/watch.py/report.py(읽기전용)가comparison.json생성; 로컬Pythonw48064 .tools/tower-hold-v3/fetch_results.py가30s마다C:docs/tower_hold_sft_results.md갱신하고완료+paired+보존검증후종료.GitSSH는Node상속환경필요,직접PowerShell실행ProxyCommand exec오류. docs/tower_hold_sft.md 설계·재현·한계.큰checkpoint는서버.현재단계는상태파일재조회.자동승격/commit/push/신규수집없음.아래 실행중 서술은 이전 이력.
+
+# 현재 실행: 정책1467 Memory 포함 PPO (2026-12-18)
+
+최신 사용자 지시: Memory도 PPO에 포함하고 Tower/Asteroid 정체 원인을 점검. 기존 v2를 STOP 그룹 경계 저장+사후32평가 후 정상종료 확인: 최종1467/41그룹164플레이/PPO256Adamstep. source/data285·보존99파일 SHA 검증 True를 기록한 뒤에만 새 소스를 적용했다. v2 최종 Memory[1,0,1,0] 평균.5쌍(1422시5.25, SFT후2.5), Maze4/4완료, Target평균153.75/Cavebots4판미시작. 전체8게임 .206398→.164092로 퇴행, 자동승격 없음. C: docs/local_delta_1422_results.md와 비교JSON을 최종 결과로 수동 갱신했다.
+
+새실행 `runs/tool-memory-ppo-v1`, owner1665054/worker1665057, 두 A6000. source75·기존checkpoint100파일 pin. 부모1467 weights29ce47ab1648a282d398d00c822b50dd6d19a88c01b64e369badde49b7b47771 동일 확인. optimizer496state/maxstep256/digest85c649614cbb603b12b7ac4c0bec7fa02c1206449df895a9ddfddee4fdcec239·rankRNG2를 그대로 복구, resetFalse/추가SFT 없음. unchanged reward units/KL/LR 검증 후 continuation 허용. 첫 Memory G4 4판 완료·pair delta valid 확인 후 양 GPU PPO_BACKWARD/PPO_STEP 실제 진행을 확인했다. 그룹 원자 커밋 전의 minibatch와 완료 그룹 수를 구분하고 최신 서버를 조회할 것.
+
+config/tool_memory_ppo_v1.json: Memory→Maze→Pong→Memory→Asteroid→Breakout→Tower ×6, 최대42G4/168플레이. Memory12그룹48판, 기존5개 각각6그룹24판. Memorytrain120s/eval60s, Maze240/Pong120/나머지60. train1641000..41/eval기존1625001..4. Memorynativepair증가만local(.125/.05=2.5units), 전체G4성과도사용. reference71 beta.02/oldtargetKL.02/clip.2/2epochs/LR5e-7/frozen1080/GPU2 유지. 8h상한·마지막평가1h예약·그룹원자저장·자동승격없음.
+
+정책1467의 완료된 after32판을 새 before로 **명시 재사용**. weight/runtime/seed/sampling1623000/reader·actor source SHA 검증, 다른 경우 거부. 새before플레이라고 주장하지 말 것. 변경한 trainer baseline분기/준비·테스트파일만 inference비교에서 제외. 이후같은32판을새로플레이. tests/test_memory_ppo 포함68회귀+Ruff 통과. optimizer원본CPU재계산·C:source75동일SHA근거 .tools/memory-ppo-v1/{optimizer-proof,local-mirror-check}.json. 실행 중 pinned source/config/기준평가 파일 수정 금지.
+
+Tower/Asteroid 감사: .tools/memory-ppo-v1/failure-audit.json / docs/tower_asteroid_diagnosis.md. Tower32판시작12/타워0개31/실제처치전부0/positive local0, 선택·설치·wave 순서 실패 및call반복. Ast36판track_paddle235/vision281/Space48/이동sequence3, 기본사격은left mouse hold. 피해162interval중68이시작클릭owner에계속귀속(후속idle책임누락). score localunit+56.86 대비damage−573, 과도한피해스케일/무행동귀속·도구편향의결합. 종료미실행tail제외 native입력오류0. 이 원인 교정 코드는 이번에 바꾸지 않았고 Memory포함설정·재개/검증경로만 적용. 고정step native Space vs문서화left사격/이동CPU대조는 .tools/memory-ppo-v1/control-smoke.{log,json}; Qwen평가로혼동금지.
+
+서버 read-only watcher1665055가 .tools/memory-ppo-v1/report.py로 comparison.json 작성. C: pythonw fetcher37968(.tools/memory-ppo-v1/fetch_results.py)가30초마다JSON·docs/memory_ppo_v1_results.md 갱신(10h상한,complete+paired+보존검증 후 종료). Node상속SSH환경 필요. 새 상태질문에는 owner/run/rank상태를 서버에서 조회. docs/memory_ppo_v1_experiment.md 참고. commit/push/대량다운로드/패키지설치없음.
+
+# 이전 실행: 정책1422 owned-local delta PPO v2 (2026-12-17)
+
+사용자 지시로 국소 advantage·Maze 제어/시간창·도구 목록·optimizer scale 수정 후 새 실행 `runs/tool-local-delta-ppo-v2`를 시작했다. owner1517275/worker1517278, GPU2장. 실제 최신 상태는 서버 owner-state/run-state/rank state와 C: `.tools/local-delta-v2/comparison.json`, docs/local_delta_1422_results.md를 조회한다. 실행 중 pin source/config/data 편집 금지. 아래 정책1417/v3 서술은 과거 이력이다.
+
+시작 확인: 두 A6000 모두1422 로드, initial-state weights9c747bb7f39428d432da1fda709a65962af8500685714864d6f99249c95326d7 원본 일치. rankRNG2 복원, Adam state0/maxstep0로 의도적 초기화(옛moment 파일보존). 최초 확인은 phase=before·PPO/SFT gradient0이므로 실제 gradient 진행과 구분한다. baseline32→성공 CE256행×4(LR2e-6)→after-warmup32→fresh PPO Adam→50G4(200play)→final+after32 자동 진행. 8h상한·최종평가1h예약. reference71 beta.02/old-policy targetKL.02/clip.2/2epochs/LR5e-7/frozen1080 유지. 모델 자동승격 없음.
+
+local_delta.py: 실제 소유 구간만 합산, parent/child event 질량분할, signed 공통scale로 왕복0보존. 실패tool/fallback의 잘못된 local 귀속 제외, invalid global0+cost. 전체성과 standardizedLOO별도, 국소 .5가중. 모든 life/실점 및 Maze 누적collision 반영. navigate_maze는 publicpixels만으로 최대16tap+release, 모델이 선택한다. main/skill user도구목록과system 일치. Maze train240s/eval120s. 기존 v3 전진68건 진단 새target68양수. live sequence 벽3회 정확계측·private actor비노출. 최종64회귀+Ruff통과(server tests-final.log), CPU2rank CE/PPO 분리 검증.
+
+성공19episode/19trainseed·5194행 원본 서버보존. 희귀 성공tool 우선표집256행(7544출력token, main162/coach35/critic20/perceive20/skill19), navigate31/track52/call35/return94/직접action44. 모든256 현재prompt/이미지processor 인코딩검증. 선택자료212파일 C: .tools/local-delta-v2/success 에복사SHA확인. source/data285파일 서버·C: 동일 pin, 기존모델99파일 보존 pin. train1621000..49 / demo1622000대 / eval1625001..4 분리. 교사/고정step 성공이지 Qwen 개선 결과가 아니다.
+
+서버 read-only watcher1517276(.tools/local-delta-v2/watch.py)이 3단계 원점수/충돌/거리/득실점/처치/도구/지연/최종보존검증을 comparison.json에 자동작성. 로컬 pythonw fetcher27684가30초마다 C: JSON·결과문서를 자동동기화, ownercomplete+paired32/32+보존검증 후 종료(10h상한). Node에서 물려받은 SSH ProxyCommand 환경 필요, 일반PowerShell GitSSH는 exec오류. UTF8명시. 새 상태질문에는 매번 서버조회. config/tool_delta_ppo_1422_v2.json·docs/local_delta_1422_experiment.md 참고. commit/push/대량collection/패키지재설치 없음.
+
+# 이전 실행: 정책1417 delta PPO 파일럿 (2026-12-17)
+
+**사후감사 완료:** docs/delta_ppo_audit.md 및 C:/서버 .tools/delta-audit-v1/{audit,alignment,weights,sample-targets}.json. 실제snapshot으로20판delta/credit/전체성과/target평균std 전부재계산일치, rollout.pt20개 sampleID/token 및2rank manifest중복누락0/sourcepin오류0. 618응답중608유효,11987출력token,2epochs23974position노출,44Adamstep이나5rolloutbatch/고유game-seed5개뿐. 618응답모두main/opact,명시hosttool/subagent0.
+
+핵심문제: owner 필드는기록하나partial은anchor부터끝까지모든delta의MC합(gamma1/valuebaseline없음)으로owner필터없음. Maze240target전부음수,즉시올바른전진68개도전부음수. train최단147칸인데120초에60단일tap(간격2초)만실행→이경로로성공불가능. Breakout4후보모두50점/Space반복, Pong4후보전부0대10, 이3게임475/608응답globalLOO0. paddle요청241모두systemtracker있지만user host_tools_available에서누락,가능상태223회인데호출0. Ast23피해eventpenalty정상이나12event소유자A양수(원점수global우세), 이동키0. Pongcap.2탓40실점중8무벌점. LoRA496tensor모두변화/상대L2 .01421%, 최종Adamv99.986%옛state감쇠분·최근gradientRMS이전4.9%추정. KLearlystop0,하드KL가훈련막은것아님. 수학적MC자체오류로단정하지말고의도한국소교정미흡+baselining/scale/탐색/시간창문제구분. 코드수정/재학습은아직안함. 결과26.8%가순수학습효과란인과확정도2seed로못함. 다음순서owner-local/nstep/value→완료가능제어/horizon→prompt/양성탐색→optimizer대조→seed확대.
+
+**완료: tool-delta-ppo-v3 정상종료, 최종정책1422 runs/tool-delta-ppo-v3/final.** owner1487947 complete/returncode0, worker1487948 종료 확인. 5그룹20학습 모두updated=True, 추가Adam44step(4+16+6+12+6), 전후16+16평가 완료. max 그룹평균oldKL .000712142<.02, earlystop/skip없음. 기존소스65/보존모델100 SHA 전부일치, reference71/frozen1080 유지. 최종weights digest9c747bb7f39428d432da1fda709a65962af8500685714864d6f99249c95326d7.
+
+전체8게임 평균 .177220→.224666(+26.77%)이나 학습대상5게임 .046951→.044799(−4.59%). 개선은Target1249/1233→2002/1670 및Cavebots미시작2판→56/56초에집중. Maze0/0그대로/벽충돌35,32→37,34; Pong본인0/0그대로 상대10,7→10,8; Breakout115,50동일; Asteroid790,820→770,860·남은목숨2,3→2,2; Tower원점수50,0→0,0이나실제처치전후0이라전의50은wave보너스. Towerpartial−.075→−.0125지만처치향상없음. 2seed 자체실시간평가, 일반화/인과개선확정금지. 자동승격/추가학습안함. docs/delta_ppo_1417_results.md 및 experiment.md/C: .tools/action-delta-launch-v1/comparison.json 갱신. 아래 실행중서술은이력.
+
+최신 관측: v3 정상실행, 사전16판 완료·유효 첫 Asteroid 그룹1/5 완료·추가Adam4step·정책1418 group-0 저장 확인. 평균oldKL .000344488<.02, early_stop없음. 현재 Maze 그룹1 두번째wave 후보2/3 플레이. 사후평가0/16, 개선결론 아직없음. 자동 local fetcher PID38800(자기Pythonw)에는 Node에서 물려받은 SSH ProxyCommand 환경이 필요하다(일반 PowerShell에서 GitSSH실행 시 ProxyCommand 'exec' 오류). UTF-8 decode 명시. .tools/action-delta-launch-v1/fetch_results.py가30초마다 JSON/문서를 C: docs/delta_ppo_1417_results.md로 갱신하고, owner complete+paired16/16+weightsSHA+보존검증 모두갱신되면 종료한다. 서버 read-only watcher1488490은 report.py로최종원점수·partial·보존100/source65검증한다. 새 학습에 손대거나 다시launch하지 말고 다음상태질문시조회. user최신'지금은?'에상태응답하고백그라운드학습/자동평가계속진행.
+
+**최신 실행은 tool-delta-ppo-v3, owner1487947.** v1(terminal뒤Breakout재시작)/v2(Target종료직전클릭경쟁)는 사전평가에서 실패, 업데이트 둘다0회. 원본1417 그대로. 종료capture가드/terminal latch/입력직전terminal gap의 이전제어귀속 및 late응답마스킹 구현, 실제Target guard_smoke 통과/서버52회귀 통과 후 v3 fresh before부터 실행 중. 현재 source65 pin되어 있으므로 수정금지. 실제상태는 서버조회. 새 config/tool_delta_ppo_1417_v3.json을 C:에 보존. 자동 read-only watcher1488490이 .tools/action-delta-launch-v1/report.py로 comparison.json 갱신. 초기 GPU학습 전 평가 중이며 개선결과 아직 없음. 아래 v2/v1 서술은 재시도 이력이다.
+
+사용자가 기존 학습 저장·중단 후 최신 모델로 GPU2장 delta PPO와 개선 평가를 지시했다. tool-grpo-long-v1/STOP을 기록해 그룹370까지 마친 뒤 attempt-0/checkpoints/final 원자 저장·정상종료(stop_requested)를 확인했다. 최종1417, 시도371/유효238, Adam1583step·496entries·rankRNG2. old source76개·checkpoint5개 SHA 확인 후 원본을 .tools/action-delta-launch-v1/server-before에 보존하고 새 코드 적용.
+
+현재 runs/tool-delta-ppo-v2 owner1457939/torchrun1457940, 실제프로세스상태는 재조회. v1은 사전Breakout에서 native terminal 뒤 재시작을 integrity 검사로 검출해 실패, 업데이트0회. 실패기록 보존 후 delta모드 native terminal 중단을 구현·추론중종료 회귀추가·서버38테스트 통과, 같은 부모1417에서 v2 fresh before로 재시작. initial-state.json의 weights e3aacb2b0f445afeb9dfee2c64248a9d25651a3bb6b65a818b6637497e217a4e/Adam f52d71a13d77405722fa48f618812cf23c77c9176ef01a7803347bc18edb0e0c가 원본 CPU해시와 일치. 초기 작성 시 사전평가 중. 원점수/부분점수 개선은 아직 결론없음.
+
+실제 config/tool_delta_ppo_1417_v1.json은 train5게임G4 총20플레이 + eval8게임2seed 전후32판. seedtrain1601000..4/eval1605001/2, MazePong120s/others60. reference71/clip.2/targetKL.02/beta.02/epochs2/LR5e-7 고정. 사전검사 source65/preserved100, 서버37회귀 통과. 변경 소스는 현재 새run에 pin되어 있으므로 실행 중 편집 금지.
+
+non-long runner의 run-state.updated_groups는0에 머물 수 있다. 실제 진행은 rank-0/group-*.json update.updated/optimizer_steps 및 정책번호로 집계할 것. .tools/action-delta-launch-v1/report.py는 전후원점수·피해/충돌/거리/partial비교를 comparison.json에 기록한다. 원본대비 partial만 좋아졌는지도 확인. docs/delta_ppo_1417_experiment.md. 큰 체크포인트는 서버에 두고 설정·증거·결과 JSON은 C:에 가져왔다. 아래의 '기존장기실행중/서버미적용'은 과거 기록이다.
+
+# 후속 구현: 전체 성과 + 행동별 delta PPO (2026-12-17)
+
+현재 C: 저장소에 action_delta.py/delta_telemetry.py, opt-in rollout/GRPO runner/prepare 연결, scripts.prepare_delta_ppo 및 config/tool_delta_ppo_v1.json을 구현했다. 전체 outcome leave-one-out advantage +0.25×귀속 시작 이후의 bounded MC return−own cost. gamma1/clip.2/epochs2/LR5e-7/reference71 beta.02/targetoldKL.02 유지. learned value/GAE 없음. 기본 GRPO 동작 유지.
+
+Maze signed shortest-distance progress(키 포함 BFS)·벽 충돌, Asteroid/Breakout 목숨 손실, Pong 실점, Tower 처치·기지 피해·정지 계측. private reader serve-time hook으로 actor 관측/원본 자산에 정답을 넣지 않음. 리셋·목숨 복원·메뉴 복귀·계측 누락/단절 등 그룹격리, 비용만 다른 동률은 업데이트안함. 실제 제어 이전 조회는 이전 hold의 성과를 받지 않음. 호출/반환 체인과 deferred tool lease 귀속, 포기한 도구의 미래 성과 제외.
+
+50테스트/Ruff 및 CPU2rank·직렬 등가 통과. 서버 .tools/action-delta-validation에 검증용 두 모듈만 staged; 저장6판 replay, 실제 Maze 왕복0/벽−.002, Tower Space pause−.025, private 비노출/자산 manifest 유지 확인. C: .tools/action-delta-validation/validation.json에 결과·SHA 보존. 모델 로딩 preflight/새 GPU 학습/점수 A/B는 아직 안함.
+
+**서버 실행 소스에는 이 변경을 복사하지 않았다.** 현재 장기 run의 owner가 살아 있음을 확인했고 임의 중단·재시작하지 않았다. 다음 적용 시 불변 체크포인트·정책번호를 명시해 새 config/run/source pins를 준비할 것. 기본 제공 설정은 비교 기준1179에서 시작하는 5게임 G4 파일럿(20학습/전후20평가), 최신 모델 재개 설정이 아니다. 자세한 CLI·한계는 docs/hybrid_delta_ppo.md.
+
 # 현재 컴퓨터의 작업 경로 및 코드 동기화 (2026-12-16)
 
 사용자가 현재 컴퓨터의 기준 경로를 `C:\Users\HOME\Documents\GitHub\Generalist-Gaming-Agent`로 정정했다. 아래 이력의 D: 경로는 다른 컴퓨터에서 작성한 과거 기록이다. 앞으로 로컬 명령·읽기·편집·저장은 C: 저장소에서 수행한다. D: 연결을 기다리거나 작업을 D:로 돌리지 않는다.

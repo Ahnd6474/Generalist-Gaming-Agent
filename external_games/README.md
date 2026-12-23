@@ -21,4 +21,5 @@ uv run python -m training collect --games my_game_v1 --seconds 30
 ```
 
 명령의 설명·조작법·라이선스·점수 기준은 실제 게임에 맞게 바꿉니다.
-자세한 내용은 [프로젝트 README](../README.md)와 [학습 기반 사용법](../docs/training.md)을 참고하세요.
+현재 학습·평가 흐름은 [전체 게임 파이프라인](../docs/game_pipeline.md),
+등록·수집 명령의 이전 설명은 [보관된 학습 기반 사용법](../archive/2026-12-22/docs/training.md)을 참고하세요.
