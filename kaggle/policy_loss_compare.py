@@ -50,7 +50,20 @@ def sample_summary(draws):
         'definition':'independent first-operation samples at temperature0.6, top_k0, top_p1, original192-token schema decoder'}
 
 
+def configure_runtime(cfg):
+    runtime=Path(cfg['runtime']).resolve()
+    if not (runtime/'training/joint_policy.py').is_file():
+        raise FileNotFoundError('diagnostic runtime is missing training/joint_policy.py')
+    sys.path[:0]=[str(runtime),str(runtime/'generalist-gaming-agent')]
+    os.environ['GGA_HARNESS_ROOT']=str(runtime/'generalist-gaming-agent')
+    import training.joint_policy
+    if Path(training.joint_policy.__file__).resolve()!=runtime/'training/joint_policy.py':
+        raise ValueError('diagnostic imported a different training runtime')
+    return {'runtime':str(runtime),'training_module':training.joint_policy.__file__}
+
+
 def run(cfg, output):
+    configure_runtime(cfg)
     import torch
     from peft import PeftModel, get_peft_model_state_dict
     from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig, BatchEncoding
@@ -190,9 +203,14 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--config',type=Path,required=True)
     parser.add_argument('--out',type=Path,required=True)
+    parser.add_argument('--check-only',action='store_true')
     args=parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    try:run(json.loads(args.config.read_text()),args.out)
+    try:
+        config=json.loads(args.config.read_text())
+        if args.check_only:
+            print(json.dumps(configure_runtime(config),indent=2))
+        else:run(config,args.out)
     except BaseException as error:
         dump(args.out/'status.json',{'status':'failed','error':repr(error),'partial_results_retained':True})
         raise
