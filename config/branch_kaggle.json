@@ -1,0 +1,38 @@
+{
+  "id": "dannyahn/gga-lols-vine-branch-pilot",
+  "title": "GGA LOLS Vine Branch Pilot",
+  "code_file": "branch-pilot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "dannyahn/bitsandbytes",
+    "dannyahn/gga-data",
+    "dannyahn/gga-loss-audit-wheels-v1",
+    "dannyahn/gga-perception-offline-v1",
+    "dannyahn/gga-policy-loss-audit-v1",
+    "dannyahn/gga-tool-learning-v1",
+    "dannyahn/playwright",
+    "dannyahn/gga-trace-corrections-policy944-v5/1"
+  ],
+  "kernel_sources": [
+    "packagemanager/pm-153866942-at-12-22-2026-08-53-19",
+    "packagemanager/pm-153866942-at-12-22-2026-12-08-32",
+    "packagemanager/pm-153866942-at-12-22-2026-13-08-19",
+    "packagemanager/pm-153866942-at-12-22-2026-15-06-40"
+  ],
+  "competition_sources": [
+    "generalist-gaming-agent"
+  ],
+  "model_sources": [
+    "qwen-lm/qwen-3-vl/Transformers/4b-thinking/1"
+  ],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaRtxPro6000"
+}
