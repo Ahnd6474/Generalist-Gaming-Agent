@@ -1,5 +1,11 @@
 # 전체 게임 생성·학습·실플레이 분석
 
+[공개 객체 기반 교정 SFT+PPO](grounded_learning.md)는 별도 `kaggle/grounded_learning_pipeline.ipynb`에서 진행한다. 공개 객체·조작 설명에 맞는 후보와 실패 지점을 사용하고, 데이터 품질 문턱 뒤 SFT → 새 궤적 PPO → 기존 그룹 PPO와32판 실시간 비교를 연결했다. 아직 실제 비교 결과는 미확정이다.
+
+[분기 학습 파일럿](branch_learning.md)은 별도 `kaggle/branch_learning_pipeline.ipynb`에서 실행한다. 실제 정책944를 초기화하고 reference258·KL 제어를 유지하며, 실제 궤적의 후보4~6개 비교·Monte Carlo advantage PPO·강제 대안 교정 SFT를 분리한다. [첫24판 비교](branch_learning_results.md)는 개선이 없었고, 유효 PPO 응답1개·2step 및 교정 정답0개로 학습 신호 부족을 확인했다. 기존 전체 게임 workflow와 원본 checkpoint는 유지한다.
+
+앞선 고정 평가: 정책944 가중치를 고정한 [Memory·Target 교정 비교](context_trace_results.md)를 완료했다. 문맥·형식 오류는 최종4판 모두0회였지만 Memory0·0점이 남았다. 이 평가에서는 학습하지 않았으며, 이후의 짧은 분기 학습은 위 별도 파일럿에서 진행한다. 아래는 전체 workflow의 기능 설명이다.
+
 주 실행 파일은 `kaggle/game_learning_pipeline.ipynb`다. 기본 모델 설정은 로컬 Qwen3.5-4B이며 인터넷 OFF·RTX Pro6000을 사용한다. 기존 Kaggle `GGA V1`은 실제로 Qwen3-VL-4B-Thinking을 학습했으므로, 정책258 재평가에는 동일 모델을 유지한다. [실제 배포 기록](kaggle_gga_v1.md). 사용자가 준비한 Python 환경을 사용하며 노트북에서 패키지·모델·브라우저를 다운로드하지 않는다.
 
 현재 Kaggle 버전4의 [11시간 SFT+PPO 구성](long_training.md)은 실제 정책258에서 초기화한다. v4는 JSON 제약 생성의 확률을 old/current/reference에서 같은 마스크로 재계산하며, SFT와 실제 플레이 PPO·고정 reference258·주기 평가·체크포인트 보존을 연결했다. 이전 v3의 평가 전용 제약과 구분한다.
@@ -34,6 +40,8 @@ GPU 모델 로드 전에 ldd로 시스템 라이브러리 누락을 검사하고
 게임 자산은 기존 수집 manifest에 고정된 두 아카이브(100-games1,536,749바이트,2048 335,637바이트)를 복구하고 이전 SHA와 대조해 등록했다. 대규모 수집기를 재시작하지 않았다. 공식4게임과 외부12게임을 패키지에 포함한다. 모든 실행 파일은 runtime-manifest의 SHA로 고정한다. 누락·변조가 있으면 GPU 모델 로드 전에 중단한다.
 
 학습 대상15종: Pong, Breakout, Invaders, Gravity, Maze, Laser, Memory, Target, Dive, Tower, 2048, Mines, off_line, Asteroid, Blarglike. Cavebots는 평가 전용이다. 현재 bundle의 SFT 정답은7게임이며, 실행 자산만 있는8게임은 아직 지도학습되지 않는다. 추가 정답 bundle은 DATA_INPUTS에 합쳐 넣을 수 있다. 선택적인 PPO 단계는15게임 모두 직접 플레이해 경험을 생성한다.
+
+현재 정책712의 UI·추적·검증 학습은 [별도 고정 실험 구성](tool_learning.md)을 사용한다. 기존 자동 제어기를 유지한 동일 실행기로 학습 전·SFT 후·PPO 후를 비교하며, 실제 고정 reference는 정책258이다. 아래 내용은 기본 노트북 템플릿의 설정이다.
 
 ## 노트북의 세 단계
 
