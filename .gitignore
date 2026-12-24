@@ -1,8 +1,61 @@
+# Python environments, bytecode, and package builds.
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
-runs/
-.tools/
+.venv-*/
+/venv/
+/env/
+/build/
+/dist/
+*.whl
+
+# Test, lint, coverage, and notebook caches.
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# Local credentials. Keep shareable environment templates visible.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.kaggle/
+/kaggle.json
+
+# Generated experiments, downloads, model weights, and tensor checkpoints.
+/runs/
+/.tools/
+/downloads/
+/outputs/
+/results/
+/artifacts/
+/models/
+/checkpoints/
+/wandb/
+/mlruns/
+/lightning_logs/
+/tensorboard/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+*.gguf
+*.log
+*.partial
+
+# Portable collection toolkit is source; generated datasets and state are local.
 /data/*
 !/data/README.md
 !/data/*.cmd
@@ -11,14 +64,20 @@ runs/
 !/data/collector/Launch.ps1
 !/data/collector/package.json
 !/data/collector/GGA-Toolkit.zip.*
-.venv-audit-linux/
-*.log
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-/dist/
-/downloads/
-generalist-gaming-agent/assets/
-generalist-gaming-agent/kit/
-external_games/*
-!external_games/README.md
+
+# Downloaded game assets and evaluation kit.
+/generalist-gaming-agent/assets/
+/generalist-gaming-agent/kit/
+/external_games/*
+!/external_games/README.md
+
+# Operating-system and editor temporary files.
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.idea/
+.vs/
+*.swp
+*.swo
+*~
