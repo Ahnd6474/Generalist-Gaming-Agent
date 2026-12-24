@@ -150,6 +150,10 @@ class RuntimeRepairTests(unittest.TestCase):
         backend = Backend()
         agent = MotorDelegatingAgent(backend, LLMConfig(model="test"))
         obs = observation(picture(200, 400), info)
+        # The helper defaults to frame4; this test's next normal grid point
+        # is frame4, so the initial observation must precede it.
+        obs.frame = 0
+        obs.elapsed_s = 0.0
         first = agent.step(obs, tools(800, 900))
         self.assertEqual(first.tool, "skip")
         self.assertEqual(first.meta["source"], "planning_yield")

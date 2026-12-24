@@ -35,7 +35,8 @@ class FrozenPolicy:
 
     def encode(self,request):
         from training.joint_policy import JointQwenPolicy
-        return JointQwenPolicy.encode(self,request)
+        from context_budget import encode_with_budget
+        return encode_with_budget(request,lambda value:JointQwenPolicy.encode(self,value),8192)
 
     def complete(self,request):
         from structured_actions import complete

@@ -5,6 +5,26 @@ shares the main/sub-agent stack or permits multiple outstanding calls per game.
 """
 from __future__ import annotations
 
+
+class EvaluationPolicyView:
+    """Read-only decoder state sharing learner weights, with no PPO experience."""
+    supports_tool_ppo=False
+
+    def __init__(self,parent,seed):
+        self.parent=parent;self.torch=parent.torch;self.model=parent.model;self.processor=parent.processor
+        self.temperature=parent.temperature;self.version=parent.version;self.next_id=0
+        self.samples=[];self.calls=[];self.seed=seed;self.call_index=0
+        if hasattr(parent,'_json_tokenizer_data'):self._json_tokenizer_data=parent._json_tokenizer_data
+        self.model.eval()
+
+    def encode(self,request):return self.parent.encode(request)
+
+    def complete(self,request):
+        import hashlib
+        self.call_index+=1
+        seed=int.from_bytes(hashlib.sha256(f'{self.seed}:{self.call_index}'.encode()).digest()[:8],'little')%(2**63-1)
+        return complete_batch(self,[request],[seed])[0][0]
+
 import time
 from dataclasses import dataclass
 
@@ -127,6 +147,7 @@ def complete_batch(policy, requests, seeds):
         response={'_sample_id':sample.id,'choices':[{'message':{'content':text},'finish_reason':'stop' if valid else 'length'}],
             'usage':{'completion_tokens':len(tokens),'prompt_tokens':lengths[row]}}
         record={'request':request,'response':response,'sample_id':sample.id,'policy_version':policy.version,
+            'context_budget':request.get('metadata',{}).get('context_budget'),
             'role':role,'generated_token_ids':tokens.tolist(),'behavior_logps':None,
             'response_schema':request['response_schema'],'evaluation_only':True,'sampling_seed':int(seeds[row]),
             'structured_decoding':{'complete_json':valid,'thinking_prefix_closed':closed[row],

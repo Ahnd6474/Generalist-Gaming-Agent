@@ -254,6 +254,9 @@ def check_args(args, schema, path="args"):
 
 def signature(schema, depth=0):
     """Compact argument types in context; help retains the complete JSON schema."""
+    if 'oneOf' in schema:
+        if depth>0:return 'typed object (help for full schema)'
+        return {'oneOf': [signature(branch,depth) for branch in schema['oneOf']]}
     if "enum" in schema:
         return " | ".join(map(str, schema["enum"]))
     kind = schema.get("type", "value")
@@ -352,6 +355,7 @@ def payloads(messages):
                         "execution_flow",
                         "public_ui",
                         "public_effect",
+                        "interaction_state",
                     ):
                         if key in value:
                             found[key] = copy.deepcopy(value[key])
@@ -874,12 +878,17 @@ def install_classes():
     return GameAgentHarness, AgentToolbox
 
 
-def make_agent(backend, *, config=None, limits=None):
+def make_agent(backend, *, config=None, limits=None, interaction=False, ocr=None):
     """Public entry point: backend.complete(request) -> executable tool agent."""
     from submission.delegation import DelegationConfig
     from submission.llm_interface import LLMConfig
 
-    return install_classes()[0](
+    if interaction:
+        from skill_runtime import install_classes as interaction_classes
+        cls = interaction_classes(ocr=ocr)[0]
+    else:
+        cls = install_classes()[0]
+    return cls(
         backend,
         config or LLMConfig(model="Qwen/Qwen3.5-4B", max_tokens=192, max_images=1),
         limits or DelegationConfig(max_calls=4, max_tokens=192, max_time_s=30),

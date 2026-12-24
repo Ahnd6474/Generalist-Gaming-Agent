@@ -1,0 +1,7 @@
+# Optional CPU OCR worker only. Keep isolated from the learner's environment.
+# Models: python -m scripts.prepare_perception_models (run with this environment).
+rapidocr==3.10.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.1.3
+Pillow==13.0.0

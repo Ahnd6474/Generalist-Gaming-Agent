@@ -247,13 +247,8 @@ def make_policy(cfg, device, checkpoint=None, resume=False):
             self.reference.activate_default()
 
         def encode(self, request):
-            values = super().encode(request)
-            if (
-                values["input_ids"].shape[-1] + request.get("max_tokens", 128)
-                > cfg["max_sequence_length"]
-            ):
-                raise ValueError("model context exceeds budget; no silent truncation")
-            return values
+            from context_budget import encode_with_budget
+            return encode_with_budget(request,super().encode,cfg['max_sequence_length'])
 
         def complete(self, request):
             if not cfg.get("structured_decoding", False):
@@ -384,6 +379,10 @@ def stream_update(policy, ctx, records, cfg, *, supervised=False, should_stop=No
     def validate_records():
         for record in records:
             sample = record["sample"]
+            if not supervised and (record.get('ppo_eligible') is False
+                or record.get('experience_origin', '').startswith('forced')
+                or getattr(sample, 'collection_origin', None) in {'forced', 'auxiliary', 'counterfactual-continuation'}):
+                raise ValueError('forced/auxiliary counterfactual is not factual PPO actor experience')
             if (
                 sample.version != version
                 or not sample.inputs

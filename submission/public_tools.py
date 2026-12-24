@@ -62,24 +62,35 @@ def documented_key(key, controls):
     if len(key) == 1 and key.lower() in "wasd" and re.search(r"\bwasd\b", text):
         return True
     if key == "Space":
-        return "space" in text
+        return bool(re.search(r'\bspace(?:bar)?\b',text))
     if key.startswith("Arrow") and key[5:] in {"Left", "Right", "Up", "Down"}:
         direction = key[5:].lower()
         symbols = {"left": "←", "right": "→", "up": "↑", "down": "↓"}
         return (
             key.lower() in text
-            or bool(re.search(r"\b" + direction + r"\b", text))
             or symbols[direction] in text
             or "arrow keys" in text
+            or bool(re.search(r'\barrows\b',text))
+            or any(direction in re.findall(r'up|down|left|right',group)
+                for group in re.findall(r'\barrow(?:up|down|left|right)(?:\s*/\s*(?:arrow)?(?:up|down|left|right))+\b',text))
+            or any(direction in pair and re.search(r'\b'+pair[0]+r'\s*(?:/|\band\b|\bor\b)\s*'+pair[1]+r'\b',text)
+                for pair in [('left','right'),('right','left'),('up','down'),('down','up')])
+            or bool(re.search(r'\b(?:press|hold|tap|use|keys?)\s+(?:the\s+)?'+direction+
+                r'(?=\s*(?:$|[/.,;:]|\bto\b|\bor\b|\band\b))',text))
+            or bool(re.search(r'\b'+direction+r'\s+(?:arrow|key)\b',text))
         )
-    return (
-        bool(re.fullmatch(r"[a-zA-Z0-9]", key))
-        and bool(
-            re.search(r"(?<![a-z0-9])" + re.escape(key.lower()) + r"(?![a-z0-9])", text)
-        )
-        or key in {"Enter", "Escape"}
-        and key.lower() in text
-    )
+    if re.fullmatch(r'[a-zA-Z0-9]',key):
+        # An article such as 'click a card' is not an A-key binding.
+        atom=r'(?:Arrow(?:Up|Down|Left|Right)|Space|Enter|Escape|Shift|Control|Left|Right|Up|Down|[a-z0-9])(?![a-z0-9])'
+        groups=re.findall(r'\b(?:press|hold|tap|keys?|keyboard|use)\s+(?:the\s+)?('
+            +atom+r'(?:\s*(?:/|,|\+|\bor\b|\band\b)\s*'+atom+r'){0,7})'
+            +r'(?=\s*(?:$|[.;:]|\bto\b|\bfor\b))',controls,re.I)
+        groups+=re.findall(r'(?<![a-z0-9])([a-z0-9](?:\s*/\s*[a-z0-9]){1,7})(?![a-z0-9])',controls,re.I)
+        if any(re.search(r'(?<![a-z0-9])'+re.escape(key)+r'(?![a-z0-9])',g,re.I) for g in groups):return True
+        return bool(re.search(r'(?<![a-z0-9])'+re.escape(key)+r'\s+(?:to\s+)?'
+            r'(?:starts?|restarts?|moves?|fires?|shoots?|jumps?|upgrades?|selects?|cancels?|pauses?|drops?|activates?|interacts?|resets?)\b',controls,re.I)
+            or re.search(r'[\'"`]'+re.escape(key)+r'[\'"`]',controls,re.I))
+    return key in {'Enter','Escape','Shift','Control','Alt','Tab','Backspace','Delete','Home','End','PageUp','PageDown'} and bool(re.search(r'\b'+re.escape(key)+r'\b',controls,re.I))
 
 
 class PublicToolbox:

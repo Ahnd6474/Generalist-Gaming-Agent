@@ -8,11 +8,9 @@ def order_required(value, schema):
     """Preserve label meaning while matching the decoder's required field order."""
     if 'oneOf' in schema:
         for branch in schema['oneOf']:
-            if isinstance(value,dict) and all(
-                key not in value or 'enum' not in spec or value[key] in spec['enum']
-                for key,spec in branch.get('properties',{}).items()
-            ):
-                return order_required(value,branch)
+            try:validate_target(value,branch)
+            except ValueError:continue
+            return order_required(value,branch)
         raise ValueError('teacher does not match a permitted operation branch')
     if isinstance(value,dict):
         keys=[k for k in schema.get('required',[]) if k in value]
@@ -184,6 +182,7 @@ def complete(policy, request):
                 'finish_reason': 'stop' if valid else 'length'}],
                 'usage': {'completion_tokens': len(tokens), 'prompt_tokens': n}}
     policy.calls.append({'request': request, 'response': response, 'sample_id': sample.id,
+        'context_budget':request.get('metadata',{}).get('context_budget'),
         'response_schema': schema,
         'policy_version': policy.version, 'role': role, 'generated_token_ids': tokens.tolist(),
         'behavior_logps': logps.tolist(), 'latency_s': time.monotonic()-started,

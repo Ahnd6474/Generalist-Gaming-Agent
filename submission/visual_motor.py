@@ -341,6 +341,7 @@ class VisualMotor:
     """Public-control capability recognition plus a short, explicitly logged lease."""
 
     def __init__(self, lease_steps=12):
+        from .target_motion import PublicTargetMotion
         self.lease_steps = lease_steps
         self.remaining = 0
         self.kind = None
@@ -351,6 +352,7 @@ class VisualMotor:
         self.pairs = PairMemory()
         self.signature = None
         self.stats = Counter()
+        self.target_motion=PublicTargetMotion()
 
     def modes(self, obs):
         text = (
@@ -373,6 +375,8 @@ class VisualMotor:
             self.signature = key
         if self.modes(obs)[0]:
             self.pairs.observe(rgb(obs.image), obs.elapsed_s)
+        if self.modes(obs)[1]:
+            self.target_motion.observe(obs,moving_targets,rgb)
 
     def prepare(self, action, obs, *, from_main):
         started = time.perf_counter()
@@ -408,7 +412,7 @@ class VisualMotor:
                 result = chosen
                 self.kind = "pairs"
         elif action.tool == "click" and target:
-            boxes = moving_targets(rgb(obs.image))
+            boxes = self.target_motion.boxes
             if boxes:
                 x, y = (
                     action.params.get("x", obs.info["width"] / 2),
@@ -420,14 +424,15 @@ class VisualMotor:
                         (x, y), ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
                     ),
                 )
+                point,motion=self.target_motion.aim(chosen,obs)
                 result = Action(
                     "click",
                     {
-                        "x": round((chosen[0] + chosen[2]) / 2),
-                        "y": round((chosen[1] + chosen[3]) / 2),
+                        "x": point[0],
+                        "y": point[1],
                         "button": "left",
                     },
-                    {"visual_skill": "fresh_visible_target", "box": list(chosen[:4])},
+                    {"visual_skill": "fresh_visible_target", "box": list(chosen[:4]),'public_motion':motion},
                 )
                 self.kind = "targets"
         description = (obs.info.get("description", "") + " " + controls).lower()
@@ -487,19 +492,20 @@ class VisualMotor:
                 )
             return Action("skip", {}, {"visual_skill": "wait_for_visible_ball"})
         if self.kind == "targets":
-            boxes = moving_targets(rgb(obs.image))
+            boxes = self.target_motion.boxes
             if boxes:
                 # Largest currently visible target has the widest click margin.
                 b = max(boxes, key=lambda q: (q[2] - q[0]) * (q[3] - q[1]))
                 self.stats["cached_target_steps"] += 1
+                point,motion=self.target_motion.aim(b,obs)
                 return Action(
                     "click",
                     {
-                        "x": round((b[0] + b[2]) / 2),
-                        "y": round((b[1] + b[3]) / 2),
+                        "x": point[0],
+                        "y": point[1],
                         "button": "left",
                     },
-                    {"visual_skill": "cached_visible_target", "box": list(b[:4])},
+                    {"visual_skill": "cached_visible_target", "box": list(b[:4]),'public_motion':motion},
                 )
             return Action("skip", {}, {"visual_skill": "wait_for_visible_target"})
         return None

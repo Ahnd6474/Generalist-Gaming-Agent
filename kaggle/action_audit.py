@@ -103,6 +103,8 @@ def classify_step(row):
         return {**value, "category": "grounding_refused", "reason": source}
     if source in {"host_tool_wait", "host_tool_track_wait", "host_tool_maze_wait"}:
         return {**value, "category": "tool_wait", "reason": source}
+    if source == "host_tool_experiment_wait":
+        return {**value, "category": "experiment_wait", "reason": "bounded observation after an actor-defined primitive"}
     if source in {
         "host_tool_track_yield",
         "host_tool_maze_yield",
@@ -143,6 +145,7 @@ def classify_step(row):
         "pointer_refresh",
         "visual_wait",
         "grounding_refused",
+        "experiment_wait",
     }:
         return {**value, **recorded}
     return value
