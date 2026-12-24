@@ -52,6 +52,9 @@ def safe_file(root, name):
 
 
 def check_config(cfg):
+    if cfg.get('interaction_tools') and (cfg.get('agent_harness')!='tool_contract_v4'
+        or cfg.get('preserve_automatic_controllers') is not True):
+        raise ValueError('tool learning must preserve controllers and use the v4 base contract')
     if cfg.get("agent_harness", "legacy") not in {
         "legacy",
         "tool_contract_v1",
@@ -401,7 +404,7 @@ def compare(before, after):
     return output
 
 
-def write_analysis(out, before, after):
+def write_analysis(out, before, after, *, labels=("학습 전", "학습 후")):
     result = compare(before, after)
     dump(
         Path(out) / "comparison.json",
@@ -455,7 +458,7 @@ def write_analysis(out, before, after):
         )
     body.append("</table>")
     root = Path(out).resolve()
-    for phase, rows in [("학습 전", before), ("학습 후", after)]:
+    for phase, rows in zip(labels,(before,after)):
         body.append("<h2>" + phase + "</h2>")
         for row in rows:
             body.append(

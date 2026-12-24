@@ -19,6 +19,12 @@ def request_from_row(row, root):
                 raw=inside(root,part['path']).read_bytes()
                 part.clear()
                 part.update(type='image_url',image_url={'url':'data:image/jpeg;base64,'+base64.b64encode(raw).decode()})
+    if row.get('interaction_harness'):
+        from structured_actions import validate_target
+        validate_target(row['target'],row['response_schema'])
+        return {'messages':messages,'metadata':copy.deepcopy(row['request_metadata']),
+            'response_schema':copy.deepcopy(row['response_schema']),'max_tokens':192,
+            'chat_template_kwargs':{'enable_thinking':False}}
     return format_request({'messages':messages,'metadata':{'agent_role':row['role']},'max_tokens':192})
 
 

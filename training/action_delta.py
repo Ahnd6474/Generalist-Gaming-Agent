@@ -245,6 +245,8 @@ def credit(rows, event_rows, calls_ledger, config):
     eligible = {
         c["sample_id"]: c for c in calls_ledger["calls"] if c["eligible_for_update"]
     }
+    from .option_credit import option_metadata
+    known={c['sample_id'] for c in calls_ledger['calls']}
     if any(not numeric(c["own_cost"]) or c["own_cost"] < 0 for c in eligible.values()):
         raise RewardIntegrityError("invalid call cost")
     if any(e["valid"] and not numeric(e["reward"]) for e in event_rows):
@@ -261,6 +263,13 @@ def credit(rows, event_rows, calls_ledger, config):
         a = t["action"]
         source = a.get("meta", {}).get("source", "")
         executed = t.get("execution", {}).get("ok") is True
+        option=option_metadata(t,known)
+        if executed and option and option['phase']=='start':
+            if option['origin'] not in ids:raise RewardIntegrityError('option caller is not eligible at its start')
+            active=[];pending=list(ids)
+        if executed and option and option['phase']=='finish':
+            if option['origin'] not in anchors:active=[]
+            pending=[]
         if source in {
             "host_tool_object_lost",
             "host_tool_object_not_actionable",
@@ -279,11 +288,15 @@ def credit(rows, event_rows, calls_ledger, config):
             "host_tool_maze_nav",
             "late_grounded_skill",
         }
+        if option and option['phase']=='act':
+            deferred=True
+            if option['origin'] not in pending:pending.append(option['origin'])
         if (
             executed
             and a["tool"] != "skip"
             and source != "delegating_fallback"
             and (ids or deferred)
+            and not (option and option['phase'] in {'start','finish'})
         ):
             chain, frame, seen = [], t.get("trace", {}).get("control_owner"), set()
             while frame is not None and frame not in seen:

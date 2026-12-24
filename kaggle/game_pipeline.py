@@ -174,6 +174,15 @@ def run(cfg, runtime, out, *, resume=None):
         from agent_runtime import install_classes
 
         tool_ppo_rollout.MotorDelegatingAgent = install_classes()[0]
+    if cfg.get('interaction_tools'):
+        from offline_ocr import OCRProcess,prepare_input
+        from skill_runtime import install_classes
+        bundle,site=prepare_input(cfg['input_root'],out/'perception-worker',
+            manifest_sha256=cfg['perception_manifest_sha256'])
+        ocr_worker=OCRProcess(sys.executable,bundle,site_dir=site)
+        import atexit
+        atexit.register(ocr_worker.close)
+        tool_ppo_rollout.MotorDelegatingAgent=install_classes(ocr=ocr_worker,preserve_controllers=True)[0]
     from training.distributed_context import DistributedContext
     from training.joint_policy import Sample, parameter_digest
     from training.local_delta import targets
@@ -242,6 +251,7 @@ def run(cfg, runtime, out, *, resume=None):
         },
         "controller_sha256": sha(__file__),
         "policy_code_sha256": sha(Path(__file__).with_name("pipeline_policy.py")),
+        "context_budget_sha256": sha(Path(__file__).with_name("context_budget.py")),
         "sft_stage_sha256": sha(Path(__file__).with_name("sft_stage.py")),
         "agent_harness_sha256": sha(Path(__file__).with_name("agent_runtime.py")),
         "action_audit_sha256": sha(Path(__file__).with_name("action_audit.py")),
@@ -261,6 +271,9 @@ def run(cfg, runtime, out, *, resume=None):
             for n in ["torch", "transformers", "peft", "bitsandbytes", "playwright"]
         },
     }
+    if cfg.get('interaction_tools'):
+        identity['interaction_code_sha256']={name:sha(Path(__file__).with_name(name)) for name in
+            ('skill_runtime.py','scene_tools.py','goal_skills.py','interaction_supervision.py','eval_inference.py','decision_guard.py')}
     if resume:
         progress = verify_checkpoint(resume)
         if progress["identity"] != identity:
@@ -436,8 +449,12 @@ def run(cfg, runtime, out, *, resume=None):
             "eval_seeds": cfg["eval_seeds"],
             "sampling_seed": sampling_seed,
         }
+        episode_policy=p
+        if not learn and cfg.get('evaluation_inference_only'):
+            from eval_inference import EvaluationPolicyView
+            episode_policy=EvaluationPolicyView(p,sampling_seed)
         row, samples, _ = tool_ppo_rollout.play_aligned_episode(
-            p, rankdir, ecfg, game_id=game, seed=seed, label=label, learn=learn
+            episode_policy, rankdir, ecfg, game_id=game, seed=seed, label=label, learn=learn
         )
         if row["status"] != "complete":
             raise ValueError("native game driver failed: " + str(folder))
@@ -492,7 +509,11 @@ def run(cfg, runtime, out, *, resume=None):
                 name = label + "-" + game + "-" + str(seed)
                 play(game, seed, name, False, sampling_seed)
                 p.samples.clear()
-                return episode_metrics(rankdir / name)
+                metric=episode_metrics(rankdir / name)
+                if cfg.get('interaction_tools'):
+                    from interaction_metrics import summarize
+                    metric['interaction']=summarize(rankdir/name)
+                return metric
 
             value, _ = ctx.stage("native-evaluation", one)
             if value:
@@ -509,6 +530,7 @@ def run(cfg, runtime, out, *, resume=None):
                             "non_skip_steps",
                             "fallback_steps",
                             "fallback_errors",
+                            "interaction",
                         ]
                     },
                     flush=True,
@@ -538,6 +560,11 @@ def run(cfg, runtime, out, *, resume=None):
         if not resume:
             save("initial")
         stage = cfg.get("training_stage", "sft_ppo")
+        if cfg.get('evaluate_before_sft') and stage in {'sft_eval','sft_ppo'} and not (out/'pre-sft.json').exists():
+            if progress.get('sft_steps',0) or progress.get('warmup_done'):
+                raise ValueError('cannot reconstruct a missing pre-SFT baseline after training')
+            original=save('pre-sft-input')
+            if evaluate('pre-sft',original) is None:return
         if stage == "evaluate":
             checkpoint = save("evaluation-input")
             after = evaluate("harness-eval", checkpoint)
@@ -573,7 +600,11 @@ def run(cfg, runtime, out, *, resume=None):
                     from agent_runtime import supervised_rows
 
                     rejected = []
-                    rows = supervised_rows(rows, rejected=rejected, root=root, structured=cfg.get("structured_decoding",False))
+                    if cfg.get('interaction_tools'):
+                        from interaction_supervision import prepare_rows
+                        rows=prepare_rows(rows,root=root,rejected=rejected)
+                    else:
+                        rows = supervised_rows(rows, rejected=rejected, root=root, structured=cfg.get("structured_decoding",False))
                     if rank == 0:
                         dump(
                             out / "sft-rejected-targets.json",
@@ -633,7 +664,7 @@ def run(cfg, runtime, out, *, resume=None):
                             None,
                         ),
                         "game": rows[i]["game"],
-                        "weight": 1 / encoded[i][1].numel(),
+                        "weight": rows[i].get('sft_weight',1.) / encoded[i][1].numel(),
                     }
                     for i in range(len(rows))
                 ]
@@ -687,8 +718,17 @@ def run(cfg, runtime, out, *, resume=None):
             before = evaluate("before", bootstrap)
         if before is None:
             return
+        if rank==0 and (out/'pre-sft.json').exists():
+            original=json.loads((out/'pre-sft.json').read_text())['episodes']
+            write_analysis(out/'sft-comparison',original,before)
         progress["before_results"] = before
         for cycle in range(progress["next_cycle"], cfg["cycles"]):
+            if cfg.get('interaction_tools') and cfg.get('structured_ppo_preflight'):
+                from ppo_preflight import request_from_row,verify
+                chosen=json.loads((Path(cfg['sft_data'])/'train.jsonl').read_text().splitlines()[0])
+                checked,_=ctx.stage('option-ppo-precollection-probability',
+                    lambda:verify(p,request_from_row(chosen,Path(cfg['sft_data']))))
+                if rank==0:dump(out/f'probability-preflight-cycle-{cycle}.json',checked)
             if stopping(cfg["evaluation_reserve_seconds"]):
                 save("paused-" + str(cycle))
                 if rank == 0:

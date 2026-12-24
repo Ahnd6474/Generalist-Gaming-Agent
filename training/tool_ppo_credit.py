@@ -60,7 +60,9 @@ def group_advantages(outcomes, utilities, epsilon=1e-8):
 
 
 def call_credit(transitions, cfg):
+    from .option_credit import option_metadata
     rows = copy.deepcopy(transitions)
+    known={sid for row in rows for sid in row['sample_ids']}
     active, deferred = [], []
     progress = [
         r.get("score_delta") if r.get("game_reward_valid") else None for r in rows
@@ -78,7 +80,22 @@ def call_credit(transitions, cfg):
         executed = bool(execution.get("ok"))
         error = str(execution.get("error", ""))
         attempted = executed or bool(error and not error.startswith("episode-ended"))
-        if executed:
+        option=option_metadata(row,known)
+        if executed and option:
+            origin=option['origin']
+            if option['phase']=='start':
+                if origin not in ids:raise ValueError('option start does not match its sampled caller')
+                active=[];deferred=list(ids)
+            elif option['phase']=='act':
+                active=deferred if origin in deferred else [origin]
+                deferred=[]
+            elif option['phase']=='finish':
+                had_control=origin in active
+                deferred=[]
+                if not had_control:active=[]
+                if option['status']=='failed' or option['status']=='uncertain' and not had_control:
+                    delayed_penalties.setdefault(origin,cfg['invalid_cost'])
+        elif executed:
             if ids and source in {
                 "planning_yield",
                 "host_tool_object_yield",
@@ -177,6 +194,7 @@ def call_credit(transitions, cfg):
     for sid, penalty in delayed_penalties.items():
         if sid not in by_id:
             raise ValueError("delayed rejection has no originating call")
+        if by_id[sid]['invalid_decision']:continue
         by_id[sid]["own_cost"] += penalty
         by_id[sid]["delayed_rejection_cost"] = penalty
         if by_id[sid]["return_after_own_cost"] is not None:
