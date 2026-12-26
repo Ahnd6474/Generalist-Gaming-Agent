@@ -55,6 +55,16 @@ htmlcov/
 *.log
 *.partial
 
+# Human toolkit source is tracked; personal recordings and conversions are local.
+/human_play/recordings/
+/human_play/converted/
+/human_play/annotations/
+/human_play/sft/
+/human_play/recordings*.zip
+/human_play/converted*.zip
+/human_play/annotations*.zip
+/human_play/sft*.zip
+
 # Portable collection toolkit is source; generated datasets and state are local.
 /data/*
 !/data/README.md
