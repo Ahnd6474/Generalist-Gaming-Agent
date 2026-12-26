@@ -25,7 +25,19 @@ def dump(path,value):
 
 def checked(root,phase,**values):
     data={'phase':phase,'checked_at':datetime.now(timezone.utc).isoformat(),'ppo_enabled':False,**values}
+    receipt=root/'run-upload.json'
+    if phase=='gpu-experiment' and values.get('kernel_status',{}).get('status')=='QUEUED' and receipt.is_file():
+        submitted=json.loads(receipt.read_text()).get('submitted_at')
+        data['allocation_watch']=allocation_watch(submitted,datetime.now(timezone.utc),values.get('latest_log_seconds',0))
     dump(root/'round-state.json',data);print('BRANCH_ROUND_STATE',json.dumps(data,ensure_ascii=False),flush=True)
+
+
+def allocation_watch(submitted,now,log_seconds):
+    elapsed=max(0,(now-datetime.fromisoformat(submitted)).total_seconds()) if submitted else None
+    return {'worker_assignment_confirmed':False,'seconds_since_submission':elapsed,
+        'no_progress_warning':bool(elapsed is not None and elapsed>=1800 and not log_seconds),
+        'warning_threshold_seconds':1800,'threshold_is_local_heuristic_not_kaggle_expiry':True,
+        'status_poll_is_not_worker_heartbeat':True,'automatic_resubmission':False}
 
 
 def command(*args,default_identity=False):
