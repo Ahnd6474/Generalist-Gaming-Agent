@@ -13,7 +13,8 @@ MODULES=['context_experiment.py','context_budget_evaluation.py','frozen_policy.p
     'branch_rollout.py','branch_experiment.py','branch_timing.py','grounded_candidates.py','grounded_teacher.py',
     'failure_sampling.py','correction_data.py','grounded_collection.py','grounded_experiment.py',
     'collection_efficiency.py','record_mining.py','branch_diagnostics.py','branch_sft_cycle.py',
-    'branch_reuse.py','training_clock.py','clock_validation.py','policy_continuation.py']
+    'branch_reuse.py','training_clock.py','clock_validation.py','policy_continuation.py',
+    'model_candidates.py','tool_curriculum.py']
 FAILURE_GAMES=['general_laser_v1','independent_hextris_v1','general_pong_v1','general_target_v1',
                'diverse_catch_falling_v1','asteroid_capitalist']
 

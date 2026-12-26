@@ -14,21 +14,36 @@ class PolicyContinuation:
         self.view=EvaluationPolicyView(self.parent,self.seed)
         self.view.next_id=1000000
         self.records=[];self.step_index=0
+        if getattr(self,'curriculum_enabled',False):
+            from tool_curriculum import ToolCurriculum
+            self.curriculum=ToolCurriculum()
+
+    def enable_curriculum(self):
+        self.curriculum_enabled=True
+        from tool_curriculum import ToolCurriculum
+        self.curriculum=ToolCurriculum()
+
+    def observe_intervention(self,value):
+        if getattr(self,'curriculum_enabled',False):self.curriculum.observe_choice(value)
 
     def __getattr__(self,name):return getattr(self.view,name)
 
     def complete(self,request):
         from branch_rollout import choice
         from structured_actions import validate_target
-        response=self.view.complete(copy.deepcopy(request))
+        auxiliary=(self.curriculum.prepare(request) if getattr(self,'curriculum_enabled',False) else copy.deepcopy(request))
+        response=self.view.complete(auxiliary)
         try:
             target=choice(response);validate_target(target,request['response_schema'])
         except (ValueError,KeyError,TypeError):return response
         call=self.view.calls[-1]
+        if getattr(self,'curriculum_enabled',False):self.curriculum.observe_choice(target)
         self.records.append({'request':copy.deepcopy(request),'response':copy.deepcopy(response),
             'target':target,'sample_id':response['_sample_id'],'role':request['metadata']['agent_role'],
             'step':self.step_index,'evidence':{'source':'same frozen model public observation',
-                'policy_version':self.version,'sampling_seed':call.get('sampling_seed')}})
+                'policy_version':self.version,'sampling_seed':call.get('sampling_seed'),
+                'collector_scaffolding':getattr(self,'curriculum_enabled',False),
+                'canonical_request_without_scaffold':True}})
         return response
 
 

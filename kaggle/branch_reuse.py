@@ -30,6 +30,9 @@ def checked_rows(rows,cfg,split):
     if cfg.get('collection_optimization',{}).get('continuation')=='policy':
         result=[r for r in result if r.get('evidence',{}).get('continuation_source')=='policy'
             and r['evidence'].get('continuation_weights_sha256')==cfg['initial_trainable_sha256']]
+    if cfg.get('collection_optimization',{}).get('exclude_information_free_queries'):
+        from model_candidates import information_free
+        result=[r for r in result if not information_free(r['request'],r['target'])]
     return deduplicate(result)
 
 

@@ -163,6 +163,8 @@ class ReplayBackend(CaptureBackend):
                 self.charge()
                 return copy.deepcopy(expected['response'])
             self.intervened = True
+            callback=getattr(self.continuation,'observe_intervention',None)
+            if callback:callback(self.value)
             self.policy.torch.manual_seed(self.seed)
             self.policy.torch.cuda.manual_seed_all(self.seed)
             response = response_for(self.value, expected['response'].get('_sample_id', -1))
@@ -209,6 +211,27 @@ def env_for(game, seed, cfg):
     from training.env import BrowserEnv
     return BrowserEnv(game, seed=seed, max_seconds=cfg['branch']['train_seconds'],
                       step_frames=cfg['branch']['step_frames'])
+
+
+def factual_replay_config(cfg,factual):
+    """Reconstruct the recorded episode budget, including public remaining_s.
+
+    Extending the new collection budget must not change any old prefix request.
+    Never remove remaining_s from fingerprints or relax pixel/input checks.
+    """
+    import math
+    initial=factual.get('initial',{});info=initial.get('info',{})
+    if 'remaining_s' not in info:return cfg
+    remaining=info['remaining_s'];frame=initial.get('frame',0)
+    if type(remaining) not in (int,float) or not math.isfinite(remaining) or remaining<=0:
+        raise ValueError('recorded episode remaining time is invalid')
+    if type(frame) is not int or frame<0:raise ValueError('recorded initial frame is invalid')
+    if info.get('fps',20)!=20:raise ValueError('recorded episode clock differs')
+    if info.get('grid_frames',cfg['branch']['step_frames'])!=cfg['branch']['step_frames']:
+        raise ValueError('recorded input frame interval differs')
+    result=copy.deepcopy(cfg)
+    result['branch']['train_seconds']=(round(remaining*20)+frame)/20
+    return result
 
 
 def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
@@ -273,6 +296,8 @@ def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
 
 def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continuation=None):
     """Exactly one intervention; ordinary frozen-policy continuation, no search."""
+    requested_episode_seconds=cfg['branch']['train_seconds']
+    cfg=factual_replay_config(cfg,factual)
     if policy.version != factual['version']:
         raise ValueError('fork policy changed since factual collection')
     if continuation is None and cfg['branch'].get('inference_only_suffix', False):
@@ -325,8 +350,14 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
                 raise ReplayMismatch('physical prefix input differs')
             result = env.step(action)
             if step >= target_step:
+                decisions=[]
+                for call in backend.calls:
+                    try:decisions.append({'sample_id':call.get('sample_id'), 'value':choice(call['response'])})
+                    except (ValueError,KeyError,TypeError):pass
                 actions.append({'step': step, 'frame': result.observation.frame, 'action': {'tool': action.tool, 'params': action.params},
-                                'reading': result.info['reading'], 'trace': copy.deepcopy(agent.last_trace)})
+                                'reading': result.info['reading'], 'last_action':copy.deepcopy(result.observation.last_action),
+                                'model_decisions':decisions,
+                                'trace': copy.deepcopy(agent.last_trace)})
         if not backend.intervened:
             raise ReplayMismatch('target call not reached')
         finish = task_value(result.info['reading'], game.spec.scoring, cfg, game.spec.id)
@@ -335,6 +366,8 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
             from branch_timing import native_return
             reward = native_return(env.readings, start_frame, start_value, game, cfg)
     return {'task_return': reward,
+            'replay_episode_seconds':cfg['branch']['train_seconds'],
+            'requested_episode_seconds':requested_episode_seconds,
             'training_clock_rate': __import__('training_clock').rate_for(cfg,game.spec.id),
             'cost': min(cfg['branch']['cost_cap'], backend.suffix_calls*cfg['rollout']['call_cost']),
             'valid': True, 'replay_verified': True, 'final_reading': result.info['reading'],

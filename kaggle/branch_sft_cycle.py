@@ -46,6 +46,11 @@ def gate(rows,limits):
     if len(covered)<limits['min_games']:
         result['gaps'].append('distinct_game_coverage');result['passed']=False
     result['covered_games']=covered
+    if limits.get('min_tool_chains',0) or limits.get('min_tool_chain_games',0):
+        from tool_curriculum import chain_gate
+        result['tool_chains']=chain_gate(rows,limits.get('min_tool_chains',0),limits.get('min_tool_chain_games',0))
+        if not result['tool_chains']['passed']:
+            result['gaps'].append('tool_chain_coverage');result['passed']=False
     return result
 
 
@@ -226,6 +231,7 @@ def run(cfg,out):
                         print('BRANCH_SFT_NODE',json.dumps({'game':name,'seed':seed,'split':split,
                             'continuation_source':report.get('continuation_source'),
                             'candidate_count':report.get('candidate_count'),'winner':report.get('winner'),
+                            'candidate_names':(report.get('candidate_generation') or {}).get('selected_names'),
                             'rejected':report.get('rejected'),'rejected_stage':report.get('rejected_stage'),
                             'diagnostics':report.get('diagnostics'),'rows':len(current)}),flush=True)
                         if split=='validation' and gate(validation+episode_rows,cfg['dataset']['validation_gate'])['passed']:

@@ -20,7 +20,7 @@ def usable(row):
         isinstance(row.get('task_return'),(int,float)) and math.isfinite(row['task_return']))
 
 
-def screened_comparisons(candidates, execute, *, margin, screen=True, on_result=None):
+def screened_comparisons(candidates, execute, *, margin, screen=True, on_result=None,abort_invalid_baseline=False):
     """Evaluate baseline twice; reject a candidate after its first failed pair.
 
     This is an SFT label-acquisition rule, not a confidence interval or an
@@ -29,6 +29,9 @@ def screened_comparisons(candidates, execute, *, margin, screen=True, on_result=
     outcomes={c.key:[] for c in candidates};demonstrations={c.key:[] for c in candidates}
     stats={'executed_comparisons':0,'skipped_confirmations':0,'planned_comparisons':2*len(candidates)}
     for index,candidate in enumerate(candidates):
+        if index and abort_invalid_baseline and not all(usable(r) for r in outcomes[candidates[0].key]):
+            stats['aborted_invalid_baseline']=True
+            break
         for rep in range(2):
             outcome,records=execute(candidate,rep)
             outcomes[candidate.key].append(outcome);demonstrations[candidate.key].append(records)
@@ -54,7 +57,8 @@ class RolloutCache:
             'candidate':value,'suffix_seed':seed,'branch':cfg['branch'],'rollout':cfg['rollout'],
             'reward_metrics':cfg.get('reward_metrics'),'reward_references':cfg.get('reward_references'),
             'reward_floors':cfg.get('reward_floors'),
-            'continuation':cfg.get('collection_optimization',{}).get('continuation','public-teacher')})
+            'continuation':cfg.get('collection_optimization',{}).get('continuation','public-teacher'),
+            'tool_curriculum':cfg.get('collection_optimization',{}).get('tool_curriculum',False)})
 
     def get(self,key):
         path=self.folder/(key+'.json.gz')

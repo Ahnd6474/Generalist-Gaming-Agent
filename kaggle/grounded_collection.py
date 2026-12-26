@@ -51,6 +51,8 @@ def suffix_rows(records, actions, game, seed, evidence):
         if event.get('tool_result', {}).get('status') == 'tool_error':
             continue
         value = record['target']
+        from model_candidates import information_free
+        if information_free(record['request'],value):continue
         if value.get('name') in {'skip', 'wait', 'wait_change', 'release_inputs', 'crop', 'scroll'}:
             continue
         rows.append(correction_row(record['request'], value, game, seed,
@@ -112,16 +114,24 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                 continue
             attempted_nodes+=1
             original = choice(node['response'])
-            draws = []
-            for draw in range(optimization.get('policy_draws',2)):
-                seed = cfg['sampling_seed']+factual['seed']*31+index*101+draw
-                policy.torch.manual_seed(seed)
-                policy.torch.cuda.manual_seed_all(seed)
-                draws.append(choice(policy.complete(copy.deepcopy(request))))
-                policy.samples.pop()
             stage='candidate_generation'
-            candidates = make_candidates(request, original, draws, count=optimization.get('candidates',cfg['branch']['candidates']),
-                                         seed=factual['seed']+index, ocr=ocr)
+            proposal_report=None
+            if optimization.get('candidate_mode')=='model-diverse':
+                from model_candidates import generate_candidates
+                candidates,proposal_report=generate_candidates(policy,request,original,
+                    count=optimization.get('candidates',cfg['branch']['candidates']),
+                    seed=cfg['sampling_seed']+factual['seed']*31+index*101,
+                    cfg={**optimization,'collection_deadline_unix':cfg.get('collection_deadline_unix',float('inf'))})
+            else:
+                draws = []
+                for draw in range(optimization.get('policy_draws',2)):
+                    seed = cfg['sampling_seed']+factual['seed']*31+index*101+draw
+                    policy.torch.manual_seed(seed)
+                    policy.torch.cuda.manual_seed_all(seed)
+                    draws.append(choice(policy.complete(copy.deepcopy(request))))
+                    policy.samples.pop()
+                candidates = make_candidates(request, original, draws, count=optimization.get('candidates',cfg['branch']['candidates']),
+                                             seed=factual['seed']+index, ocr=ocr)
             cache_keys={}
             def execute(candidate,rep):
                 if time() > cfg['deadline_unix']-cfg.get('evaluation_reserve_seconds',1800):
@@ -134,6 +144,9 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                     if previous:return previous['outcome'],previous['records']
                 from policy_continuation import make_continuation
                 teacher=make_continuation(policy,suffix_seed,mode,ocr)
+                if optimization.get('tool_curriculum'):
+                    if mode!='policy':raise ValueError('tool curriculum requires model continuation')
+                    teacher.enable_curriculum()
                 try:
                     outcome = replay_fork(policy, game, factual, index, candidate.value,
                         suffix_seed, cfg, ocr, continuation=teacher)
@@ -145,7 +158,8 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                     return {'valid':False,'replay_verified':False,'reason':str(error)},[]
             stage='paired_comparison'
             outcomes,demonstrations,cost=screened_comparisons(candidates,execute,
-                margin=cfg['branch']['min_margin'],screen=optimization.get('paired_screening',False))
+                margin=cfg['branch']['min_margin'],screen=optimization.get('paired_screening',False),
+                abort_invalid_baseline=optimization.get('abort_invalid_baseline',False))
             from branch_diagnostics import summarize
             diagnostics=summarize(candidates,outcomes,cfg['branch']['min_margin'])
             stage='label_export'
@@ -160,11 +174,14 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                     'policy_version': factual['version'], 'parent_call': index, 'selection': selection,
                     'baseline_returns': baseline, 'winning_returns': [x['task_return'] for x in outcomes[winner.key]],
                     'paired_gains': gains, 'native_outcome_used_for_labels_only': True,
-                    'not_a_policy_value_estimate': True}
+                    'not_a_policy_value_estimate': True,'candidate_generation':optimization.get('candidate_mode','public-grounded')}
                 produced.append(correction_row(request, winner.value, game.spec.id, factual['seed'],
                     kind='root-correction', evidence=evidence))
                 for outcome, records in zip(outcomes[winner.key], demonstrations[winner.key]):
-                    produced.extend(suffix_rows(records, outcome['actions'], game.spec.id, factual['seed'], evidence))
+                    from tool_curriculum import chain_evidence
+                    chain=chain_evidence(outcome['actions'])
+                    produced.extend(suffix_rows(records, outcome['actions'], game.spec.id, factual['seed'],
+                        {**evidence,'tool_chains':chain,'suffix_seed':outcome.get('suffix_seed')}))
             # Successful suffix demonstrations remain useful even when no
             # forced root beats the baseline. They are weak trajectory labels,
             # never proof that every individual call caused the improvement.
@@ -172,11 +189,22 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                 for candidate in candidates:
                     for outcome,records in zip(outcomes[candidate.key],demonstrations[candidate.key]):
                         if usable(outcome) and outcome['task_return']>=optimization.get('positive_suffix_gain',.05):
+                            from tool_curriculum import chain_evidence
+                            chain=chain_evidence(outcome['actions'])
+                            chain_evidence_data={'prefix_verified':True,'native_suffix_return':outcome['task_return'],
+                                'individual_call_causal_effect_verified':False,'source':'verified positive '+mode+' suffix',
+                                'continuation_source':mode,'continuation_policy_version':policy.version if mode=='policy' else None,
+                                'continuation_weights_sha256':cfg.get('initial_trainable_sha256') if mode=='policy' else None,
+                                'parent_call':index,'suffix_seed':outcome.get('suffix_seed'),'tool_chains':chain}
+                            if chain:
+                                # Preserve the opening observation of a useful
+                                # full sequence even if it is not the paired
+                                # best root. This is weak demonstration SFT,
+                                # never a root-win label or causal attribution.
+                                produced.append(correction_row(request,candidate.value,game.spec.id,factual['seed'],
+                                    kind='verified-positive-demonstration',evidence=chain_evidence_data))
                             rows=suffix_rows(records,outcome['actions'],game.spec.id,factual['seed'],
-                                {'prefix_verified':True,'native_suffix_return':outcome['task_return'],
-                                 'individual_call_causal_effect_verified':False,'source':'verified positive '+mode+' suffix',
-                                 'continuation_source':mode,'continuation_policy_version':policy.version if mode=='policy' else None,
-                                 'continuation_weights_sha256':cfg.get('initial_trainable_sha256') if mode=='policy' else None})
+                                chain_evidence_data)
                             for row in rows:row['supervision_kind']='verified-positive-demonstration'
                             produced.extend(rows)
             all_rows.extend(produced)
@@ -184,6 +212,7 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                 'candidates': [asdict(c) for c in candidates], 'outcomes': outcomes,
                 'winner': winner.key if winner else None, 'new_rows': len(produced),
                 'continuation_source': mode, 'ppo_eligible': False,
+                'candidate_generation':proposal_report,
                 'collection_cost':cost,'cache_keys':cache_keys,'diagnostics':diagnostics,
                 'cache_totals':{'hits':cache.hits,'misses':cache.misses} if cache else None}
             if not cache:report['teacher_records']=demonstrations
