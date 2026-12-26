@@ -87,6 +87,7 @@ def environment_smoke(runtime, cfg, out):
     """CPU-only native browser/reader conformance, never claimed as model play."""
     os.environ["GGA_HARNESS_ROOT"] = str(runtime / "generalist-gaming-agent")
     sys.path.insert(0, str(runtime))
+    sys.path.insert(0, str(runtime / "generalist-gaming-agent"))
     from gga.protocol import Action
 
     from training.env import BrowserEnv
@@ -165,6 +166,7 @@ def run(cfg, runtime, out, *, resume=None):
         TOKENIZERS_PARALLELISM="false",
     )
     sys.path.insert(0, str(runtime))
+    sys.path.insert(0, str(runtime / "generalist-gaming-agent"))
     import torch
     from pipeline_policy import make_policy, stream_update
 
@@ -699,6 +701,15 @@ def run(cfg, runtime, out, *, resume=None):
                 return
             if rank == 0:
                 write_evaluation(out, after)
+                paired_summary = None
+                if cfg.get('evaluate_before_sft'):
+                    from paired_evaluation import write as write_paired_sft
+                    before_cert=json.loads((out/'pre-sft.json').read_text())
+                    after_cert=json.loads((out/'sft-eval.json').read_text())
+                    if before_cert['status']!='complete' or before_cert['identity']!=identity:
+                        raise ValueError('pre-SFT baseline identity is incomplete or differs')
+                    paired_summary=write_paired_sft(out,before_cert['episodes'],after,cfg,
+                        before_weights=before_cert['weights_sha256'],after_weights=after_cert['weights_sha256'])
                 dump(
                     out / "status.json",
                     {
@@ -706,6 +717,7 @@ def run(cfg, runtime, out, *, resume=None):
                         "phase": "sft-evaluation",
                         "policy_version": p.version,
                         "sft_steps": progress.get("sft_steps", 0),
+                        "paired_comparison": paired_summary,
                         "ppo_run": False,
                         "official_kaggle_score": False,
                     },

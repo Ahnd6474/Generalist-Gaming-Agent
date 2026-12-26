@@ -16,6 +16,7 @@ CONTROLLERS = [
     "playwright_offline.py",
     "chromium_native.py",
     "pipeline_common.py",
+    "paired_evaluation.py",
     "pipeline_policy.py",
     "sft_stage.py",
     "sft_loss.py",
