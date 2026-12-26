@@ -1,8 +1,14 @@
 # Generalist Gaming Agent
 
+사람 플레이 도구는 **[human_play/](human_play/README.md)**에서 별도 관리한다. [Record.cmd](human_play/Record.cmd)로 직접 플레이를 저장하고, [Segment.cmd](human_play/Segment.cmd)로 episode·상황을 나눈 뒤 [Convert.cmd](human_play/Convert.cmd)로 화면·행동열을 변환한다. 원본·분할 근거·변환 자료는 각각 `recordings/`·`annotations/`·`converted/`에 저장하며 Git에서 제외한다. 녹화·변환 경로는 성공 여부를 검사하거나 선별하지 않는다.
+
+[사람 플레이+기존 시연 SFT](docs/human_mixed_sft.md)는 사람 제어 구간1,087개와 기존37게임 시연2,940개를 섞고, 정책1110에서38게임×동일2시드의 학습 전후 실제 플레이를 비교한다. 제출 기록과 실제 학습 단계·평가 완료 수는 해당 문서와 `.tools/human-mixed-sft-v1/round-state.json`의 기록 시각·버전을 기준으로 확인한다.
+
 최신 전체 게임 구성은 [UI 교정·전체 게임 SFT 노트북](kaggle/ui_expansion_learning.ipynb)이다. 실행38종·학습37종, SFT2,940행·검증772행을 사용한다. 실제 학습 모델은 로컬 **Qwen3-VL-4B-Thinking**이며 Internet OFF / RTX Pro6000 환경을 사용한다. [자료 구성](docs/ui_expansion_round.md) · [배포·완료 결과](docs/ui_expansion_kaggle.md).
 
 후속 [분기 교정 SFT](docs/branch_recovery_sft.md)는 같은 동결 모델이 후보 이후에도 직접 플레이한 결과로 교정 정답을 고르고, 기존 사실 궤적·성공 시연·기준 평가를 검증해 재사용한다. PPO는 보류한다. [모델 선택과 구성](docs/branch_sft_round.md) · [별도 계정 실행 안내](docs/ui_expansion_flowkite.md). 실행 상태는 해당 문서와 `.tools/branch-sft-recovery-v1/round-state.json`의 기록 시각·버전을 기준으로 확인한다.
+
+모델 생성 후보의 후속 구성은 [분기 재생 시간 교정·자료 재사용](docs/model_tool_replay_repair.md)이다. 이전 [수집 기록](docs/model_tool_branch_sft.md)의85→105초 예산 불일치를 교정하고, 유효한 후속 행동130행·사실 궤적32판을 재사용한다.8종 집중 교정·37종 복습·38종 실제 평가를 연결하며, 실제 수집·SFT 단계는 `.tools/model-tool-replay-v1/round-state.json`의 기록 시각·버전을 기준으로 확인한다. 준비·회귀 검사 결과와 실제 모델의 학습·성능 결과는 각 보고서에서 구분한다.
 
 기존 [전체 게임 기본 노트북](kaggle/game_learning_pipeline.ipynb)은15종 학습/16종 평가 템플릿이다. 기본 모델 설정은 로컬 Qwen3.5-4B이고, 실제 Kaggle `GGA V1`에 연결되어 학습된 모델은 Qwen3-VL-4B-Thinking이었다. [Kaggle 배포 및 평가 기록](docs/kaggle_gga_v1.md).
 
@@ -16,6 +22,9 @@
 
 | 구성 | 확인된 상태 | 안내 |
 |---|---|---|
+| 사람 플레이 녹화·변환 | 원본·정지 시간·episode 경계·입력 문맥을 보존, 자료는 Git 제외 | [실행·저장 형식](human_play/README.md) |
+| 사람 자료 혼합 SFT | 사람1,087개·기존 시연2,940개, 별도 로더로 학습·38게임 비교 | [구성·실행 기록](docs/human_mixed_sft.md) |
+| 모델 후보·도구 행동열 | 기록별 재생 시간 복원·무효 baseline 조기 중단, SFT 개선 미확정 | [재생 교정](docs/model_tool_replay_repair.md) · [도구 사용 조사](docs/current_tool_usage_audit.md) |
 | UI 교정·독립 게임 성공 시연 |텍스트 버튼6→40/42, Painter 전체 표시·Tower 실제 시작, Diegeist·Phaser 각3학습/2검증 성공 구간 | [최신 ZIP·노트북](docs/ui_expansion_round.md) |
 | 다양성·실제 UI 점검 |학습 행82%가 공통 원본, 텍스트 버튼42개 중6개 위치 반환, 별도2게임 오프라인 표시·입력 확인 | [화면·원인·추가 후보](docs/diversity_ui_audit.md) |
 | 성공 시연·장르 확장 |시연 공백10개 해결·추가6개, 35종SFT2,682행·검증577행 준비 | [이번 수집 결과·ZIP](docs/genre_collection_round.md) |
