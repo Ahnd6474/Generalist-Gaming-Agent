@@ -15,21 +15,41 @@ import json
 import math
 import re
 
-VERSION = "game-agent-tool-contract-v4"
+VERSION = "game-agent-tool-contract-v5-start-restart"
 
 
 def start_hint(controls):
-    """A suggestion from public documented controls, never an automatic input."""
+    """Conditional suggestions from the public manual, never automatic inputs."""
+    def key_action(key):
+        return {"op":"tool","name":"press_key","args":{"key":key,"hold_ms":50}}
+    restart = None
+    match = re.search(r"\b(?:press|tap|hit)\s+['\"]?([a-z]|space|enter|return)['\"]?\s+(?:key\s+)?to\s+restart\b",controls,re.I)
+    if match:
+        key=match[1];key={"space":"Space","enter":"Enter","return":"Enter"}.get(key.lower(),key.upper())
+        restart={"condition":"only on the visible game-over/restart screen","candidate":key_action(key)}
+    sequence=re.search(r"\bafter\b[^.;]*?\bclick\s+['\"]?(\w+)['\"]?\s*,?\s*then\s+['\"]?(\w+)\b",controls,re.I)
+    if sequence:
+        restart={"condition":"only after the visible battle/result screen",
+            "visible_labels_in_order":[sequence[1],sequence[2]],
+            "next":"Locate and click each visible label once, using a new public observation to verify the transition before the next label."}
+    def finish(value):
+        value.update(evidence="documented public controls",verify="After one input, inspect the next normal screenshot. Input acknowledgement alone does not prove the game started. If unchanged, correct the target or key; do not repeat blindly.")
+        if restart:value['restart']=restart
+        elif re.search(r"\bagain\b|\brestart\b",controls,re.I):
+            value['restart']={"condition":"only when the visible game-over/menu matches the documented restart instruction",
+                **{k:v for k,v in value.items() if k in {'candidate','target_text','next'}}}
+        return value
     patterns = [
         (
             "Enter",
-            r"\benter\s+(?:starts|begins)|\benter\s+or\s+the\s+start\s+button\s+begins",
+            r"\benter\s+(?:starts|begins)|\benter\s+or\s+the\s+start\s+button\s+begins|\b(?:press|tap|hit)\s+(?:the\s+)?enter\s+(?:key\s+)?to\s+(?:start|begin)",
         ),
-        ("Space", r"\bspace\s+starts|\btap\s+space\s+to\s+start"),
+        ("Space", r"\bspace(?:bar)?\s+(?:starts|begins)|\b(?:press|tap|hit)\s+(?:the\s+)?space(?:bar)?\s+(?:key\s+)?to\s+(?:start|begin)"),
+        ("Enter", r"\bpress\s+any\s+key\s+to\s+(?:begin|start)"),
     ]
     for key, pattern in patterns:
         if re.search(pattern, controls, re.IGNORECASE):
-            return {
+            return finish({
                 "condition": "only if the public screen is a start/serve menu",
                 "evidence": "documented public controls",
                 "candidate": {
@@ -37,13 +57,15 @@ def start_hint(controls):
                     "name": "press_key",
                     "args": {"key": key, "hold_ms": 50},
                 },
-            }
-    if re.search(r"\bclick\s+start\b", controls, re.IGNORECASE):
-        return {
-            "condition": "only if a Start button is visible",
+            })
+    click=re.search(r"\bclick\s+(?:the\s+)?['\"]?(play|start)\b",controls,re.I)
+    if click:
+        return finish({
+            "condition": "only if the documented "+click[1]+" button is visible",
+            "target_text":click[1],
             "evidence": "documented public controls",
-            "next": "Locate the visible Start button, then click its center in original pixels; do not invent coordinates.",
-        }
+            "next": "Locate the visible "+click[1]+" button in the current screenshot (or find_ui), then click its center in original pixels; do not invent coordinates or use firing hold for a menu.",
+        })
     if "first reveal is safe" in controls.lower():
         return {
             "condition": "only if no cell has yet been visibly revealed; the safe guarantee applies to the first reveal only",
@@ -477,6 +499,7 @@ Use only allowed operations/callees and advertised argument names/types. Output 
 """
     if can_act:
         prompt += """Act directly when the documented control is clear. On a start/menu/serve screen, use the public start control or visible button; never assume Space works in every game.
+execution_flow.start_hint includes conditional initial/restart instructions from the public manual. Match them to the CURRENT screenshot. On a game-over screen, release obsolete movement/fire and perform the documented restart tap or visible label sequence. Verify each transition on the next normal observation; do not keep steering/firing on a menu. A successful input acknowledgement alone is not proof of a successful start.
 vision locates uncertain objects; crop supplies a closer image; effect checks input changes; notes stores observed memory; help(name) returns a full argument schema. Use returned objects before re-reading. IDs are unordered and approximate.
 Vision is a partial heuristic, not a prerequisite for acting. An empty objects list does not mean an empty board or no valid moves. Use the original screenshot for direct input, or one crop for a specific uncertainty. Do not keep asking vision for the same empty result.
 Clicks are short UI taps; use documented holds for continuous movement/fire and release_inputs to stop. track_paddle requires an active ball and does not serve. navigate_maze uses visible pixels and may refuse uncertainty.

@@ -72,9 +72,7 @@ class MotorDelegatingAgent(CorrectedDelegatingAgent):
             source = "public_pixel_skill"
             if cached is None:
                 action = super().step(obs, tools)
-                if pointer_slots(
-                    {"op": "act", "tool": action.tool, "params": action.params}
-                ):
+                if self.pointer_requires_refresh(action, obs):
                     self.pending_pointer = action
                     self.last_trace["deferred_pointer"] = True
                     yield_action = Action(
@@ -93,6 +91,10 @@ class MotorDelegatingAgent(CorrectedDelegatingAgent):
                         self.recent[-1]["requested"] = {"tool": "skip", "params": {}}
                     return yield_action
                 # Only stationary documented hold-fire programs may be extended.
+                if pointer_slots({'op':'act','tool':action.tool,'params':action.params}):
+                    result=self.finalize(action,obs)
+                    result.meta['pointer_timing']={'mode':'immediate_current_observation','frame':obs.frame}
+                    return result
                 return self.motor.prepare(action, obs, from_main=len(self.stack) == 1)
             self._begin_step(obs)
             self.decision_id += 1
@@ -128,6 +130,18 @@ class MotorDelegatingAgent(CorrectedDelegatingAgent):
     def needs_finalize(self, action):
         # Refresh uses skip -> NEXT normal agent.step, never a hidden mid-inference peek.
         return False
+
+    def pointer_requires_refresh(self, action, obs):
+        """Refresh detected moving targets, not static UI/cards/map clicks.
+
+        Uses only advertised controls and current public pixels. In particular,
+        a menu click never needs a blind extra observation solely for its xy.
+        """
+        if not pointer_slots({'op':'act','tool':action.tool,'params':action.params}):return False
+        if action.tool == 'click':
+            return self.motor.modes(obs)[1] and bool(self.motor.target_motion.boxes)
+        text=(obs.info.get('description','')+' '+obs.info.get('controls','')).lower()
+        return action.tool=='move' and 'paddle' in text and ('mouse' in text or 'pointer' in text)
 
     def finalize(self, action, fresh_obs):
         self.finalization_observation = fresh_obs

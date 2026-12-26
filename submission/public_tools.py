@@ -59,6 +59,8 @@ def documented_key(key, controls):
     if not isinstance(key, str):
         return False
     text = controls.lower()
+    if key == 'Enter' and re.search(r'\bpress\s+any\s+key\s+to\s+(?:begin|start)\b',text):
+        return True
     if len(key) == 1 and key.lower() in "wasd" and re.search(r"\bwasd\b", text):
         return True
     if key == "Space":
@@ -68,6 +70,7 @@ def documented_key(key, controls):
         symbols = {"left": "←", "right": "→", "up": "↑", "down": "↓"}
         return (
             key.lower() in text
+            or bool(re.search(r'\b'+direction+r'\s+(?:moves?|rotates?|(?:soft[- ]?)?drops?|thrusts?)\b',text))
             or symbols[direction] in text
             or "arrow keys" in text
             or bool(re.search(r'\barrows\b',text))

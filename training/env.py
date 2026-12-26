@@ -59,11 +59,23 @@ class TrainingBrowser(GameBrowser):
             await self.page.evaluate(self.definition.init_script)
         await self.page.add_style_tag(content=self.CANVAS_CSS % "" + self.NO_SCROLL_CSS)
         deadline = time.monotonic() + 60
+        from .readiness import readiness
+        requirement = readiness(self.spec.id)
+        ready_frames = 0
+        load_frames = 0
         # Stop loading as soon as the reader and the renderer are ready; do not
         # silently play 15 seconds of an auto-starting external game off camera.
         while time.monotonic() < deadline:
             await self.run_frames(1)
+            load_frames += 1
             reading = await self.read()
+            if requirement:
+                ui_ready = await self.page.evaluate(requirement["script"])
+                ready_frames = ready_frames + 1 if ui_ready else 0
+                if load_frames > requirement["maximum_frames"]:
+                    raise RuntimeError("start UI did not become visible and clickable within bounded pre-episode wait")
+                if load_frames < requirement["minimum_frames"] or ready_frames < requirement["consecutive_frames"]:
+                    continue
             if reading["state"] not in {"loading", "unavailable"}:
                 image = await self._capture()
                 if image and not _blank(image):
@@ -79,6 +91,8 @@ class TrainingBrowser(GameBrowser):
         )
         await self.inputs.focus()
         await self.inputs.release()
+        self.load_readiness = {"load_frames": load_frames, "ui_check": bool(requirement),
+                               "consecutive_ready_frames": ready_frames, "automatic_inputs": 0}
 
 
 @dataclass(frozen=True)

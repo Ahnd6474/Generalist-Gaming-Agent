@@ -343,7 +343,7 @@ class BrowserIntegrationTests(unittest.TestCase):
             env.reset()
             js = """() => {
               const buffer=new ArrayBuffer(2048),d=new DataView(buffer),w=128;
-              globalThis.__trainingWasm={exports:{mem:{buffer},__trainingRunner:{value:16n}}};
+              globalThis.__trainingWasm={exports:{mem:{buffer},__trainingRunner:{value:16n},__trainingScene:{value:5}}};
               d.setBigUint64(32,BigInt(w),true);d.setFloat64(w,1920,true);
               d.setFloat64(w+360,80,true);d.setFloat64(w+376,0.8,true);
               d.setBigUint64(w+240,1000n,true);d.setBigUint64(w+248,0n,true);
@@ -359,6 +359,11 @@ class BrowserIntegrationTests(unittest.TestCase):
             )
             victory = env._runner.run(env.browser.read())
             self.assertEqual((victory["state"], victory["value"]), ("terminal", 600))
+            env._runner.run(
+                env.browser.page.evaluate("__trainingWasm.exports.__trainingScene.value=1")
+            )
+            menu = env._runner.run(env.browser.read())
+            self.assertEqual((menu["state"], menu["value"]), ("menu", 0))
 
 
 if __name__ == "__main__":

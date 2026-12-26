@@ -109,7 +109,7 @@ class NamespaceTests(unittest.TestCase):
         self.assertEqual(base.calls[0]["generated_token_ids"], [1, 2, 3])
         self.assertEqual(result["_sample_id"], 7)
 
-    def test_normalized_pointer_still_defers_to_a_normal_observation(self):
+    def test_static_pointer_executes_without_an_extra_skip(self):
         class Backend:
             def complete(self, request):
                 return {
@@ -127,14 +127,10 @@ class NamespaceTests(unittest.TestCase):
         first.info["description"] = "Click the visible button."
         first.info["controls"] = "Click a button."
         result = agent.step(first, tools(800, 900))
-        self.assertEqual(result.meta["source"], "planning_yield")
-        second = copy.copy(first)
-        second.frame = 4
-        second.elapsed_s = 0.2
-        second.last_action = {"ok": True}
-        result = agent.step(second, tools(800, 900))
         self.assertEqual(result.tool, "click")
         self.assertEqual(result.params, {"x": 123, "y": 234, "button": "left"})
+        self.assertIsNone(agent.pending_pointer)
+        self.assertEqual(result.meta['pointer_timing']['mode'],'immediate_current_observation')
 
     def test_model_messages_are_identical_to_original_runtime(self):
         a = ToolDelegatingAgent(object(), LLMConfig(model="test"))

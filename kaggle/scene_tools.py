@@ -127,9 +127,19 @@ class SceneTools:
             candidates.append({'text':item['text'],'ocr_score':item['score'],'box':rectangle['box'] if rectangle else item['box'],
                 'center':rectangle['center'] if rectangle else point,'bordered_region':rectangle is not None,
                 'interactive':'not established by OCR/rectangle alone','exact_text':normalized(query)==normalized(item['text'])})
-        preferred=[c for c in candidates if c['bordered_region'] and c['exact_text']]
+        # A flat/rounded/text-only button need not have a detectable rectangle.
+        # Prefer a unique literal label, but never resolve duplicate labels by
+        # arbitrarily choosing the one that happens to have a border.
+        exact=[c for c in candidates if c['exact_text']]
         bordered=[c for c in candidates if c['bordered_region']]
-        chosen=preferred[0] if len(preferred)==1 else bordered[0] if len(bordered)==1 else None
+        chosen=None
+        if len(exact)==1 and exact[0]['ocr_score']>=.85:
+            chosen=exact[0]
+        elif not exact and len(candidates)==1 and len(bordered)==1:
+            chosen=bordered[0]
+        if chosen:
+            chosen['selection_basis']='exact_ocr_text' if chosen['exact_text'] else 'unique_bordered_text'
+            chosen['requires_transition_verification']=True
         return {'status':'unique' if chosen else 'ambiguous' if candidates else 'not_found',
             'target':chosen,'candidates':candidates[:8],**self.stamp()}
     def snapshot(self,name,include_texts=False):

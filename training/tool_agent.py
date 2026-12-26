@@ -134,9 +134,7 @@ class ToolDelegatingAgent(MotorDelegatingAgent):
                     self.motor.remaining = 0
                     self.toolbox.record_action(action, obs)
                     return action
-                if pointer_slots(
-                    {"op": "act", "tool": action.tool, "params": action.params}
-                ):
+                if self.pointer_requires_refresh(action, obs):
                     self.pending_pointer = action
                     self.last_trace["deferred_pointer"] = True
                     yield_action = Action(
@@ -155,9 +153,11 @@ class ToolDelegatingAgent(MotorDelegatingAgent):
                         self.recent[-1]["requested"] = {"tool": "skip", "params": {}}
                     return yield_action
                 # Only stationary documented hold-fire programs may be extended.
-                prepared = self.motor.prepare(
-                    action, obs, from_main=len(self.stack) == 1
-                )
+                if pointer_slots({'op':'act','tool':action.tool,'params':action.params}):
+                    prepared=self.finalize(action,obs)
+                    prepared.meta['pointer_timing']={'mode':'immediate_current_observation','frame':obs.frame}
+                else:
+                    prepared = self.motor.prepare(action, obs, from_main=len(self.stack) == 1)
                 self.toolbox.record_action(prepared, obs)
                 return prepared
             self._begin_step(obs)

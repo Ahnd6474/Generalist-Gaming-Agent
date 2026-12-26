@@ -21,20 +21,22 @@ return {state:phase==='playing'&&global.gmlplayer_health<=0?'terminal':phase,
 CAVEBOTS = reader_js("""
 const inst=globalThis.__trainingWasm;
 if(!inst)return {state:'loading',value:0};
+const scene=Number(inst.exports.__trainingScene.value);
+if(scene!==5)return {state:scene===4?'terminal':scene===0?'loading':'menu',value:0,details:{scene}};
 const runner=Number(inst.exports.__trainingRunner.value);
-if(!runner)return {state:'menu',value:0};
+if(!runner)return {state:'loading',value:0,details:{scene}};
 const d=new DataView(inst.exports.mem.buffer);
 const ptr=a=>Number(d.getBigUint64(a,true));
 const w=ptr(runner+16);
-if(!w||w+432>d.byteLength)return {state:'unavailable',value:null,reason:'invalid world pointer'};
+if(!Number.isSafeInteger(w)||!w||w+432>d.byteLength)return {state:'unavailable',value:null,reason:'invalid world pointer',details:{scene,runner,world_pointer:w}};
 const width=d.getFloat64(w,true),level=d.getFloat64(w+360,true),rate=d.getFloat64(w+376,true);
 if(width!==1920||![0.8,1,1.25].includes(rate)||!Number.isFinite(level)||level<0)
- return {state:'unavailable',value:null,reason:'unsupported world layout'};
+ return {state:'unavailable',value:null,reason:'unsupported world layout',details:{scene,runner,world_pointer:w,width,level,rate}};
 const core=ptr(w+248),results=ptr(w+240);
 const victory=results&&d.getUint8(results)!==0;
 const finished=victory||!core;
 return {state:finished?'terminal':'playing',value:victory?600:Math.floor(level/rate),
- details:{victory,evolution_rate:rate,energy:d.getFloat64(w+192,true),world_pointer:w}};
+ details:{scene,victory,evolution_rate:rate,energy:d.getFloat64(w+192,true),world_pointer:w}};
 """)
 
 

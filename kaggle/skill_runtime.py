@@ -112,7 +112,7 @@ def tool_cards(info, *, ocr=False, options=None, snapshots=None, experiments=Non
                 'offset':integer(0,1024),'limit':integer(1,4)},('experiment_id','section'))),
     }
     if ocr:
-        definitions['find_ui'] = ('Read a requested label using offline OCR and current rectangle geometry. Refuses an ambiguous target; text is not proof of interactivity.',
+        definitions['find_ui'] = ('Locate a requested visible label using offline OCR, optionally refining its box with rectangle geometry. A unique high-confidence exact label can be returned without a border. Duplicate or weak labels remain ambiguous. Text alone is not proof of interactivity: click only a contextually appropriate control and verify the transition.',
             obj({'query': text}, ('query',)))
     cards={name: {'description': desc, 'parameters': params} for name, (desc, params) in definitions.items()}
     # The mode determines REQUIRED fields in the decoder, not only runtime
