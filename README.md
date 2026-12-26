@@ -1,6 +1,10 @@
 # Generalist Gaming Agent
 
-주 실행 파일은 [전체 게임 학습 노트북](kaggle/game_learning_pipeline.ipynb)이다. 기본 모델 설정은 로컬 Qwen3.5-4B이며 Internet OFF / RTX Pro6000 환경을 사용한다. 실제 Kaggle `GGA V1`에 연결되어 학습된 모델은 **Qwen3-VL-4B-Thinking**이다. 해당 노트북 재평가에는 이 모델과 정책258 가중치를 그대로 사용한다. [Kaggle 배포 및 평가 기록](docs/kaggle_gga_v1.md).
+최신 전체 게임 구성은 [UI 교정·전체 게임 SFT 노트북](kaggle/ui_expansion_learning.ipynb)이다. 실행38종·학습37종, SFT2,940행·검증772행을 사용한다. 실제 학습 모델은 로컬 **Qwen3-VL-4B-Thinking**이며 Internet OFF / RTX Pro6000 환경을 사용한다. [자료 구성](docs/ui_expansion_round.md) · [배포·완료 결과](docs/ui_expansion_kaggle.md).
+
+후속 [분기 교정 SFT](docs/branch_recovery_sft.md)는 같은 동결 모델이 후보 이후에도 직접 플레이한 결과로 교정 정답을 고르고, 기존 사실 궤적·성공 시연·기준 평가를 검증해 재사용한다. PPO는 보류한다. [모델 선택과 구성](docs/branch_sft_round.md) · [별도 계정 실행 안내](docs/ui_expansion_flowkite.md). 실행 상태는 해당 문서와 `.tools/branch-sft-recovery-v1/round-state.json`의 기록 시각·버전을 기준으로 확인한다.
+
+기존 [전체 게임 기본 노트북](kaggle/game_learning_pipeline.ipynb)은15종 학습/16종 평가 템플릿이다. 기본 모델 설정은 로컬 Qwen3.5-4B이고, 실제 Kaggle `GGA V1`에 연결되어 학습된 모델은 Qwen3-VL-4B-Thinking이었다. [Kaggle 배포 및 평가 기록](docs/kaggle_gga_v1.md).
 
 모델은 [게임 에이전트 하네스](docs/agent_harness.md)에서 실행한다. 역할·응답 형식·도구 사용법을 시스템 프롬프트로 제공하고, 모든 게임 입력과 보조 도구를 `{"op":"tool","name":...,"args":...}`로 호출한다. main/sub-agent 호출·복귀, 현재 장면에서 가능한 도구, 확대 이미지·좌표 변환, 결과·오류 피드백과 기억을 함께 제공한다. 기본 학습·평가에 같은 하네스를 적용한다.
 
@@ -12,14 +16,23 @@
 
 | 구성 | 확인된 상태 | 안내 |
 |---|---|---|
-| 공개 객체 기반 교정 SFT+PPO | 학습·32판 비교 결과 미확정 | [구성](docs/grounded_learning.md) · [노트북](kaggle/grounded_learning_pipeline.ipynb) |
+| UI 교정·독립 게임 성공 시연 |텍스트 버튼6→40/42, Painter 전체 표시·Tower 실제 시작, Diegeist·Phaser 각3학습/2검증 성공 구간 | [최신 ZIP·노트북](docs/ui_expansion_round.md) |
+| 다양성·실제 UI 점검 |학습 행82%가 공통 원본, 텍스트 버튼42개 중6개 위치 반환, 별도2게임 오프라인 표시·입력 확인 | [화면·원인·추가 후보](docs/diversity_ui_audit.md) |
+| 성공 시연·장르 확장 |시연 공백10개 해결·추가6개, 35종SFT2,682행·검증577행 준비 | [이번 수집 결과·ZIP](docs/genre_collection_round.md) |
+| 보유 게임 장르 분류 |최신 등록36개·원본108개, 같은 컬렉션77.8%·학습 대상 시연 공백0개 | [분류 기준·이전 조사](docs/game_genres.md) · [수집 후 분포](docs/genre_collection_round.md) |
+| 게임 다양성 확장 | 실행 환경14개 추가·총30개 시작 검사, 새 SFT140행·검증32행, 기존 포함19종1,854행 준비 | [수집 범위·파일](docs/data_diversity.md) |
+| 공식 Kaggle 제출 | 정책1110 제출60389549 점수 없음·원인 미확정, 같은 Qwen의 공개 RPC 검사 정상 | [제출 기록](docs/official_submission.md) |
+| 공통 게임 기반 점수 추정 | 시작·판독기 교정3게임 재검증, 점수 개선 미확인·off_line 시간 상한으로 미완료 | [기존 결과](docs/score_estimate.md) · [교정 비교](docs/repaired_comparison.md) |
+| 실패 원인 조사 | UI 오검출·반복 경고 손실·입력 의미 차이 확인, 동일 첫1분의3게임 점수는 전후 동일 | [증거·학습 범위](docs/failure_cause_audit.md) |
+| 수집 최적화·기록 재사용 | SFT284개·검증85개·우열81쌍 준비, 새 GPU 학습 없음 | [검증·사용법](docs/collection_reuse.md) |
+| 공개 객체 기반 교정 SFT+PPO | SFT166step·PPO6step·32판 완료, SFT1110 권장 | [결과·구성](docs/grounded_learning.md) · [후속 노트북](kaggle/grounded_budget_pipeline.ipynb) |
 | 실제 궤적 분기 학습 | 첫 24판에서 기존 그룹 PPO 대비 개선 없음 | [결과](docs/branch_learning_results.md) · [노트북](kaggle/branch_learning_pipeline.ipynb) |
 | 자동 제어기를 보존한 도구 학습 | SFT 정책944 저장, 장기 PPO 재개 보류 | [구성](docs/tool_learning.md) |
 | 문맥·입력 교정 | 최종 4판 오류0회, 일관된 성능 회복 미확인 | [진단](docs/context_trace_results.md) |
 | 범용 상호작용 하네스 후보 | 실제 64판에서 전체 퇴행, 기본 하네스 유지 | [결과](docs/interaction_harness_results.md) |
 | 평가 병렬 실행 | 처리량 증가와 게임별 퇴행을 함께 확인 | [결과](docs/evaluation_throughput_results.md) |
 
-## 기본 실행 흐름
+## 기본 15게임 템플릿 실행 흐름
 
 아래는 기본 노트북 템플릿의 동작이다. Kaggle 버전4 실험은 [11시간 구성](docs/long_training.md)과 확장 Dataset을 사용했다.
 
@@ -29,7 +42,7 @@
 
 SFT 평가 후 `TRAINING_STAGE='ppo'`와 저장한 `INITIAL_CHECKPOINT`를 새 출력 경로에 지정하면15게임×4후보를 생성해 공동 PPO로 이어갈 수 있다. `sft_ppo`는 SFT 후 PPO까지 연속 실행한다.
 
-## Kaggle에 연결할 것
+## 기본 15게임 템플릿의 Kaggle 입력
 
 - [노트북](kaggle/game_learning_pipeline.ipynb)
 - 실행 자산 `.tools/game-pipeline-v1/game-runtime.zip` — 학습15종+평가 전용1종, 코드와 점수 판독기 포함
@@ -45,7 +58,10 @@ SFT 평가 후 `TRAINING_STAGE='ppo'`와 저장한 `INITIAL_CHECKPOINT`를 새 �
 
 | 경로 | 용도 |
 |---|---|
-| `kaggle/game_learning_pipeline.ipynb` | 주 실행 노트북 |
+| `kaggle/ui_expansion_learning.ipynb` | 확장38종 평가·37종 SFT |
+| `kaggle/ui_expansion_flowkite.ipynb` | 별도 계정의 독립 입력 구성 |
+| `kaggle/branch_recovery_sft.ipynb` | 모델 직접 후속 분기 수집·SFT |
+| `kaggle/game_learning_pipeline.ipynb` | 기본15종 학습·16종 평가 템플릿 |
 | `kaggle/agent_runtime.py` | 모델에 제공할 프롬프트·도구 설명·crop/help·실행 루프 |
 | `kaggle/model_execution_harness.ipynb` | 학습 전 모델·프롬프트·실행기 A/B 진단 |
 | `kaggle/model_harness.py` | backend·응답 trace·공개 화면·실제 입력·보고서 |

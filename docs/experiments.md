@@ -23,3 +23,19 @@
 [Kaggle 하네스 v3 실제32판 결과](kaggle_harness_v3_results.md): 정책258을 유지하고 Tower 시작0/2→2/2, 원문 JSON1150/1150 완결을 확인했다. Tower의 득점은0·0이며 호출 예산 소진과 Mines의 v2 대비 퇴행이 남아 있다. 전체 게임 점수·시작·실패 원인을 함께 기록했다.
 
 [제공된 Mines trace 분석](mines_skip_analysis.md):45개 결정 중42개가 반복 vision에 따른 host skip,3개가 관측 JSON 복사/잘림이었다. 이어서 Kaggle 원본32판을 복구해 분석했으며, 실행된 결정 중 반복 조회1244회, fallback123회, 명시적 모델 skip0회를 확인했다. v2에서 반복 조회·자동 vision lease·응답 계약을 교정했다. 원인 분석은 학습 노트북 앞부분의 CPU 전용 셀로 실행할 수 있다. 모델 성능 검증은 별도의 실제 플레이 평가로 구분한다.
+
+## UI 확장과 분기 SFT 배포 기록
+
+아래는 2026-12-26까지 로컬 문서에 남은 배포·실행 기록이다. 서로 다른 버전의 상태가 함께 있으므로 현재 실행 중이라는 의미로 읽지 않는다. 각 보고서의 시각·계정·버전·실행 ID와 최신 상태 파일을 함께 확인한다.
+
+기존 교사 방식 버전2는 API로 중단했고 플레이 기록30개를 보존했다. [현재 모델 직접 후속 수집·SFT](branch_recovery_sft.md)의 새 버전1을 RTX Pro6000으로 접수했다. 실제 GPU 배정·새 정답·SFT 단계는 `.tools/branch-sft-recovery-v1/round-state.json`에서 확인한다.
+
+[분기 수집 교정·기록 재사용 SFT](branch_recovery_sft.md): 후보 이후에도 같은 동결 모델이 직접 플레이한 결과로 정답을 고른다. 과거 교사 기반 분기 정답은 새 정답 수에서 제외하고 사실 궤적·기준 평가를 재사용한다. 검증 상한·후보 보완·검증된 학습용 가속을 적용하며, 새 교정 수집→SFT→전체 게임 비교로 이어간다. 실제 실행 단계는 `.tools/branch-sft-recovery-v1/`에 기록한다.
+
+[분기 교정 SFT 후속 실행](branch_sft_round.md)은 두 완료 결과에서 정책1110을 선택해 버전2를 실행 중이다. RTX Pro6000·38게임 환경 검사·모델 로딩과 새 기준 플레이 시작을 확인했다. 기준 평가→새 시드의 실패 지점 후보4~6개 비교→검증된 교정+기존 성공 시연 SFT→새38게임76판 재평가를 수행한다. PPO는 보류하며 실제 실행 단계는 `.tools/branch-sft-round-v1/round-state.json`에 기록한다.
+
+새 `flowkite` 계정용 [전체 게임 SFT 노트북](../kaggle/ui_expansion_flowkite.ipynb)과 독립 비공개 입력을 업로드했다. 정책1110 →38게임×2시드 학습 전 평가 →37게임 SFT →동일76판 재평가 구성이다. 실제 GPU·모델 로딩·SFT step은 각각 로그로 확인한다. [새 계정 실행 이력·상태 확인](ui_expansion_flowkite.md).
+
+최신 준비 자료는 [UI 교정·전체 게임 SFT 노트북](../kaggle/ui_expansion_learning.ipynb)과 `.tools/ui-expansion-training-v1.zip`이다. 실행38종·학습37종·SFT2,940행·검증772행을 함께 사용한다. Internet OFF / RTX Pro6000, 로컬 **Qwen3-VL-4B-Thinking**을 사용한다. [자료 구성·CPU 검증](ui_expansion_round.md) · [현재 Kaggle 실행 상태](ui_expansion_kaggle.md).
+
+[전체 게임 SFT·전후 평가](ui_expansion_kaggle.md)를 두 실행에서 완료했다. 각각2epoch·556step·학습 전76판·후76판이다. 유효 점수31게임 기준 첫 실행은9개 개선/6개 퇴행, 두 번째는6개 개선/8개 퇴행이었고 시작 성공률은 둘 다 내려갔다. 파일 SHA를 검증하고 시작 성공·공통 점수·반복 행동을 비교해 후속 분기 SFT의 시작 모델로 정책1110을 선택했다. [후속 구성·현재 단계](branch_sft_round.md).

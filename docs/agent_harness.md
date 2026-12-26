@@ -2,6 +2,8 @@
 
 구현은 `kaggle/agent_runtime.py`다. 모델에게 게임을 맡길 때 필요한 시스템 프롬프트·현재 역할/목표·도구 설명·실행기·도구 결과/오류 피드백·기억을 묶는다. 기본 `game_learning_pipeline.ipynb`의 SFT·실플레이·PPO는 이 하네스를 사용한다. 별도 `model_execution_harness.ipynb`는 이 실행기를 진단하는 보조 프로그램이다.
 
+`game-agent-tool-contract-v5-start-restart`는 공개 조작법의 시작·재시작 힌트를 구분하고, 정적인 좌표 클릭의 추가 skip을 제거한다. 실제 움직이는 표적/패들에서 필요한 관측 갱신은 유지한다. [가중치 고정 비교·trace 및 검증 범위](repaired_comparison.md).
+
 ```mermaid
 flowchart LR
     A[역할·목표·조작법·현재 화면·기억] --> B[Qwen: 다음 JSON 연산 선택]

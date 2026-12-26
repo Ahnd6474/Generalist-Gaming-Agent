@@ -1,6 +1,16 @@
 # 전체 게임 생성·학습·실플레이 분석
 
-[공개 객체 기반 교정 SFT+PPO](grounded_learning.md)는 별도 `kaggle/grounded_learning_pipeline.ipynb`에서 진행한다. 공개 객체·조작 설명에 맞는 후보와 실패 지점을 사용하고, 데이터 품질 문턱 뒤 SFT → 새 궤적 PPO → 기존 그룹 PPO와32판 실시간 비교를 연결했다. 아직 실제 비교 결과는 미확정이다.
+최신 데이터는 [UI 교정·독립 게임 성공 시연](ui_expansion_round.md)의 `.tools/ui-expansion-training-v1.zip`이다. `kaggle/ui_expansion_learning.ipynb`에서 ZIP 또는 펼친 폴더를 연결하면 실행38종·학습37종·SFT2,940행·검증772행의 확장 설정을 사용한다. `find_ui` 교정, Painter v3 전체 화면, Tower 준비 대기와 Diegeist·Phaser 판독기·성공 시연이 포함돼 있다. 실제 Qwen3-VL-4B-Thinking/정책1110에서 시작한 두 GPU 실행의 SFT·전후 평가를 완료했다.
+
+후속 [Kaggle 배포·실행](ui_expansion_kaggle.md)은 각각SFT556step와 전후76판 평가를 완료했다. 일부 점수 개선과 시작 성공률 퇴행이 함께 있어, 비교 결과로 정책1110을 선택한 [분기 교정 SFT](branch_sft_round.md)를 연결했다. 새 학습 시드의 후보4~6개 비교·기존 성공 시연 복습·새 평가 시드의38게임 전후 비교를 사용하며 PPO는 실행하지 않는다.
+
+이전 데이터는 [성공 시연·장르 확장](genre_collection_round.md)의 `.tools/genre-training-v1.zip`이다. 시연이 없던10개와 추가6개에서 native 검증 자료를 수집하고, 기존 자료와 합쳐35종SFT2,682행·검증577행을 준비했다. 실행 환경은36개이며 Cavebots는 평가 전용이다. 이 확장 묶음에는 별도35종 설정 템플릿을 사용한다.
+
+[게임 다양성 확장](data_diversity.md): 별도 묶음에서 실행 환경14개를 추가하고, 새4종의 native 검증 시연140행·검증32행을 수집했다. 기존 시연과 합친 SFT는19종1,854행이다. 기본 노트북의15종 설정은 그대로이며, 확장 데이터에는 통합 묶음의 별도 설정을 적용해야 한다. GPU 학습은 시작하지 않았다.
+
+[수집 최적화·기록 재사용](collection_reuse.md)은 과거 학습 기록에서 SFT284개·검증85개·우열81쌍을 준비한다. 공개 교사 SFT 수집의 조기 선별·검증 결과 캐시·후속 시연 보존과 Dataset SHA 기반 수집 생략을 지원한다. 새 GPU 학습은 실행하지 않았다.
+
+[공개 객체 기반 교정 SFT+PPO](grounded_learning.md)는 고유 학습282개·검증85개로 SFT166단계, 새 PPO18응답/6optimizer step, 실제32판 비교를 완료했다. SFT는 기존 그룹 PPO보다 Memory·Maze·2048에서 개선됐지만 Target 시작 성공은1/2로 퇴행했다. 추가 PPO의 이득은 없어서 정책1110(SFT)을 권장하며 정책1111(PPO)도 보존한다. 주간 GPU 잔여량에 맞춘 `kaggle/grounded_budget_pipeline.ipynb`는 기존 자료·비교군을 재사용해 약66분 만에 종료했고 두 체크포인트 SHA 검증을 통과했다.
 
 [분기 학습 파일럿](branch_learning.md)은 별도 `kaggle/branch_learning_pipeline.ipynb`에서 실행한다. 실제 정책944를 초기화하고 reference258·KL 제어를 유지하며, 실제 궤적의 후보4~6개 비교·Monte Carlo advantage PPO·강제 대안 교정 SFT를 분리한다. [첫24판 비교](branch_learning_results.md)는 개선이 없었고, 유효 PPO 응답1개·2step 및 교정 정답0개로 학습 신호 부족을 확인했다. 기존 전체 게임 workflow와 원본 checkpoint는 유지한다.
 
