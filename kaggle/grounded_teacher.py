@@ -23,6 +23,9 @@ class PublicTeacher:
         self.delegated = False
         self.role_inputs = {}
 
+    def reset(self):
+        self.__init__(self.seed,self.ocr,delegate=self.delegate)
+
     def complete(self, request):
         from agent_runtime import payloads
         from structured_actions import validate_target, order_required

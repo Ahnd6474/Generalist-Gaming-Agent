@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def audit(folder):
-    root=folder/'output/gga-grounded-results'
+def audit(folder,result_dir='gga-grounded-results'):
+    root=folder/'output'/result_dir
     checkpoints=[]
     for manifest in root.glob('checkpoints/*/checkpoint.json'):
         proof=json.loads(manifest.read_text(encoding='utf-8'))
@@ -48,6 +48,7 @@ def main():
     p.add_argument('--kernel',default='dannyahn/gga-grounded-correction-sft-ppo')
     p.add_argument('--version',type=int,default=1)
     p.add_argument('--out',type=Path,default=ROOT/'.tools/grounded-learning-v1')
+    p.add_argument('--result-dir',default='gga-grounded-results')
     args=p.parse_args()
     from kaggle.api.kaggle_api_extended import KaggleApi
     api=KaggleApi();api.authenticate()
@@ -60,12 +61,14 @@ def main():
             state={'checked_at':dt.datetime.now(dt.timezone.utc).isoformat(),'status':str(status.status),
                 'message':status.failure_message or ''}
             (args.out/'watch-state.json').write_text(json.dumps(state,indent=2)+'\n',encoding='utf-8')
-            if str(status.status).endswith(('.RUNNING','.QUEUED')):
+            if str(status.status).endswith(('.RUNNING','.QUEUED','.CANCEL_REQUESTED')):
                 time.sleep(60);continue
             command=[sys.executable,'-X','utf8','-m','scripts.check_grounded_experiment',
-                '--kernel',args.kernel,'--version',str(args.version),'--out',str(args.out),'--retrieve']
+                '--kernel',args.kernel,'--version',str(args.version),'--out',str(args.out),'--result-dir',args.result_dir,'--retrieve']
             subprocess.run(command,cwd=ROOT,check=True)
-            print('GROUNDED_RETRIEVED_AND_AUDITED',json.dumps(audit(args.out),ensure_ascii=False),flush=True)
+            if not (args.out/'output'/args.result_dir/'data-quality.json').is_file():
+                raise RuntimeError('written outputs are not published yet')
+            print('GROUNDED_RETRIEVED_AND_AUDITED',json.dumps(audit(args.out,args.result_dir),ensure_ascii=False),flush=True)
             return
         except Exception as error:
             print('MONITOR_RETRY',type(error).__name__,str(error),flush=True)

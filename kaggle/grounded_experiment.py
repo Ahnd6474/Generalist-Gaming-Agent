@@ -14,20 +14,22 @@ from branch_experiment import correction_sample, save_checkpoint, persist_factua
 from correction_data import deduplicate, data_gate
 
 
-def evaluate(policy, rollout, cfg, out, label, ocr):
+def evaluate(policy, rollout, cfg, out, label, ocr, existing=None):
     from eval_inference import EvaluationPolicyView
     from skill_runtime import install_classes
     from game_pipeline import objective_score
     from pipeline_common import episode_metrics
     rollout.MotorDelegatingAgent = install_classes(ocr=ocr, preserve_controllers=True)[0]
-    rows = []
+    rows = copy.deepcopy(existing or [])
     for gi, game in enumerate(cfg['eval_games']):
         for si, seed in enumerate(cfg['eval_seeds']):
+            if any(r['game']==game and r['seed']==seed for r in rows):
+                continue
             if time.time() > cfg['deadline_unix']-60:
                 raise InterruptedError('deadline before complete real-game evaluation')
             sampling = cfg['eval_sampling_seed']+gi*len(cfg['eval_seeds'])+si
             view = EvaluationPolicyView(policy, sampling)
-            ecfg = {**cfg['rollout'], 'seconds': cfg['eval_seconds'],
+            ecfg = {**cfg['rollout'], 'seconds': cfg.get('eval_seconds_by_game',{}).get(game,cfg['eval_seconds']),
                 'heldout_games': cfg['eval_games'], 'eval_seeds': cfg['eval_seeds'],
                 'train_games': cfg['train_games'], 'train_seeds': cfg['train_seeds'], 'sampling_seed': sampling}
             name = f'{label}-{game}-{seed}'
@@ -161,8 +163,17 @@ def run(cfg, out):
                 raise ValueError('correction arm failed initial weight reset')
             train_rows, val_rows, collected = [], [], []
             dataset = cfg['dataset']
+            reuse=cfg.get('collection_optimization',{})
+            reused=False
+            if reuse.get('reuse_dataset'):
+                from record_mining import load_reuse_dataset
+                train_rows,val_rows,quality=load_reuse_dataset(reuse['reuse_dataset'],reuse.get('reuse_manifest_sha256'),cfg)
+                train_gate,val_gate=quality['train'],quality['validation'];reused=True
+                dump(out/'data-quality.json',quality)
+                dump(out/'correction-train.json',train_rows);dump(out/'correction-validation.json',val_rows)
+                print('GROUNDED_DATA_GATE',json.dumps({**quality,'reused':True}),flush=True)
             # Validation is a separate entire game seed, never a random row split.
-            for round_index, base_seed in enumerate(cfg['train_seeds'][:dataset['max_seed_rounds']]):
+            for round_index, base_seed in enumerate([] if reused else cfg['train_seeds'][:dataset['max_seed_rounds']]):
                 split = 'validation' if round_index % 4 == 3 else 'train'
                 for gi, (name, game) in enumerate(games.items()):
                     if stopped():

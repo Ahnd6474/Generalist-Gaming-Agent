@@ -27,7 +27,7 @@ def prepare(out):
     sources = ast.literal_eval(ast.parse(''.join(cells[3]['source'])).body[0].value)
     for name in [*CONTROLLERS, 'frozen_policy.py', 'context_budget_evaluation.py', 'context_experiment.py',
                  'branch_credit.py', 'branch_rollout.py', 'branch_experiment.py',
-                 'branch_timing.py', 'grounded_candidates.py', 'grounded_teacher.py',
+                 'branch_timing.py', 'training_clock.py', 'policy_continuation.py', 'grounded_candidates.py', 'grounded_teacher.py',
                  'failure_sampling.py']:
         sources[name] = (ROOT/'kaggle'/name).read_text(encoding='utf-8')
     cells[3]['source'] = ('SOURCES = '+repr(sources)+

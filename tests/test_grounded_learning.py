@@ -13,6 +13,23 @@ from correction_data import teacher_winner, data_gate, deduplicate
 
 
 class GroundedLearningTests(unittest.TestCase):
+    def test_one_documented_menu_key_is_not_padded_with_hold_variants(self):
+        from unittest.mock import patch
+        from structured_actions import operation_schema
+        cards={'press_key':{'parameters':{'type':'object','properties':{'key':{'enum':['Enter']},
+            'hold_ms':{'type':'integer','minimum':1,'maximum':500}},'required':['key','hold_ms'],
+            'additionalProperties':False}}}
+        state={'frame':0,'game':{'width':100,'height':100,'controls':'Press Enter to start.'}}
+        evidence={'state':state,'info':state['game'],'frame':0,'objects':[],
+            'labels':[{'text':'Start','center':[50,50],'box':[40,40,60,60]}],
+            'rectangles':[],'image_sha256':'public'}
+        req={'response_schema':operation_schema(cards,['skill'],'main'),'metadata':{'agent_role':'main'}}
+        with patch('grounded_candidates.public_evidence',return_value=evidence):
+            proposals,_=proposal_pool(req)
+        enter=[p for p in proposals if p['value'].get('name')=='press_key']
+        self.assertEqual(len(enter),1)
+        self.assertEqual(enter[0]['category'],'start')
+
     def test_clicks_follow_current_objects(self):
         proposals,_=proposal_pool(request())
         clicks=[p['value']['args'] for p in proposals if p['value'].get('name')=='click']

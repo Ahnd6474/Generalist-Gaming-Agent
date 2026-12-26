@@ -108,6 +108,8 @@ class CaptureBackend:
         self.env, self.cfg = env, cfg or {}
 
     def before_call(self):
+        if time.time()>self.cfg.get('collection_deadline_unix',float('inf')):
+            raise InterruptedError('collection wall-time cap before next call')
         if self.env is None:
             return None
         from branch_timing import RolloutBoundary
@@ -216,6 +218,7 @@ def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
     backend = CaptureBackend(policy, cfg=cfg)
     agent = make_training_agent(backend, cfg, ocr)
     steps = []
+    public_actions=[];image_blobs={}
     started = time.monotonic()
     with env_for(game, seed, cfg) as env:
         result = env.reset()
@@ -223,6 +226,8 @@ def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
             backend.env = env
         initial = fingerprint(result)
         while not (result.terminated or result.truncated):
+            if time.time()>cfg.get('collection_deadline_unix',float('inf')):
+                raise InterruptedError('collection wall-time cap before next factual step')
             backend.calls.clear()
             backend.step_index = len(steps)
             before = fingerprint(result)
@@ -236,8 +241,23 @@ def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
                 steps.append({'before': before, 'action': None, 'after': fingerprint(result),
                               'trace': copy.deepcopy(agent.last_trace), 'unexecuted': True})
                 break
+            saved=None
+            if cfg.get('collection_optimization',{}).get('save_controller_observations') and not backend.calls and action.tool!='skip':
+                # Keep the actual public image at an automatic physical input.
+                # No hypothetical model request or actor probability is invented.
+                import base64
+                obs=result.observation;key=hashlib.sha256(obs.image).hexdigest()
+                image_blobs.setdefault(key,base64.b64encode(obs.image).decode())
+                saved={'step':len(steps),'image_sha256':key,'frame':obs.frame,'elapsed_s':obs.elapsed_s,
+                    'info':copy.deepcopy(obs.info),'held':copy.deepcopy(obs.held),
+                    'last_action':copy.deepcopy(obs.last_action),'program':copy.deepcopy(obs.program),
+                    'program_left_s':obs.program_left_s,'reading_before':copy.deepcopy(result.info['reading']),
+                    'action':{'tool':action.tool,'params':copy.deepcopy(action.params)},
+                    'source':'public controller observation','ppo_eligible':False,'model_request_recorded':False}
             normalize_training_timing(agent)
             result = env.step(action)
+            if saved:
+                saved['reading_after']=copy.deepcopy(result.info['reading']);public_actions.append(saved)
             steps.append({'before': before, 'action': {'tool': action.tool, 'params': action.params},
                           'after': fingerprint(result), 'trace': copy.deepcopy(agent.last_trace)})
     return {'game': game.spec.id, 'seed': seed, 'sampling_seed': sampling_seed,
@@ -246,7 +266,9 @@ def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
             'calls': backend.records, 'final_reading': result.info['reading'],
             'outcome': task_value(result.info['reading'], game.spec.scoring, cfg, game.spec.id),
             'wall_s': time.monotonic()-started, 'native_timeline': getattr(env, 'readings', []),
-            'timing': {'call_frames': cfg['branch'].get('call_frames', 0)}}
+            'timing': {'call_frames': cfg['branch'].get('call_frames', 0),
+                       'training_clock_rate': __import__('training_clock').rate_for(cfg,game.spec.id)},
+            'controller_observations':public_actions,'public_image_blobs':image_blobs}
 
 
 def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continuation=None):
@@ -281,6 +303,8 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
             horizon = max_steps
         actions = []
         for step in range(horizon):
+            if time.time()>cfg.get('collection_deadline_unix',float('inf')):
+                raise InterruptedError('collection wall-time cap before next fork step')
             if result.terminated or result.truncated or (timed and env.at_limit()):
                 break
             if step <= target_step:
@@ -311,6 +335,7 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
             from branch_timing import native_return
             reward = native_return(env.readings, start_frame, start_value, game, cfg)
     return {'task_return': reward,
+            'training_clock_rate': __import__('training_clock').rate_for(cfg,game.spec.id),
             'cost': min(cfg['branch']['cost_cap'], backend.suffix_calls*cfg['rollout']['call_cost']),
             'valid': True, 'replay_verified': True, 'final_reading': result.info['reading'],
             'end_frame': result.observation.frame, 'suffix_calls': backend.suffix_calls,
@@ -331,7 +356,7 @@ def select_nodes(factual, count, min_remaining_steps=0):
     return [eligible[j] for j in indices]
 
 
-def collect_nodes(policy, game, factual, cfg, ocr, on_node=None):
+def collect_nodes(policy, game, factual, cfg, ocr, on_node=None, on_records=None):
     from structured_actions import validate_target
     ppo, corrections, reports = [], [], []
     if cfg['branch'].get('failure_sampling'):
@@ -413,4 +438,6 @@ def collect_nodes(policy, game, factual, cfg, ocr, on_node=None):
         reports.append(report)
         if on_node:
             on_node(report)
+        if on_records:
+            on_records(list(ppo))
     return ppo, corrections, reports

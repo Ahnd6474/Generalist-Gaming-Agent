@@ -9,8 +9,14 @@ class RolloutBoundary(BaseException):
 def timed_env(game, seed, cfg):
     from training.env import BrowserEnv, TrainingBrowser, RewardTracker
     import asyncio
+    from training_clock import rate_for, training_script_scope
+    clock_rate = rate_for(cfg, game.spec.id)
 
     class ReplayBrowser(TrainingBrowser):
+        async def _launch(self):
+            with training_script_scope(clock_rate > 1):
+                return await super()._launch()
+
         async def _load(self):
             # Game audio noise generation consumes Math.random using the native
             # (wall-time) AudioContext clock. In paused branch collection this
@@ -20,6 +26,10 @@ def timed_env(game, seed, cfg):
             await self.page.add_init_script("""globalThis.AudioContext = undefined;
                 globalThis.webkitAudioContext = undefined;""")
             await super()._load()
+            # Keep initial asset/readiness frames identical to the old runtime.
+            # Still paint every virtual frame; only remove the 20Hz wall cap.
+            if clock_rate > 1:
+                await self.page.evaluate('(rate) => { globalThis.__ggaTrainingRate = rate; }', clock_rate)
 
     class TimedEnv(BrowserEnv):
         def __init__(self):

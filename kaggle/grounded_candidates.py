@@ -13,6 +13,7 @@ import io
 import math
 import random
 import re
+import unicodedata
 from types import SimpleNamespace
 
 
@@ -108,11 +109,16 @@ def proposal_pool(request, *, seed=0, ocr=None):
     visible = [o for o in evidence['objects'] if o.get('selectable', True)
                and o.get('state') not in {'matched', 'revealed', 'open'}]
     live_targets = [o for o in visible if o.get('kind') in {'target', 'card', 'ball', 'controlled_paddle'}]
-    start_labels = [t for t in evidence['labels'] if re.match(r'^(start|play|begin|continue|new game)\b', t['text'], re.I)]
-    if start_labels and not live_targets:
-        hint = start_hint(controls) or {}
-        if hint.get('candidate'):
-            add(hint['candidate'], 'visible start label and its documented start key', 'start', 100)
+    start_labels = [t for t in evidence['labels'] if re.match(
+        r'^(start|play|begin|continue|new game|power up|launch|resume)\b',
+        unicodedata.normalize('NFKC', t['text']).strip(), re.I) or (
+            re.search(r'\bclick\s+play\b', controls, re.I) and
+            re.fullmatch(r'pla[y9g]', unicodedata.normalize('NFKC', t['text']).strip(), re.I))]
+    hint = start_hint(controls) or {}
+    if hint.get('candidate'):
+        add(hint['candidate'], 'documented start key; heuristic moving objects do not exclude menus', 'start',
+            100 if start_labels else (35 if live_targets else 70))
+    if start_labels:
         for label in start_labels[:4]:
             point = label['center']
             containing = [r for r in evidence['rectangles'] if r['box'][0] <= point[0] <= r['box'][2]
@@ -125,7 +131,7 @@ def proposal_pool(request, *, seed=0, ocr=None):
     rng.shuffle(visible)  # Opaque object ordering never determines preference.
     for obj in visible:
         kind = obj.get('kind')
-        if kind not in {'card', 'target'} or not re.search(r'\b(click|tap|mouse|flip)\b', controls, re.I):
+        if kind not in {'card', 'target', 'mirror', 'cell', 'tile', 'button'} or not re.search(r'\b(click|tap|mouse|flip|toggle)\b', controls, re.I):
             continue
         x0, y0, x1, y1 = obj['box']
         add(tool('click', x=round((x0+x1)/2), y=round((y0+y1)/2), button='left'),
@@ -134,7 +140,30 @@ def proposal_pool(request, *, seed=0, ocr=None):
             add(tool('object_action', object_id=obj['id'], mode='click'),
                 'current supplied selectable object ID', 'object', 78)
     keys = keys_for(controls)
+    # Continuous fire uses the observed pointer or current visible target,
+    # never guessed uniform coordinates. Movement is explicitly documented.
+    if re.search(r'\b(hold|holding)\b.*\b(left|mouse|button)\b.*\b(fire|shoot)\b', controls, re.I):
+        points = [(o['box'][0]+o['box'][2], o['box'][1]+o['box'][3]) for o in visible
+                  if o.get('kind') in {'target', 'enemy', 'asteroid', 'hostile'}]
+        points = [(x/2, y/2) for x,y in points[:2]]
+        pointer = state.get('held', {}).get('pointer')
+        if isinstance(pointer, (list,tuple)) and len(pointer)==2:
+            if all(type(v) in (int,float) and math.isfinite(v) for v in pointer):
+                if 0<=pointer[0]<info.get('width',0) and 0<=pointer[1]<info.get('height',0):
+                    points.append(tuple(pointer))
+        movement = [k for k in keys if k.startswith('Arrow') or k in {'w','a','s','d','W','A','S','D'}]
+        for x,y in points[:3]:
+            for held_keys in [[], *[[k] for k in movement[:2]]]:
+                add(tool('hold_pointer', x=round(x), y=round(y), button='left', keys=held_keys, duration_ms=1000),
+                    'documented continuous fire at current public target/pointer with optional movement', 'input', 75)
     for key in keys:
+        if any(
+            p['category']=='start' and p['value'].get('name')=='press_key'
+            and p['value'].get('args',{}).get('key')==key for p in proposals
+        ):
+            # Different short holds of the same menu key are not useful extra
+            # alternatives to a literal-label start action already proposed.
+            continue
         if key in {'Enter', 'Space', 'Escape'} and (not start_labels or live_targets):
             if not (key == 'Space' and re.search(r'\b(fire|shoot)\b', controls, re.I)):
                 continue
