@@ -1,0 +1,403 @@
+{
+  "schema": "gga-game-taxonomy-v1",
+  "scope": "Project-authored primary genre plus secondary skill tags; not official Kaggle genre labels. Every source game has exactly one primary genre.",
+  "genres": {
+    "puzzle_spatial": {
+      "ko": "논리·공간 퍼즐",
+      "skills": [
+        "계획",
+        "격자·배치 추론"
+      ],
+      "arcade_ids": [
+        5,
+        8,
+        9,
+        25,
+        31,
+        32,
+        33,
+        38,
+        63,
+        64,
+        65,
+        66,
+        79,
+        80,
+        88,
+        90,
+        95,
+        97
+      ]
+    },
+    "shooter_aim": {
+      "ko": "슈팅·조준",
+      "skills": [
+        "조준",
+        "사격 유지",
+        "추적"
+      ],
+      "arcade_ids": [
+        12,
+        13,
+        16,
+        45,
+        55,
+        93,
+        94,
+        98
+      ]
+    },
+    "paddle_ball": {
+      "ko": "공·패들 아케이드",
+      "skills": [
+        "궤적 예측",
+        "연속 위치 제어"
+      ],
+      "arcade_ids": [
+        3,
+        4,
+        39,
+        72
+      ]
+    },
+    "movement_survival": {
+      "ko": "이동·회피·생존",
+      "skills": [
+        "장애물 회피",
+        "타이밍",
+        "경로 선택"
+      ],
+      "arcade_ids": [
+        1,
+        2,
+        14,
+        15,
+        18,
+        26,
+        40,
+        41,
+        42,
+        53,
+        54,
+        67,
+        81,
+        82,
+        89,
+        91,
+        100
+      ]
+    },
+    "physics_flight": {
+      "ko": "물리·비행·정밀 타이밍",
+      "skills": [
+        "관성 제어",
+        "타이밍",
+        "균형"
+      ],
+      "arcade_ids": [
+        17,
+        19,
+        99
+      ]
+    },
+    "adventure_exploration": {
+      "ko": "탐험·던전·자원 회수",
+      "skills": [
+        "탐색",
+        "생존 자원 관리",
+        "귀환"
+      ],
+      "arcade_ids": [
+        92
+      ]
+    },
+    "strategy_management": {
+      "ko": "전략·건설·자원 관리",
+      "skills": [
+        "건설·구매",
+        "장기 자원 배분"
+      ],
+      "arcade_ids": [
+        56,
+        71,
+        75,
+        77
+      ]
+    },
+    "board_adversarial": {
+      "ko": "대전 보드게임",
+      "skills": [
+        "상대 수 예측",
+        "턴 관리"
+      ],
+      "arcade_ids": [
+        10,
+        21,
+        28,
+        34,
+        35,
+        36,
+        37
+      ]
+    },
+    "memory_rhythm": {
+      "ko": "기억·리듬·반응",
+      "skills": [
+        "기억",
+        "반응 타이밍",
+        "시퀀스 재현"
+      ],
+      "arcade_ids": [
+        6,
+        7,
+        11,
+        20,
+        24,
+        57,
+        58,
+        59,
+        84,
+        96
+      ]
+    },
+    "racing": {
+      "ko": "레이싱·주행",
+      "skills": [
+        "코스 추종",
+        "조향",
+        "차선 선택"
+      ],
+      "arcade_ids": [
+        43,
+        52
+      ]
+    },
+    "language_math_quiz": {
+      "ko": "언어·계산·퀴즈",
+      "skills": [
+        "문자 판독",
+        "계산",
+        "지식",
+        "입력"
+      ],
+      "arcade_ids": [
+        22,
+        23,
+        27,
+        29,
+        60,
+        61,
+        62,
+        78,
+        83
+      ]
+    },
+    "sports": {
+      "ko": "스포츠",
+      "skills": [
+        "힘·각도 조절",
+        "타이밍",
+        "궤적 계획"
+      ],
+      "arcade_ids": [
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        73,
+        74
+      ]
+    },
+    "cards_chance": {
+      "ko": "카드·확률·위험 선택",
+      "skills": [
+        "확률적 선택",
+        "위험 관리"
+      ],
+      "arcade_ids": [
+        30,
+        85,
+        86,
+        87
+      ]
+    },
+    "sandbox_creation": {
+      "ko": "창작·샌드박스",
+      "skills": [
+        "드래그·그리기",
+        "공간 조작",
+        "목표 정의"
+      ],
+      "arcade_ids": [
+        68,
+        69,
+        70,
+        76
+      ]
+    },
+    "platformer_2d": {
+      "ko": "횡스크롤 플랫폼·액션",
+      "skills": [
+        "이동·점프",
+        "적 회피",
+        "수집"
+      ],
+      "arcade_ids": []
+    }
+  },
+  "non_arcade_games": {
+    "asteroid_capitalist": {
+      "genre": "shooter_aim",
+      "title": "Asteroid Capitalist",
+      "engine_family": "phaser",
+      "style": "2D 우주 슈팅·텍스처/스프라이트",
+      "engine_evidence": "Action/asteroid-capitalist/web_build/dist/app.js"
+    },
+    "blarglike": {
+      "genre": "adventure_exploration",
+      "title": "Blarglike",
+      "engine_family": "gamemaker_html5",
+      "style": "픽셀아트 격자 던전·턴제",
+      "engine_evidence": "Adventure/blarglike/web_build/html5game/Blarglike.js"
+    },
+    "cavebots": {
+      "genre": "strategy_management",
+      "title": "Cavebots",
+      "engine_family": "ebitengine_go_wasm",
+      "style": "2D 타일 지형·기지 건설",
+      "engine_evidence": "games.json viewport comment and training/wasm.py"
+    },
+    "off_line": {
+      "genre": "racing",
+      "title": "Off Line",
+      "engine_family": "custom_js_canvas",
+      "style": "추상 선·도형의 주행 화면",
+      "engine_evidence": "Racing/off-line/web_build/src/js/script.js"
+    },
+    "external_2048_v2": {
+      "genre": "puzzle_spatial",
+      "title": "2048 (Cirulli 구현)",
+      "engine_family": "cirulli_dom_js",
+      "style": "숫자 타일·DOM/CSS UI",
+      "concept": "2048"
+    },
+    "diverse_jg_tetris_v2": {
+      "genre": "puzzle_spatial",
+      "title": "Tetris (Jake Gordon 구현)",
+      "engine_family": "jg_custom_canvas_js",
+      "style": "별도 질감 배경·Canvas 블록 UI",
+      "concept": "tetris"
+    },
+    "independent_pixel_hop_v1": {
+      "genre": "platformer_2d",
+      "title": "Pixel Hop Twins",
+      "engine_family": "pixel_hop_custom_esmodule_canvas",
+      "style": "독립 픽셀아트·타일맵·횡스크롤",
+      "engine_evidence": "stm1978/retro-platformer pinned source main.js and game.js"
+    },
+    "independent_hextris_v1": {
+      "genre": "puzzle_spatial",
+      "title": "Hextris",
+      "engine_family": "hextris_custom_canvas_jquery",
+      "style": "육각형 색상 블록·미니멀 벡터 화면",
+      "engine_evidence": "Hextris/hextris pinned source js/Hex.js and js/main.js"
+    }
+  },
+  "concept_overrides": {
+    "5": "tetris",
+    "9": "2048"
+  },
+  "success_collection_targets": {
+    "diverse_flappy_bird_v1": {
+      "criterion": "새 시드에서 실제 통과 파이프 5개 이상",
+      "scope": "무한 게임의 검증된 양성 구간",
+      "reject": [
+        "메뉴 시작만 성공",
+        "시간 경과만 증가",
+        "충돌 후 반복 입력"
+      ]
+    },
+    "diverse_snake_v2": {
+      "criterion": "실제 사과 4개 이상 획득",
+      "scope": "무한 게임의 검증된 양성 구간",
+      "reject": [
+        "빈 방향 전환만 반복",
+        "메뉴 재시작으로 점수 합산"
+      ]
+    },
+    "diverse_tetris_v1": {
+      "criterion": "실제 가로줄 2줄 이상 제거",
+      "scope": "라인 제거 성공",
+      "reject": [
+        "soft/hard drop 점수만 증가"
+      ]
+    },
+    "diverse_jg_tetris_v2": {
+      "criterion": "독립 구현에서 실제 가로줄 2줄 이상 제거",
+      "scope": "라인 제거 성공",
+      "reject": [
+        "다른 Tetris의 좌표·시연을 그대로 복사",
+        "drop 점수만 증가"
+      ]
+    },
+    "diverse_whack_a_mole_v1": {
+      "criterion": "실제 mole hit 8회 이상; 폭탄·빈 구멍 입력은 양성에서 제외",
+      "scope": "검증된 타격 구간",
+      "reject": [
+        "좌표 무작위 클릭",
+        "실행 ack만으로 타격 판정"
+      ]
+    },
+    "diverse_lunar_lander_v1": {
+      "criterion": "native safe landing 1회 이상",
+      "scope": "실제 안전 착륙",
+      "reject": [
+        "체공 시간만 증가",
+        "충돌/추락을 착륙으로 표기"
+      ]
+    },
+    "diverse_piano_tiles_v1": {
+      "criterion": "올바른 타일 10개 이상 연속 처리",
+      "scope": "리듬·타일 양성 구간",
+      "reject": [
+        "시작 클릭만 성공",
+        "빈 레인 클릭",
+        "held mouse를 연속 탭으로 간주"
+      ]
+    },
+    "diverse_connect_four_v1": {
+      "criterion": "실제 승리 또는 별도 판독으로 증명한 무승부; 단순 착수와 구분",
+      "scope": "보드게임 종료 결과",
+      "reject": [
+        "legal move만으로 승리 표기",
+        "패배 궤적을 성공으로 표기"
+      ]
+    },
+    "diverse_sliding_puzzle_v1": {
+      "criterion": "현재 퍼즐을 reset/hint 없이 실제 해결",
+      "scope": "퍼즐 완주",
+      "reject": [
+        "타일 움직임만으로 해결 표기",
+        "정답 생성에 hidden board 직접 사용"
+      ]
+    },
+    "diverse_catch_falling_v1": {
+      "criterion": "실제 fruit points 80 이상과 종료 시 생명 2 이상",
+      "scope": "포획·회피 양성 구간",
+      "reject": [
+        "자율 낙하/시간만을 행동 성과로 간주",
+        "위험물 연속 접촉"
+      ]
+    }
+  },
+  "counting_rules": [
+    "집계 단위는 게임 실행 구현(build)이며 동일 개념의 서로 다른 Tetris/2048 구현은 별도 표시한다.",
+    "원본 아카이브의 HTML 존재는 실행·판독·성공 시연 검증을 뜻하지 않는다.",
+    "등록 환경 중 Cavebots는 평가 전용이며 시연 없는 10개 학습 게임과 구분한다.",
+    "SFT 행은 도구 조회·하위 에이전트 호출/복귀를 포함하므로 독립 플레이 판수나 성공 횟수가 아니다.",
+    "tiny_runner 테스트 fixture, 중복 복사본·구버전, 제외된 Racer는 본 집계에서 제외한다."
+  ]
+}

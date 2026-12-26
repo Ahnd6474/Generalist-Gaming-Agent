@@ -1,0 +1,36 @@
+{
+  "schema": "gga-diversity-sources-v1",
+  "sources": [
+    {
+      "repo": "jakesgordon/javascript-tetris",
+      "commit": "e5c0c42f7dac0f3514a55eff656c6e22e95d68ed",
+      "files_sha256": {
+        "LICENSE": "31744bd674567634d06949f7bbc581ef148583106751dfbafa362b1a3cea116b",
+        "README.md": "f1ed7e3419a320d1500c737f3464f62db11d2df4ec33ed72c830c1b3c71f05af",
+        "index.html": "b18ad94ae7c0c3199d1b42507a20a7c30de35b2e5393c8a05b22bf2ee8e9b468",
+        "stats.js": "a58c25488ff7ac0a9868dffd0b521d4e4dbd0473ef1bccab641e10e74b44f701",
+        "texture.jpg": "d3b48e9dc8b9cc92433c4425b96a71bdcbcd7811c6fed67d96865b591b648522"
+      },
+      "total_bytes": 68604,
+      "excluded": [
+        "music directory; audio files were not downloaded"
+      ],
+      "upstream_modified": false,
+      "game_id": "diverse_jg_tetris_v2",
+      "entry": "index.html",
+      "license": "MIT",
+      "ability": "spatial-packing-independent-engine",
+      "description": "Clear rows by fitting falling tetrominoes. A separate canvas implementation with a different visual layout.",
+      "controls": "Space starts. ArrowLeft and ArrowRight move, ArrowUp rotates, ArrowDown soft-drops. Release between taps; Escape abandons the round. There is no hard-drop action.",
+      "reference": 6,
+      "reader": "return typeof rows==='undefined'?{state:'loading',value:0}:{state:playing?'playing':(globalThis.__ggaJgStarted?'terminal':'menu'),value:rows||0,details:{rows:rows||0,score:score||0}};"
+    }
+  ],
+  "excluded_sources": [
+    {
+      "repo": "jakesgordon/javascript-racer",
+      "commit": "3e8a060b5900755db27f899612a74a77427c853e",
+      "reason": "README identifies placeholder graphics borrowed from OutRun; not registered or included in the training bundle. Audio was not downloaded."
+    }
+  ]
+}

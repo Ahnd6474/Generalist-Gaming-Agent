@@ -1,0 +1,140 @@
+{
+  "schema": "gga-diversity-curriculum-v1",
+  "source": "NnopponS/100-games",
+  "commit": "96857ba2d7d3fde6a3cc51e5e34ec808bb920165",
+  "archive_sha256": "7c32a2a5cdf6b958a417d5d286cbf3ad18832ea53f1f210e527c10ad015e1dd4",
+  "limitations": "One additional batch from the existing arcade source; distinct mechanics do not establish independent engine or visual-style diversity. Cavebots remains held out.",
+  "games": [
+    {
+      "slug": "01-flappy-bird",
+      "ability": "timing-flight",
+      "description": "Fly through pipe gaps without touching pipes or the ground.",
+      "controls": "Tap Space, ArrowUp or W to start and flap. Release between taps. Wait for the game-over screen before restarting.",
+      "state": "state===STATE_MENU?'menu':(state===STATE_OVER?'terminal':'playing')",
+      "value": "score||0",
+      "details": "{phase:state}",
+      "reference": 12
+    },
+    {
+      "slug": "02-snake",
+      "ability": "navigation-growth",
+      "description": "Steer the snake to visible apples while avoiding walls and its own tail.",
+      "controls": "Space or Enter starts. Arrow keys or WASD change direction. Reversing into the tail is forbidden. Use the displayed mode's wall rules.",
+      "state": "running?'playing':(restartBtn.textContent==='RETRY'?'terminal':'menu')",
+      "value": "eaten||0",
+      "details": "{running,score}",
+      "reference": 10,
+      "version": 2
+    },
+    {
+      "slug": "05-tetris",
+      "ability": "spatial-packing",
+      "description": "Fit falling tetrominoes into complete rows. Cleared rows, rather than drop points, measure progress.",
+      "controls": "Left/Right move, Up rotates, Down soft-drops, Space hard-drops. C holds a piece when advertised. The game starts automatically. Restart is on screen.",
+      "state": "gameOver?'terminal':'playing'",
+      "value": "lines||0",
+      "details": "{score,lines,level}",
+      "reference": 6
+    },
+    {
+      "slug": "07-whack-a-mole",
+      "ability": "reactive-pointing",
+      "description": "Click visible moles before they hide. Avoid bombs; helmet moles require two taps.",
+      "controls": "Space or Enter starts. Click currently visible moles. Empty holes and bombs are mistakes. Release the mouse between hits.",
+      "state": "playing?'playing':(timeLeft<=0?'terminal':'menu')",
+      "value": "hits||0",
+      "details": "{hits,misses,score,timeLeft}",
+      "reference": 16
+    },
+    {
+      "slug": "10-tic-tac-toe-ai",
+      "ability": "adversarial-planning",
+      "description": "Play X against the computer. Complete three in a row or force a draw. Do not click occupied squares.",
+      "controls": "Click an empty square when it is your turn. Wait for the computer's move. New Game restarts the round; difficulty buttons change the opponent.",
+      "state": "over?'terminal':'playing'",
+      "value": "over?(winner(state)?.who==='X'?2:(state.every(Boolean)&&!winner(state)?1:0)):0",
+      "details": "{over,aiThinking,result:over?(winner(state)?.who||'draw'):null}",
+      "reference": 2
+    },
+    {
+      "slug": "17-lunar-lander",
+      "ability": "inertial-control",
+      "description": "Land gently on a landing pad. Manage thrust, angle and fuel; crashing is not progress.",
+      "controls": "Space or Enter starts. Hold Up/W for thrust, Left/Right or A/D to rotate, and release to coast. Space or R starts another attempt after landing or crashing.",
+      "state": "state==='title'?'menu':(state==='crashed'||state==='landed'?'terminal':'playing')",
+      "value": "landings||0",
+      "details": "{phase:state,score,landings}",
+      "reference": 2
+    },
+    {
+      "slug": "20-piano-tiles",
+      "ability": "rhythm-pointing",
+      "description": "Click descending dark tiles in sequence before they leave the board. Avoid empty lanes and marked rests.",
+      "controls": "Click the visible Start control to begin. Click the next descending tile, or use the on-screen documented lane keys. A held mouse button is not repeated taps.",
+      "state": "state==='ready'?'menu':(state==='over'?'terminal':'playing')",
+      "value": "score||0",
+      "details": "{phase:state,score,combo}",
+      "reference": 25
+    },
+    {
+      "slug": "21-connect-four",
+      "ability": "adversarial-planning",
+      "description": "Drop discs into columns and connect four before the computer does.",
+      "controls": "Click a non-full column to drop a disc when it is your turn. Left/Right selects a column; Enter, Space or Down drops. New Game resets the board.",
+      "state": "gameOver?'terminal':'playing'",
+      "value": "gameOver&&!!winCells(grid,HUMAN)?1:0",
+      "details": "{gameOver,aiThinking,won:gameOver&&!!winCells(grid,HUMAN)}",
+      "reference": 1
+    },
+    {
+      "slug": "31-sliding-puzzle",
+      "ability": "permutation-planning",
+      "description": "Slide numbered tiles into the empty neighboring space to restore numerical order. Only adjacent single-tile moves are legal.",
+      "controls": "Click a numbered tile adjacent to the empty square. Read the displayed board size. Do not use hints or Shuffle during a solution.",
+      "state": "solved?'terminal':'playing'",
+      "value": "solved?1:0",
+      "details": "{solved,moves}",
+      "reference": 1
+    },
+    {
+      "slug": "32-lights-out",
+      "ability": "binary-planning",
+      "description": "Switch every light off. Read the displayed rule: X-Switch toggles diagonal neighbors, while classic mode toggles orthogonal neighbors.",
+      "controls": "Click a cell to toggle it and its rule-defined neighbors. Solve the current board without using Restart or changing mode.",
+      "state": "gameOver?'terminal':'playing'",
+      "value": "gameOver?1:0",
+      "details": "{gameOver,moves}",
+      "reference": 1
+    },
+    {
+      "slug": "40-catch-falling",
+      "ability": "tracking-avoidance",
+      "description": "Move the basket to catch fruit and avoid falling hazards. Preserve lives.",
+      "controls": "Space or Enter starts. Move the mouse over the court or hold Left/Right or A/D to position the basket. Release keys to stop.",
+      "state": "state==='menu'?'menu':(state==='over'?'terminal':'playing')",
+      "value": "score||0",
+      "details": "{phase:state,lives,score}",
+      "reference": 180
+    },
+    {
+      "slug": "56-cookie-clicker",
+      "ability": "incremental-resources",
+      "description": "Bake cookies by clicking the large cookie. Buy producers and upgrades to increase production; spending is not itself new production.",
+      "controls": "Click the large cookie to bake. Read prices and production before buying an affordable producer or upgrade. The game starts automatically.",
+      "state": "'playing'",
+      "value": "state.totalBaked||0",
+      "details": "{cookies:state.cookies,totalBaked:state.totalBaked}",
+      "reference": 100
+    },
+    {
+      "slug": "60-math-sprint",
+      "ability": "symbolic-reasoning",
+      "description": "Choose the correct answer to each visible arithmetic equation before the timer expires. Follow order of operations.",
+      "controls": "Enter or Space starts. Click an answer or press its corresponding key 1 through 4. Wait for the next equation after an answer. Wrong answers cost time.",
+      "state": "!overlay.classList.contains('hidden')?(answered>0?'terminal':'menu'):'playing'",
+      "value": "correct||0",
+      "details": "{correct:correct||0,answered:answered||0,score:score||0}",
+      "reference": 16
+    }
+  ]
+}

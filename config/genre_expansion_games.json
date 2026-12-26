@@ -1,0 +1,57 @@
+{
+  "schema": "gga-diversity-curriculum-v1",
+  "source": "NnopponS/100-games",
+  "commit": "96857ba2d7d3fde6a3cc51e5e34ec808bb920165",
+  "archive_sha256": "7c32a2a5cdf6b958a417d5d286cbf3ad18832ea53f1f210e527c10ad015e1dd4",
+  "limitations": "Additional genre assets from the same pinned collection; independent styles are registered separately.",
+  "games": [
+    {
+      "slug": "30-blackjack",
+      "ability": "cards-probability",
+      "description": "Win a simulated Blackjack hand without busting. Only completed winning hands count, not betting or chip balance.",
+      "controls": "Click Deal to start a hand. Click Hit for another card or Stand to finish. Read visible hand totals. Do not treat the dealer hidden card as visible information.",
+      "state": "state==='done'?'terminal':(state==='bet'?'menu':'playing')",
+      "reference": 21,
+      "version": 2,
+      "offline_only": true,
+      "value": "window.__arcadeMissionSource.read()",
+      "details": "{objective:window.__arcadeMissionSource.label}"
+    },
+    {
+      "slug": "49-mini-golf",
+      "ability": "sports-physics",
+      "description": "Sink the golf ball into each cup using a small number of strokes. Skipping a hole does not count.",
+      "controls": "Drag back from the visible ball and release to putt. Drag direction and length set aim and power. Wait for the ball to stop before another shot; use the visible next-hole button after sinking.",
+      "state": "state==='done'?'terminal':'playing'",
+      "reference": 8,
+      "version": 2,
+      "offline_only": true,
+      "value": "window.__arcadeMissionSource.read()",
+      "details": "{objective:window.__arcadeMissionSource.label}"
+    },
+    {
+      "slug": "50-bowling",
+      "ability": "sports-aiming",
+      "description": "Play ten frames of bowling. The final score includes strikes and spare bonuses.",
+      "controls": "Read the visible aiming and power instructions. Move to aim and click to release the ball; wait for each roll and the next setup. Do not reset during a game.",
+      "state": "gameOver?'terminal':'playing'",
+      "reference": 175,
+      "version": 2,
+      "offline_only": true,
+      "value": "window.__arcadeMissionSource.read()",
+      "details": "{objective:window.__arcadeMissionSource.label}"
+    },
+    {
+      "slug": "68-pixel-painter",
+      "ability": "creative-ui",
+      "description": "Paint a multicolor design using at least three distinct palette colors. Repainting with the same color does not increase the distinct-color task metric.",
+      "controls": "Click a visible palette swatch to select a color, then click or drag on canvas cells to paint. Preserve the existing drawing; do not use Clear to manufacture progress.",
+      "state": "'playing'",
+      "reference": 10,
+      "version": 2,
+      "offline_only": true,
+      "value": "window.__arcadeMissionSource.read()",
+      "details": "{objective:window.__arcadeMissionSource.label}"
+    }
+  ]
+}

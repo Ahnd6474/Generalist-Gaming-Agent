@@ -1,0 +1,114 @@
+{
+  "schema": "gga-diversity-candidate-review-v1",
+  "scope": "Two candidates integrated in isolated ui-expansion bundle; remaining candidates retain their review status. No neural training started.",
+  "candidates": [
+    {
+      "repo": "butadpj/platformer-game-PhaserJS",
+      "url": "https://github.com/butadpj/platformer-game-PhaserJS",
+      "commit": "b59624fedacc774789365e32074f3287a235c423",
+      "metadata_sha256": "2efe89e1b411144ebc3b42c89d1391dcfd3ed80602d14f97ccea6619d2c72eae",
+      "priority": 2,
+      "genre": "platformer_2d",
+      "engine": "phaser_3_54",
+      "visual_style": "bright_sprite_platformer",
+      "status": "registered_with_native_readers_and_verified_bounded_sft_successes",
+      "license_notes": "LICENSE.txt MIT and README graphics CC-BY-3.0; package.json ISC differs; retain asset attribution and record discrepancy",
+      "integration_gaps": [],
+      "local_review_root": "external_games/candidate-review-v1/platformer-game-PhaserJS",
+      "audio": "no audio assets fetched",
+      "game_id": "independent_phaser_platformer_v1",
+      "scope": "3 training / 2 validation successful bounded segments; full-game wins and neural-policy performance not verified",
+      "training_bundle": ".tools/ui-expansion-training-v1.zip"
+    },
+    {
+      "repo": "chr15m/roguelike-browser-boilerplate",
+      "url": "https://github.com/chr15m/roguelike-browser-boilerplate",
+      "commit": "424ac4588c1e86a45b490ad67541506ac166897a",
+      "metadata_sha256": "1bd0b6caac8de4d0950ad0618e7f87cc4706bca88e6db38dc8a9202e44e982d5",
+      "priority": 5,
+      "genre": "dungeon_grid",
+      "engine": "rot_js",
+      "visual_style": "tile_grid_nes_css_ui",
+      "status": "metadata_only_boilerplate",
+      "license_notes": "MIT source, ROT.js BSD, Kenney CC0, NES.css MIT, coin CC-BY-3.0; preserve component attribution",
+      "integration_gaps": [
+        "complete_playable_objective",
+        "offline_silent_build",
+        "score_reader",
+        "demonstrations"
+      ]
+    },
+    {
+      "repo": "mikenevermiss/midnight-grid",
+      "url": "https://github.com/mikenevermiss/midnight-grid",
+      "commit": "9987524d2010721aebf12118deeca1807b2069cc",
+      "metadata_sha256": "070697dce40ec4399d66b2d93bb8b4e3e6b224ec798bf9726a1b2dc550b4e4d8",
+      "priority": 4,
+      "genre": "open_world_driving_3d",
+      "engine": "not_runtime_verified",
+      "visual_style": "procedural_3d_city",
+      "status": "metadata_only_conditional",
+      "license_notes": "MIT metadata and LICENSE inspected",
+      "integration_gaps": [
+        "audio_free_source_preparation",
+        "offline_browser_check",
+        "task_and_score_definition",
+        "latency_budget",
+        "demonstrations"
+      ]
+    },
+    {
+      "repo": "spskelly/diegeist",
+      "url": "https://github.com/spskelly/diegeist",
+      "commit": "a35208aa526a60f2b495ce37c1ab4df209465904",
+      "metadata_sha256": "2157e864ea467689af1717f8334e73dbc2b9b270a44d0d0ab3312d76dfc6ec66",
+      "priority": 1,
+      "genre": "dungeon_rpg",
+      "engine": "vanilla_js_canvas",
+      "visual_style": "top_down_pixel_art",
+      "status": "registered_with_native_readers_and_verified_bounded_sft_successes",
+      "license_notes": "GPL-3.0; preserve license and fulfill source/modification obligations on redistribution",
+      "integration_gaps": [],
+      "local_review_root": "external_games/candidate-review-v1/diegeist",
+      "audio": "upstream audio.js not fetched; no-op local stub used",
+      "game_id": "independent_diegeist_v1",
+      "scope": "3 training / 2 validation successful bounded segments; full-game wins and neural-policy performance not verified",
+      "training_bundle": ".tools/ui-expansion-training-v1.zip"
+    },
+    {
+      "repo": "StarKnightt/redrock",
+      "url": "https://github.com/StarKnightt/redrock",
+      "commit": "028846ab4adf44358ce389f7f3a48738fc574f0b",
+      "metadata_sha256": "42daa4f163e16842252c39a7a737b8ea0618a514277e3162e6ac5dc0f1469714",
+      "priority": 3,
+      "genre": "racing_3d",
+      "engine": "three_js_r170",
+      "visual_style": "cel_shaded_3d",
+      "status": "metadata_only_conditional",
+      "license_notes": "README/package declare ISC; no standalone LICENSE found in inspected tree; verify full grant before packaging",
+      "integration_gaps": [
+        "license_clarification",
+        "offline_threejs_vendor",
+        "silent_build",
+        "browser_render_input_check",
+        "score_reader",
+        "demonstrations"
+      ]
+    },
+    {
+      "repo": "Tacdelgineer/ORBIT-07",
+      "url": "https://github.com/Tacdelgineer/ORBIT-07",
+      "commit": "74003df119227b5dc3297b81e9ab258e8ed8e0fe",
+      "metadata_sha256": "487ca02da213474722c0c43e121d765a2d1324a9953bd691a0200e8154ef5a8a",
+      "priority": null,
+      "genre": "spaceflight_3d",
+      "engine": "three_js",
+      "visual_style": "3d_space",
+      "status": "excluded_no_game_license",
+      "license_notes": "README explicitly says no project license selected; engine license does not cover game",
+      "integration_gaps": [
+        "author_game_license_grant"
+      ]
+    }
+  ]
+}
