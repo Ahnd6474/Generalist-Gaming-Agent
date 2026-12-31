@@ -34,6 +34,14 @@ RTX Pro6000, Internet OFF, 최대11시간이다. 학습 종료 뒤 평가할 시
 - 제출 영수증 `.tools/human-mixed-sft-v1/run-upload.json`
 - 최신 상태 `.tools/human-mixed-sft-v1/round-state.json`
 
-GPU 결과는 `/kaggle/working/gga-human-mixed-results/`에 저장한다. `sft-progress.json`, `comparison.json`, `analysis.md/html`, 고정 검증 CE와 `checkpoints/sft-final/`을 완료 후 로컬 `.tools/human-mixed-sft-v1/output/`으로 받는 모니터를 연결했다. 현재 학습 완료·개선 점수는 없다.
+GPU 결과는 `/kaggle/working/gga-human-mixed-results/`에 저장한다. `sft-progress.json`, `comparison.json`, `analysis.md/html`, 고정 검증 CE와 `checkpoints/sft-final/`은 로컬 `.tools/human-mixed-sft-v1/output/`에서 확인한다. 버전1은 정상 종료했고 SFT504단계·정책1614와 전후76판씩의 평가가 완료됐다. 유효 점수30게임 중6개 개선·6개 퇴행·18개 동일이며, 시작 성공은65/76→63/76이다. 전체 성능 개선으로 결론 내리지 않는다.
+
+### Pong 원본 관측 비교
+
+네 판의 전체 trace와 핵심 원본 관측92장을 내려받아 해시를 확인하고 화면·입력을 비교했다. 내 점수만 보면 `[1,0]→[0,0]`이지만 상대 점수까지 보면 첫 시드 `1:0→0:10`, 두 번째 `0:2→0:9`로 수비 퇴행이 크다. 첫 시드의 학습 후에는 추적 `move`가94→0개, `sequence`가0→34개로 바뀌고 패들이 아래 끝에 머무는 관측이 반복된다. 두 번째 시드도 중간에는 추적하다가 약92초부터 같은 좌표의 클릭·sequence 반복으로 이탈한다.
+
+native `sequence`는 마지막 키 상태를 다음 프로그램 또는 watchdog 해제까지 유지한다. 단일 단계의 `duration_ms`만으로 키 해제를 의미하지 않는다. 사람 Pong128행이 모두 단일 단계 sequence이고 keyup은 표집되지 않아, 관측 시간창과 실제 입력 의미의 불일치를 먼저 교정해야 한다. 인과적 기여도의 분리는 추가 대조 실험이 필요하다. 기존 원본·데이터·정책·하네스는 이번 분석에서 변경하지 않았다.
+
+수집기는 [review_pong_play.py](../scripts/review_pong_play.py)이며 `--overview`로 실점 주변·전체 시간대의 원본을 우선 수집한다. 요청 간격과429 cooldown을 적용하고 기존 다운로드를 재사용한다. 로컬 `.tools/human-mixed-sft-v1/pong-review/index.html`은 서버 없이 학습 전후 화면·실제 입력을 비교한다. 같은 폴더의 `analysis.md`, `trace-analysis.json`, `visual-review.json`에 근거를 남겼다. 화면은 저장 관측의 부분집합이며 연속 영상이 아니다.
 
 입력4,027개 모두 현재 응답 규약을 통과했고, 사람 자료의 native 검증 표식을 바꾼 항목은0개다. 관련28개 단위 테스트가 통과했다. GPU 학습·실제 성능 개선의 검증과는 구분한다.
