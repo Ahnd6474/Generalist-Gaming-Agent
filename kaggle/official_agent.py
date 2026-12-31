@@ -1,4 +1,4 @@
-"""Inference-only policy1110 adapter for the unmodified official GGA server."""
+"""Inference-only frozen adapter for the unmodified official GGA server."""
 from __future__ import annotations
 import base64
 import hashlib
@@ -75,13 +75,13 @@ def encode_request(processor,request):
         add_generation_prompt=True,enable_thinking=False)
 
 
-def make_policy(model_path,checkpoint):
+def make_policy(model_path,checkpoint,version=1110):
     from frozen_policy import FrozenPolicy
     from context_budget import encode_with_budget
     class InferencePolicy(FrozenPolicy):
         def encode(self,request):
             return encode_with_budget(request,lambda value:encode_request(self.processor,value),8192)
-    return InferencePolicy(model_path,checkpoint,version=1110)
+    return InferencePolicy(model_path,checkpoint,version=version)
 
 
 class Agent:
@@ -92,6 +92,7 @@ class Agent:
         self.policy=None;self.ocr_worker=None
         self.request_budget=RequestBudget(request_timeout_s)
         self.last_elapsed=None;self.game_index=-1;self.total_steps=0
+        max_tokens=192
         if backend is None:
             import torch
             if not torch.cuda.is_available():raise RuntimeError('official GPU inference requires CUDA')
@@ -104,7 +105,9 @@ class Agent:
                 path=(checkpoint/name).resolve()
                 if not path.is_relative_to(checkpoint.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
                     raise ValueError('checkpoint missing/corrupt: '+name)
-            self.policy=make_policy(os.environ['GGA_MODEL_DIR'],checkpoint)
+            self.policy=make_policy(os.environ['GGA_MODEL_DIR'],checkpoint,version=config['policy'])
+            max_tokens=int(config.get('max_tokens',192))
+            if not 1<=max_tokens<=512:raise ValueError('invalid official generation budget')
             from eval_inference import EvaluationPolicyView
             backend=EvaluationPolicyView(self.policy,1977000)
             from offline_ocr import OCRProcess
@@ -119,12 +122,12 @@ class Agent:
                     if len(self.ocr_cache)>256:self.ocr_cache.pop(next(iter(self.ocr_cache)))
                 return __import__('copy').deepcopy(self.ocr_cache[key])
             ocr=cached
-            print('OFFICIAL_MODEL_READY',json.dumps({'policy':1110,'device':device,'optimizer':False,
+            print('OFFICIAL_MODEL_READY',json.dumps({'policy':config['policy'],'device':device,'optimizer':False,
                 'adapter_sha256':config['checkpoint_files_sha256']['adapter/adapter_model.safetensors']}),flush=True)
         self.backend=backend
-        cls=install_classes(ocr=ocr,preserve_controllers=True)[0]
-        self.agent=cls(backend,LLMConfig(model='Qwen/Qwen3.5-4B',max_images=1,max_tokens=192,timeout_s=30),
-            DelegationConfig(max_calls=4,max_depth=3,max_tokens=192,max_time_s=30,max_frame_actions=8))
+        cls=install_classes(ocr=ocr,preserve_controllers=False)[0]
+        self.agent=cls(backend,LLMConfig(model='Qwen/Qwen3-VL-4B-Thinking',max_images=1,max_tokens=max_tokens,timeout_s=30),
+            DelegationConfig(max_calls=4,max_depth=3,max_tokens=max_tokens,max_time_s=30,max_frame_actions=8))
         self.agent.diagnostic_decision_id=None
 
     def clear_records(self):

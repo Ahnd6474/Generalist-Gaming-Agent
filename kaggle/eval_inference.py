@@ -14,6 +14,7 @@ class EvaluationPolicyView:
         self.parent=parent;self.torch=parent.torch;self.model=parent.model;self.processor=parent.processor
         self.temperature=parent.temperature;self.version=parent.version;self.next_id=0
         self.samples=[];self.calls=[];self.seed=seed;self.call_index=0
+        self.context_recovery_enabled=bool(getattr(parent,'context_recovery_enabled',False))
         if hasattr(parent,'_json_tokenizer_data'):self._json_tokenizer_data=parent._json_tokenizer_data
         self.model.eval()
 

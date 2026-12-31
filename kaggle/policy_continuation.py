@@ -16,12 +16,13 @@ class PolicyContinuation:
         self.records=[];self.step_index=0
         if getattr(self,'curriculum_enabled',False):
             from tool_curriculum import ToolCurriculum
-            self.curriculum=ToolCurriculum()
+            self.curriculum=ToolCurriculum(getattr(self,'curriculum_initial_phase','idle'))
 
-    def enable_curriculum(self):
+    def enable_curriculum(self,initial_phase='idle'):
         self.curriculum_enabled=True
+        self.curriculum_initial_phase=initial_phase
         from tool_curriculum import ToolCurriculum
-        self.curriculum=ToolCurriculum()
+        self.curriculum=ToolCurriculum(initial_phase)
 
     def observe_intervention(self,value):
         if getattr(self,'curriculum_enabled',False):self.curriculum.observe_choice(value)
@@ -40,6 +41,7 @@ class PolicyContinuation:
         if getattr(self,'curriculum_enabled',False):self.curriculum.observe_choice(target)
         self.records.append({'request':copy.deepcopy(request),'response':copy.deepcopy(response),
             'target':target,'sample_id':response['_sample_id'],'role':request['metadata']['agent_role'],
+            'inference_profile':copy.deepcopy(call.get('inference_profile',{})),
             'step':self.step_index,'evidence':{'source':'same frozen model public observation',
                 'policy_version':self.version,'sampling_seed':call.get('sampling_seed'),
                 'collector_scaffolding':getattr(self,'curriculum_enabled',False),

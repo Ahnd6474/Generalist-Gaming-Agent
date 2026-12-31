@@ -52,13 +52,13 @@ def retrieve_gate(api,out):
         path=out/'output'/name;path.parent.mkdir(exist_ok=True,parents=True);path.write_bytes(response.content)
     evidence=json.loads((out/'output/readiness.json').read_text())
     deployment=json.loads((out/'deployment.json').read_text())
-    if evidence['policy']!=1110 or evidence['official_protocol']!='1.3':raise ValueError('wrong ready policy/API')
+    if evidence['policy']!=deployment['policy'] or evidence['official_protocol']!='1.3':raise ValueError('wrong ready policy/API')
     if evidence['package_manifest_sha256']!=deployment['package_manifest_sha256']:raise ValueError('wrong inference package')
     if not 0<evidence['startup_seconds']<850:raise ValueError('startup budget failed')
     if {r['role'] for r in evidence['probe_responses']}!={'main','skill'}:raise ValueError('role readiness missing')
     parquet=(out/'output/submission.parquet').read_bytes()
     if not (parquet[:4]==b'PAR1' and parquet[-4:]==b'PAR1'):raise ValueError('invalid placeholder parquet')
-    prepared=json.loads((out/'deploy/official-policy1110.ipynb').read_text())
+    prepared=json.loads((out/'deploy'/deployment.get('notebook_name','official-policy1110.ipynb')).read_text())
     published_files=list((out/'published').glob('*.ipynb'))
     if len(published_files)!=1:raise ValueError('expected one pinned published notebook')
     published=json.loads(published_files[0].read_text(encoding='utf-8'))
@@ -74,7 +74,8 @@ def run(out,max_hours,profile=None):
     api=api_for(profile);out=out.resolve()
     if not out.is_relative_to(ROOT):raise ValueError('project output required')
     deployment=json.loads((out/'deployment.json').read_text())
-    marker='policy1110-'+deployment['package_manifest_sha256'][:16]
+    policy=deployment['policy']
+    marker=f'policy{policy}-'+deployment['package_manifest_sha256'][:16]
     intent=out/'submission-intent.json';receipt=out/'submission-receipt.json'
     deadline=time.monotonic()+max_hours*3600
     while time.monotonic()<deadline:
@@ -85,7 +86,7 @@ def run(out,max_hours,profile=None):
             (row for row in submissions if marker in (row.description or '')),None)
         if match:
             state={k:getattr(match,k) for k in ['ref','description','public_score','private_score','error_description','url']}
-            state.update(status=str(match.status),checked_at=checked,policy=1110,kernel=KERNEL,version=VERSION)
+            state.update(status=str(match.status),checked_at=checked,policy=policy,kernel=KERNEL,version=VERSION)
             dump(out/'score-state.json',state)
             if not receipt.exists():dump(receipt,{'ref':match.ref,'recovered_from_submission_list':True,'marker':marker})
             print('OFFICIAL_SUBMISSION_STATUS',json.dumps(state,ensure_ascii=False),flush=True)
@@ -112,7 +113,7 @@ def run(out,max_hours,profile=None):
         dump(out/'submission-gate.json',{'readiness':evidence,'limits':limits.to_dict(),'published_source_verified':True})
         dump(intent,{'requested_at':checked,'kernel':KERNEL,'version':VERSION,'filename':'submission.parquet','marker':marker,
             'user_authorized':True,'retry_automatically':False})
-        response=api.competition_submit_code('submission.parquet',marker+' frozen SFT166, shared main/skill, NF4',
+        response=api.competition_submit_code('submission.parquet',marker+' frozen SFT, shared main/skill, NF4',
             competition=COMPETITION,kernel=KERNEL,kernel_version=VERSION)
         dump(receipt,{**response.to_dict(),'marker':marker,'kernel':KERNEL,'version':VERSION,'submitted_at':checked})
         print('OFFICIAL_SUBMISSION_CREATED',json.dumps(response.to_dict()),flush=True)

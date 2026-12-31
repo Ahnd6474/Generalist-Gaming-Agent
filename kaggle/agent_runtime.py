@@ -671,8 +671,11 @@ def supervised_rows(rows, rejected=None, root=None, structured=False):
     return values
 
 
-def install_classes():
+def install_classes(*,_policy_core=False):
     """Import training runtime lazily so controller setup stays CPU/lightweight."""
+    if not _policy_core:
+        from policy_owned_harness import install_classes as policy_classes
+        return policy_classes()
     from PIL import Image
 
     from submission.grounded_tools import GroundedToolbox
@@ -829,6 +832,10 @@ def install_classes():
             super().__init__(*args, **kwargs)
             self.skip_streak = 0
             self.previous_skip_reason = None
+            self.context_recovery = None
+            if getattr(self.backend,'context_recovery_enabled',False):
+                from context_recovery import attach
+                self.context_recovery=attach(self)
 
         def step(self, obs, tools):
             from dataclasses import asdict
@@ -838,7 +845,19 @@ def install_classes():
             if obs.elapsed_s < self.last_elapsed:
                 self.skip_streak = 0
                 self.previous_skip_reason = None
-            action = super().step(obs, tools)
+            if self.context_recovery is None:
+                action = super().step(obs, tools)
+            else:
+                from context_recovery import RecoveryWait,RecoveryBlocked
+                self.context_recovery.begin(obs)
+                try:
+                    if self.context_recovery.state=='blocked':raise RecoveryBlocked()
+                    self.context_recovery.prepare_step()
+                    action=super().step(obs,tools)
+                except RecoveryWait:action=self.context_recovery.signal_action()
+                except RecoveryBlocked:action=self.context_recovery.signal_action(blocked=True)
+                if self.last_trace.get('context_recovery'):
+                    action.meta['context_recovery']=copy.deepcopy(self.last_trace['context_recovery'])
             calls = getattr(self.backend, "calls", [])
             origin = classify_step(
                 {
@@ -906,11 +925,8 @@ def make_agent(backend, *, config=None, limits=None, interaction=False, ocr=None
     from submission.delegation import DelegationConfig
     from submission.llm_interface import LLMConfig
 
-    if interaction:
-        from skill_runtime import install_classes as interaction_classes
-        cls = interaction_classes(ocr=ocr)[0]
-    else:
-        cls = install_classes()[0]
+    from policy_owned_harness import install_classes as policy_classes
+    cls = policy_classes(ocr=ocr)[0]
     return cls(
         backend,
         config or LLMConfig(model="Qwen/Qwen3.5-4B", max_tokens=192, max_images=1),

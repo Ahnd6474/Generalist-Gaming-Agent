@@ -9,7 +9,7 @@ import copy
 import hashlib
 import json
 
-VERSION = 'game-interaction-harness-v5-preserved-controls'
+VERSION = 'game-interaction-harness-v6-model-owned-actions'
 READ_TOOLS = {'find_ui', 'track_objects', 'scene_snapshot', 'verify_transition', 'skill_library','inspect_experiment'}
 DOMAIN_CONTROLLERS = {'track_paddle', 'navigate_maze'}
 
@@ -153,6 +153,7 @@ Use click(x,y) for a discrete visible object choice. Button-only sequences requi
 
 
 def extend_request(request, cards, *, public_state, preserve_controllers=False):
+    if preserve_controllers:raise ValueError('automatic game controllers were removed from the model contract')
     from agent_runtime import payloads, short_manual
     from structured_actions import operation_schema
     result = copy.deepcopy(request)
@@ -187,13 +188,18 @@ def extend_request(request, cards, *, public_state, preserve_controllers=False):
     return result
 
 
-def install_classes(*, ocr=None, compact_feedback=True, preserve_controllers=True):
+def install_classes(*, ocr=None, compact_feedback=True, preserve_controllers=False, _policy_core=False):
+    if preserve_controllers:
+        raise ValueError('automatic game controllers were removed; use model-owned actions')
+    if not _policy_core:
+        from policy_owned_harness import install_classes as policy_classes
+        return policy_classes(ocr=ocr,compact_feedback=compact_feedback)
     from agent_runtime import install_classes as base_classes
     from agent_runtime import host_cards, check_args
     from structured_actions import validate_target
     from scene_tools import SceneTools
     from goal_skills import GoalSkills
-    Base, Toolbox = base_classes()
+    Base, Toolbox = base_classes(_policy_core=True)
 
     class InteractionToolbox(Toolbox):
         def __init__(self):

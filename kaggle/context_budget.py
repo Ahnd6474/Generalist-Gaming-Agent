@@ -11,6 +11,15 @@ GEOMETRY={'box','center','velocity_px_s','predicted_center','age_s','last_seen_s
 BOILERPLATE='approximate association, not semantic certainty'
 
 
+class ContextOverflow(ValueError):
+    """A pre-inference budget failure; no model action was sampled."""
+    def __init__(self,audit):
+        self.audit=copy.deepcopy(audit)
+        super().__init__('irreducible public context exceeds budget: '+json.dumps({
+            'code':'context_overflow','prompt_tokens':min(audit['prompt_tokens_by_level']),
+            'reserved_tokens':audit['reserved_tokens'],'limit':audit['limit']},separators=(',',':')))
+
+
 def fingerprint(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
@@ -129,6 +138,6 @@ def encode_with_budget(request,encode,limit,*,thinking_reserve=8):
         request['messages']=candidate['messages']
         request.setdefault('metadata',{})['context_budget']=audit
         return encoded
-    raise ValueError('irreducible public context exceeds budget: '+json.dumps({
+    raise ContextOverflow({
         'prompt_tokens_by_level':attempts,'reserved_tokens':reserve,'limit':limit,
-        'changes':all_changes,'memory_and_images_preserved':True},separators=(',',':')))
+        'changes':all_changes,'memory_and_images_preserved':True})

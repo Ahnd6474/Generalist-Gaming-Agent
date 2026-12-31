@@ -6,7 +6,7 @@ import math
 
 GUIDANCE = ('Match each unlabeled rectangle to the screenshot before using its center. '
             'For a visible Start button, prefer its detected center over an edge. Geometry alone does not identify a Start button. '
-            'Near-edge clicks may be refined to a unique current rectangle center.')
+            'Choose the intended coordinate explicitly; the host does not snap clicks to a rectangle.')
 
 
 def public_ui(image_bytes, frame):
