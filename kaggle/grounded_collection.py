@@ -16,7 +16,10 @@ from grounded_teacher import PublicTeacher, NoGroundedAction
 def replay_fork(*args, **kwargs):
     # Retry only prefix reconstruction, never select retries by achieved score.
     failures = []
-    for attempt in range(2):
+    source_cfg=args[6] if len(args)>6 else kwargs.get('cfg',{})
+    attempts=source_cfg.get('branch',{}).get('replay_prefix_attempts',2)
+    if type(attempts) is not int or not 1<=attempts<=6:raise ValueError('bounded prefix retry count required')
+    for attempt in range(attempts):
         teacher=kwargs.get('continuation')
         if attempt and (getattr(teacher,'is_public_teacher',False) or getattr(teacher,'is_policy_continuation',False)):
             teacher.reset()
@@ -133,6 +136,32 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
                 candidates = make_candidates(request, original, draws, count=optimization.get('candidates',cfg['branch']['candidates']),
                                              seed=factual['seed']+index, ocr=ocr)
             cache_keys={}
+            streamed=0
+            def positive_demonstration(candidate,outcome,records):
+                if not (usable(outcome) and outcome['task_return']>=optimization.get('positive_suffix_gain',.05)):
+                    return []
+                from tool_curriculum import chain_evidence
+                chain=chain_evidence(outcome['actions'])
+                evidence={'prefix_verified':True,'native_suffix_return':outcome['task_return'],
+                    'individual_call_causal_effect_verified':False,'source':'verified positive '+mode+' suffix',
+                    'continuation_source':mode,'continuation_policy_version':policy.version if mode=='policy' else None,
+                    'continuation_weights_sha256':cfg.get('initial_trainable_sha256') if mode=='policy' else None,
+                    'parent_call':index,'suffix_seed':outcome.get('suffix_seed'),'tool_chains':chain}
+                rows=suffix_rows(records,outcome['actions'],game.spec.id,factual['seed'],evidence)
+                if chain:rows.insert(0,correction_row(request,candidate.value,game.spec.id,factual['seed'],
+                    kind='verified-positive-demonstration',evidence=evidence))
+                for row in rows:row['supervision_kind']='verified-positive-demonstration'
+                return rows
+            def on_result(candidate,rep,outcome,records):
+                nonlocal streamed
+                if not (optimization.get('stream_positive_suffixes') and optimization.get('harvest_positive_suffixes')):return
+                rows=positive_demonstration(candidate,outcome,records)
+                if not rows:return
+                all_rows.extend(rows);streamed+=len(rows)
+                if on_node:on_node({'call_index':index,'selection':selection,'candidate_count':len(candidates),
+                    'partial_comparison':True,'completed_candidate':candidate.key,'repeat':rep,
+                    'continuation_source':mode,'new_rows':len(rows),'winner':None,
+                    'paired_root_improvement_claimed':False},all_rows)
             def execute(candidate,rep):
                 if time() > cfg['deadline_unix']-cfg.get('evaluation_reserve_seconds',1800):
                     raise InterruptedError('deadline before next correction suffix')
@@ -159,7 +188,7 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
             stage='paired_comparison'
             outcomes,demonstrations,cost=screened_comparisons(candidates,execute,
                 margin=cfg['branch']['min_margin'],screen=optimization.get('paired_screening',False),
-                abort_invalid_baseline=optimization.get('abort_invalid_baseline',False))
+                abort_invalid_baseline=optimization.get('abort_invalid_baseline',False),on_result=on_result)
             from branch_diagnostics import summarize
             diagnostics=summarize(candidates,outcomes,cfg['branch']['min_margin'])
             stage='label_export'
@@ -185,32 +214,14 @@ def collect_teacher_corrections(policy, game, factual, cfg, ocr, on_node=None, a
             # Successful suffix demonstrations remain useful even when no
             # forced root beats the baseline. They are weak trajectory labels,
             # never proof that every individual call caused the improvement.
-            if optimization.get('harvest_positive_suffixes',False):
+            if optimization.get('harvest_positive_suffixes',False) and not optimization.get('stream_positive_suffixes'):
                 for candidate in candidates:
                     for outcome,records in zip(outcomes[candidate.key],demonstrations[candidate.key]):
-                        if usable(outcome) and outcome['task_return']>=optimization.get('positive_suffix_gain',.05):
-                            from tool_curriculum import chain_evidence
-                            chain=chain_evidence(outcome['actions'])
-                            chain_evidence_data={'prefix_verified':True,'native_suffix_return':outcome['task_return'],
-                                'individual_call_causal_effect_verified':False,'source':'verified positive '+mode+' suffix',
-                                'continuation_source':mode,'continuation_policy_version':policy.version if mode=='policy' else None,
-                                'continuation_weights_sha256':cfg.get('initial_trainable_sha256') if mode=='policy' else None,
-                                'parent_call':index,'suffix_seed':outcome.get('suffix_seed'),'tool_chains':chain}
-                            if chain:
-                                # Preserve the opening observation of a useful
-                                # full sequence even if it is not the paired
-                                # best root. This is weak demonstration SFT,
-                                # never a root-win label or causal attribution.
-                                produced.append(correction_row(request,candidate.value,game.spec.id,factual['seed'],
-                                    kind='verified-positive-demonstration',evidence=chain_evidence_data))
-                            rows=suffix_rows(records,outcome['actions'],game.spec.id,factual['seed'],
-                                chain_evidence_data)
-                            for row in rows:row['supervision_kind']='verified-positive-demonstration'
-                            produced.extend(rows)
+                        produced.extend(positive_demonstration(candidate,outcome,records))
             all_rows.extend(produced)
             report = {'call_index': index, 'selection': selection, 'candidate_count': len(candidates),
                 'candidates': [asdict(c) for c in candidates], 'outcomes': outcomes,
-                'winner': winner.key if winner else None, 'new_rows': len(produced),
+                'winner': winner.key if winner else None, 'new_rows': len(produced)+streamed,
                 'continuation_source': mode, 'ppo_eligible': False,
                 'candidate_generation':proposal_report,
                 'collection_cost':cost,'cache_keys':cache_keys,'diagnostics':diagnostics,

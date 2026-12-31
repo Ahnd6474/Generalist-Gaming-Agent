@@ -87,7 +87,9 @@ def task_value(reading, scoring, cfg, game):
     score = normalize(raw, cfg.get('reward_references', {}).get(game, scoring['reference']),
                       scoring.get('direction', 'maximize'),
                       cfg.get('reward_floors', {}).get(game, scoring.get('floor', 0)))
-    return float(score)+(.02 if reading['state'] in {'playing', 'terminal'} else 0.)
+    bonus=cfg.get('reward_repair',{}).get('start_bonus',.02)
+    bonus=cfg.get('branch',{}).get('startup_bonus',bonus)
+    return float(score)+(bonus if reading['state'] in {'playing', 'terminal'} else 0.)
 
 
 def normalize_training_timing(agent):
@@ -126,11 +128,12 @@ class CaptureBackend:
 
     def complete(self, request):
         clock_before = self.before_call()
-        if getattr(self.policy, 'is_public_teacher', False):
+        if getattr(self.policy, 'is_public_teacher', False) or getattr(self.policy,'is_policy_continuation',False):
             self.policy.step_index = self.step_index
         original = copy.deepcopy(request)
         response = self.policy.complete(copy.deepcopy(request))
-        self.policy.samples[-1].collection_origin = 'forced' if getattr(self.policy, 'is_public_teacher', False) else 'actual-factual'
+        self.policy.samples[-1].collection_origin = ('forced' if getattr(self.policy, 'is_public_teacher', False)
+            else 'guided-model-demonstration' if getattr(self.policy,'curriculum_enabled',False) else 'actual-factual')
         call_record = copy.deepcopy(self.policy.calls[-1])
         self.calls.append(call_record)
         self.records.append({'request': original, 'response': copy.deepcopy(response),
@@ -182,10 +185,10 @@ class ReplayBackend(CaptureBackend):
 
 
 def make_training_agent(backend, cfg, ocr):
-    from skill_runtime import install_classes
+    from policy_owned_harness import install_classes
     from submission.delegation import DelegationConfig
     from submission.llm_interface import LLMConfig
-    base = install_classes(ocr=ocr, preserve_controllers=True)[0]
+    base = install_classes(ocr=ocr)[0]
     class TrainingAgent(base):
         def bind_clock(self):
             if hasattr(self, 'toolbox') and hasattr(self.toolbox, 'skills'):
@@ -205,6 +208,8 @@ def make_training_agent(backend, cfg, ocr):
 
 
 def env_for(game, seed, cfg):
+    from tower_environment import constrain
+    game=constrain(game)
     if cfg['branch'].get('call_frames', 0):
         from branch_timing import timed_env
         return timed_env(game, seed, cfg)
@@ -230,6 +235,12 @@ def factual_replay_config(cfg,factual):
     if info.get('grid_frames',cfg['branch']['step_frames'])!=cfg['branch']['step_frames']:
         raise ValueError('recorded input frame interval differs')
     result=copy.deepcopy(cfg)
+    # Old episodes keep their old raster/boot/codec. New episodes pin all
+    # three. A renderer upgrade is never permission to waive old pixel checks.
+    profile=factual.get('timing',{}).get('render_profile',{})
+    for key in ['lossless_capture','deterministic_raster','boot_frames']:
+        result['branch'].pop(key,None)
+        if key in profile:result['branch'][key]=profile[key]
     result['branch']['train_seconds']=(round(remaining*20)+frame)/20
     return result
 
@@ -285,18 +296,23 @@ def collect_factual(policy, game, seed, sampling_seed, cfg, ocr):
                           'after': fingerprint(result), 'trace': copy.deepcopy(agent.last_trace)})
     return {'game': game.spec.id, 'seed': seed, 'sampling_seed': sampling_seed,
             'version': policy.version, 'initial': initial, 'steps': steps,
-            'source': 'public-teacher' if getattr(policy, 'is_public_teacher', False) else 'policy',
+            'source': ('public-teacher' if getattr(policy, 'is_public_teacher', False) else
+                'model-demonstration' if getattr(policy,'curriculum_enabled',False) else 'policy'),
             'calls': backend.records, 'final_reading': result.info['reading'],
             'outcome': task_value(result.info['reading'], game.spec.scoring, cfg, game.spec.id),
             'wall_s': time.monotonic()-started, 'native_timeline': getattr(env, 'readings', []),
             'timing': {'call_frames': cfg['branch'].get('call_frames', 0),
-                       'training_clock_rate': __import__('training_clock').rate_for(cfg,game.spec.id)},
+                       'environment_contract': ('tower-one-x-wave-v1' if game.spec.id=='general_tower_v2' else None),
+                       'training_clock_rate': __import__('training_clock').rate_for(cfg,game.spec.id),
+                       'render_profile':{k:cfg['branch'][k] for k in ['lossless_capture','deterministic_raster','boot_frames'] if k in cfg['branch']}},
             'controller_observations':public_actions,'public_image_blobs':image_blobs}
 
 
 def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continuation=None):
     """Exactly one intervention; ordinary frozen-policy continuation, no search."""
     requested_episode_seconds=cfg['branch']['train_seconds']
+    if game.spec.id=='general_tower_v2' and factual.get('timing',{}).get('environment_contract')!='tower-one-x-wave-v1':
+        raise ValueError('old Tower replay has no1x contract; recollect rather than reuse its score')
     cfg=factual_replay_config(cfg,factual)
     if policy.version != factual['version']:
         raise ValueError('fork policy changed since factual collection')
@@ -327,6 +343,14 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
             start_value = task_value(factual['calls'][target]['clock_before']['reading'], game.spec.scoring, cfg, game.spec.id)
             horizon = max_steps
         actions = []
+        wave_target=None
+        if game.spec.id=='general_tower_v2' and cfg['branch'].get('tower_wave_episode'):
+            start_reading=factual['calls'][target]['clock_before']['reading'] if timed else factual['steps'][target_step]['before']['reading']
+            d=start_reading.get('details',{})
+            if start_reading.get('state')!='playing' or d.get('phase')!='prep':
+                raise ValueError('Tower wave forks must begin in a real preparation interval')
+            wave_target=d['wave']+1
+            if timed:env.stop_frame=min(env.max_frames,start_frame+round(cfg['branch'].get('wave_max_seconds',120)*20))
         for step in range(horizon):
             if time.time()>cfg.get('collection_deadline_unix',float('inf')):
                 raise InterruptedError('collection wall-time cap before next fork step')
@@ -358,11 +382,14 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
                                 'reading': result.info['reading'], 'last_action':copy.deepcopy(result.observation.last_action),
                                 'model_decisions':decisions,
                                 'trace': copy.deepcopy(agent.last_trace)})
+                if wave_target is not None:
+                    d=result.info['reading'].get('details',{})
+                    if d.get('wave')==wave_target and d.get('phase') in {'prep','win','over'}:break
         if not backend.intervened:
             raise ReplayMismatch('target call not reached')
         finish = task_value(result.info['reading'], game.spec.scoring, cfg, game.spec.id)
         reward = finish-start_value
-        if timed:
+        if timed and not cfg['branch'].get('final_outcome_only',False):
             from branch_timing import native_return
             reward = native_return(env.readings, start_frame, start_value, game, cfg)
     return {'task_return': reward,
@@ -375,6 +402,7 @@ def fork(policy, game, factual, target, value, suffix_seed, cfg, ocr, *, continu
             'suffix_seed': suffix_seed, 'wall_s': time.monotonic()-start,
             'horizon_steps': cfg['branch']['horizon_steps'], 'recursive_branching': False,
             'continuation_source': 'public-teacher' if getattr(continuation, 'is_public_teacher', False) else 'policy',
+            'wave_target':wave_target,
             'actions': actions}
 
 

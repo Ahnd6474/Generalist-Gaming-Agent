@@ -24,6 +24,13 @@ def validate(root=OUT):
     if not smoke['replay_verified'] or not smoke['chains']:raise ValueError('actual tool-chain plumbing failed')
     for name in ['tool_curriculum.py','policy_continuation.py','branch_rollout.py','model_candidates.py']:
         if smoke['code_sha256'][name]!=sha(ROOT/'kaggle'/name):raise ValueError('actual game smoke is older than source: '+name)
+    if deployment['config'].get('validation_collection')=='model-demonstrations':
+        demonstrations=smoke.get('validation_demonstrations',[])
+        if len(demonstrations)<2 or not all(d['accepted'] and d['tool_chains'] for d in demonstrations):
+            raise ValueError('native model demonstration plumbing not verified')
+        if not any('skill' in d['roles'] for d in demonstrations):raise ValueError('sub-agent demonstration not verified')
+        if smoke['code_sha256'].get('model_demonstrations.py')!=sha(ROOT/'kaggle/model_demonstrations.py'):
+            raise ValueError('model demonstration smoke is stale')
     if deployment['config']['ppo_enabled'] is not False:raise ValueError('PPO must remain off')
     return deployment
 

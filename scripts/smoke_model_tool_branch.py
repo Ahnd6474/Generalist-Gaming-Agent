@@ -48,7 +48,11 @@ def main():
             def complete(self,request):
                 names={n for b in request['response_schema']['oneOf'] for n in b.get('properties',{}).get('name',{}).get('enum',[])}
                 state,_,_=payloads(request['messages'])
-                if names=={'run_skill'}:
+                if not names and any('call' in b.get('properties',{}).get('op',{}).get('enum',[]) for b in request['response_schema']['oneOf']):
+                    value={'op':'call','agent':'skill','task':'Observe, probe one useful input, verify, note and act, then return.','context':{}}
+                elif names and names<={'scene_snapshot','find_ui','track_objects','vision','crop'}:
+                    value={'op':'tool','name':'scene_snapshot','args':{'name':'before-demo'}}
+                elif names=={'run_skill'}:
                     proposals,_=proposal_pool(request_for_inputs(request),ocr=ocr)
                     selected=next(p['value'] for p in proposals if p['value'].get('name') in {'click','press_key'})
                     value={'op':'tool','name':'run_skill','args':{'mode':'probe','prediction':'The visible screen may change after this input.',
@@ -77,11 +81,21 @@ def main():
             suffix=PolicyContinuation(actor,123);suffix.enable_curriculum()
             outcome=fork(actor,game,factual,0,{'op':'tool','name':'scene_snapshot','args':{'name':'before-test'}},123,cfg,ocr,continuation=suffix)
         chains=chain_evidence(outcome['actions'])
+        from model_demonstrations import collect_model_demonstration
+        cfg['validation_demonstration_seconds']=20
+        demo_reports=[]
+        for phase in ['observe','delegate']:
+            with patch('eval_inference.EvaluationPolicyView',side_effect=lambda parent,seed:Decoder()):
+                rows,demo,report=collect_model_demonstration(actor,game,2783001,cfg,ocr,initial_phase=phase)
+            roles={r['role'] for r in rows};demo_reports.append({**report,'roles':sorted(roles)})
+            if not rows or not report['tool_chains']:raise RuntimeError('No positive complete validation demonstration: '+str(report))
+            if phase=='delegate' and 'skill' not in roles:raise RuntimeError('Sub-agent demonstration did not execute')
         result={'scope':'scripted decoder and actual local Chromium/OCR; no Qwen, SFT or performance comparison',
                 'replay_verified':outcome['replay_verified'],'chains':chains,'task_return':outcome['task_return'],
+                'validation_demonstrations':demo_reports,
                 'continuation_records':len(suffix.records),'outcome':outcome,
                 'code_sha256':{n:hashlib.sha256((ROOT/'kaggle'/n).read_bytes()).hexdigest() for n in
-                    ['model_candidates.py','tool_curriculum.py','policy_continuation.py','branch_rollout.py','grounded_collection.py']}}
+                    ['model_candidates.py','tool_curriculum.py','policy_continuation.py','branch_rollout.py','grounded_collection.py','model_demonstrations.py']}}
         dump(out/'result.json',result)
         print('MODEL_TOOL_BROWSER_SMOKE',json.dumps({k:v for k,v in result.items() if k not in {'outcome','code_sha256'}}),flush=True)
         if not outcome['replay_verified'] or not chains:raise RuntimeError('No complete acknowledged tool chain; inspect saved trace')

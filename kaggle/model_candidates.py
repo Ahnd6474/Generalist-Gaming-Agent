@@ -6,7 +6,7 @@ import time
 VERSION='model-diverse-candidates-v1'
 DIRECT={'click','press_key','move','drag','hold_keys','hold_pointer','key_down','key_up',
         'object_action','sequence','input_program','scroll'}
-OBSERVE={'scene_snapshot','find_ui','track_objects','vision','crop'}
+OBSERVE={'scene_snapshot','find_ui','track_objects','vision','crop','predict_point','recall_observation'}
 REFLECT={'verify_transition','notes','remember_skill','skill_library','inspect_experiment'}
 CONTROLLERS={'track_paddle','navigate_maze'}
 
@@ -47,7 +47,7 @@ def family_schema(schema,family):
     for original in schema.get('oneOf',[]):
         branch=copy.deepcopy(original);p=branch.get('properties',{})
         op=p.get('op',{}).get('enum',[]);names=set(p.get('name',{}).get('enum',[]))
-        selected=(names & DIRECT if family=='direct' else names & OBSERVE if family=='observe'
+        selected=(names & DIRECT if family=='direct' else names & (OBSERVE|{'run_skill'}|CONTROLLERS) if family=='tool_route' else names & OBSERVE if family=='observe'
             else names & {'run_skill'} if family=='experiment' else names & REFLECT if family=='reflect'
             else names & CONTROLLERS if family=='controller' else names if family=='alternative' else set())
         if selected:
@@ -59,7 +59,8 @@ def family_schema(schema,family):
 
 INSTRUCTIONS={
  'direct':'Choose one useful immediate game input using only the CURRENT screenshot and documented controls. Do not query a tool or delegate. This is the no-inspection baseline.',
- 'observe':'Choose one targeted observation that could change your next action. Prefer a scene_snapshot before testing an uncertain input; find_ui or track_objects is useful only for a specific unresolved question. Do not repeat supplied evidence.',
+ 'observe':'Resolve one specific uncertainty with an advertised observation tool. The current screenshot is already supplied: do not request another snapshot of the same evidence. If motion matters, select a visible region and suitable prediction horizon yourself; if a past observation matters, choose relevant available archived frame IDs. Use only documented tool capabilities.',
+ 'tool_route':'Choose a materially useful observation or bounded run_skill experiment grounded in the current scene and controls. For motion, consider an advertised prediction/tracking tool on your own selected region; for forgotten evidence, consider a specific available past observation. Do not query merely to use a tool or repeat the current screenshot. After the real result, the same model must explicitly choose an executable input. A note alone is not an experiment.',
  'experiment':'Propose your own short run_skill probe/plan with actual primitive actions, a prediction, and a measurable public goal when possible. Use current visible geometry and documented keys. Do not invent IDs or claim the experiment has succeeded. image_change alone cannot verify a task.',
  'reflect':'Use only an existing result to check a saved scene, record a concise factual note, or retrieve a relevant observed option. Never invent snapshot/experiment IDs or unobserved success.',
  'delegate':'Delegate a concrete unresolved task to an available sub-agent; it must lead to an executable action or an observed finding returned to the caller.',
@@ -86,6 +87,20 @@ def behavior_key(value):
     return action_key(value)
 
 
+def repair_proposal_error(value):
+    """Reject empty/degenerate proposals; never replace them with a rule action."""
+    if value.get('name')=='scene_snapshot':
+        return 'current screenshot already supplied; snapshot alone adds no evidence'
+    if value.get('name')=='predict_point':
+        box=value.get('args',{}).get('box',[])
+        if len(box)!=4 or box[2]<=box[0] or box[3]<=box[1]:return 'empty prediction region'
+    if value.get('op')=='call':
+        task=value.get('task','')
+        if not task.strip() or task.count('{')!=task.count('}') or task.count('[')!=task.count(']'):
+            return 'unfinished or malformed delegation task'
+    return None
+
+
 def generate_candidates(policy,request,original,*,count,seed,cfg):
     from branch_credit import Candidate
     from branch_rollout import choice
@@ -97,7 +112,9 @@ def generate_candidates(policy,request,original,*,count,seed,cfg):
     candidates=[Candidate(copy.deepcopy(original),'factual')];seen={behavior_key(original)}
     report={'version':VERSION,'attempts':[],'source':'same frozen model; schema-stratified interventions',
             'policy_distributed_draws':False,'ppo_eligible':False}
-    families=['direct','observe','experiment','reflect','delegate','controller','alternative']
+    families=(['direct','tool_route','direct','alternative','delegate'] if cfg.get('candidate_plan')=='repair-diverse' else
+              ['direct','tool_route','delegate','alternative'] if cfg.get('candidate_plan')=='compact-diverse'
+              else ['direct','observe','experiment','reflect','delegate','controller','alternative'])
     for family in families+['alternative']*cfg.get('candidate_retry_budget',2):
         if len(candidates)>=count:break
         if time.time()>cfg.get('collection_deadline_unix',float('inf')):
@@ -115,6 +132,9 @@ def generate_candidates(policy,request,original,*,count,seed,cfg):
             target=order_required(choice(response),request['response_schema'])
             validate_target(target,schema);validate_target(target,request['response_schema'])
             if information_free(request,target):entry['rejected']='known information-free query';continue
+            if cfg.get('candidate_plan')=='repair-diverse':
+                error=repair_proposal_error(target)
+                if error:entry['rejected']=error;continue
             key=behavior_key(target)
             if key in seen:entry['rejected']='duplicate behavior';continue
             entry['accepted']=True;entry['value']=target;seen.add(key)

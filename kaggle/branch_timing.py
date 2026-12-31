@@ -13,8 +13,21 @@ def timed_env(game, seed, cfg):
     clock_rate = rate_for(cfg, game.spec.id)
 
     class ReplayBrowser(TrainingBrowser):
+        async def _capture(self):
+            if cfg['branch'].get('lossless_capture'):
+                # Training evidence is compared byte-for-byte after decoding.
+                # JPEG adds a lossy colour conversion to compositor readback.
+                import base64
+                shot = await self._cdp.send('Page.captureScreenshot',
+                    {'format': 'png', 'fromSurface': True})
+                full = base64.b64decode(shot['data'])
+                self._last = (self.elapsed(), full)
+                return full
+            return await super()._capture()
+
         async def _launch(self):
-            with training_script_scope(clock_rate > 1):
+            from replay_rendering import raster_scope
+            with raster_scope(cfg['branch'].get('deterministic_raster', False)), training_script_scope(clock_rate > 1):
                 return await super()._launch()
 
         async def _load(self):
@@ -25,7 +38,32 @@ def timed_env(game, seed, cfg):
             # real-game evaluation continues to use the untouched runtime.
             await self.page.add_init_script("""globalThis.AudioContext = undefined;
                 globalThis.webkitAudioContext = undefined;""")
-            await super()._load()
+            if cfg['branch'].get('boot_frames'):
+                # Native readiness can occur at frame4 OR5 depending on async
+                # engine loading. An episode starting there has different RNG
+                # and pixels despite an identical episode frame counter.
+                await self.page.goto(self._url, wait_until='load', timeout=60_000)
+                self._loaded = True
+                if self.definition.init_script:
+                    await self.page.evaluate(self.definition.init_script)
+                await self.page.add_style_tag(content=self.CANVAS_CSS % '' + self.NO_SCROLL_CSS)
+                await self.page.evaluate('() => document.fonts.ready.then(() => true)')
+                await self.run_frames(cfg['branch']['boot_frames'])
+                from training.readiness import readiness
+                requirement = readiness(self.spec.id)
+                if requirement and not await self.page.evaluate(requirement['script']):
+                    raise ValueError('UI not ready at fixed training boot frame')
+                reading = await self.read()
+                if reading['state'] in {'loading','unavailable'}:
+                    raise ValueError('engine not ready at fixed training boot frame')
+                await self.page.evaluate("() => {if(typeof __trainingFixViewport==='function')__trainingFixViewport();}")
+                await self.inputs.focus()
+                await self.inputs.release()
+                await self._capture()
+                self.load_readiness = {'load_frames':cfg['branch']['boot_frames'],
+                    'ui_check':bool(requirement),'fixed_boot':True,'automatic_inputs':0}
+            else:
+                await super()._load()
             # Keep initial asset/readiness frames identical to the old runtime.
             # Still paint every virtual frame; only remove the 20Hz wall cap.
             if clock_rate > 1:
@@ -51,6 +89,11 @@ def timed_env(game, seed, cfg):
             try:
                 self.browser = ReplayBrowser(self.game, self.seed)
                 self._runner.run(self.browser.start())
+                if cfg['branch'].get('settle_rendering'):
+                    # Fonts can finish asynchronously after the first canvas
+                    # paint. Wait while paused, then repaint at fixed frames.
+                    self._runner.run(self.browser.page.evaluate('() => document.fonts.ready.then(() => true)'))
+                    self._runner.run(self.browser.inputs.advance(cfg['branch'].get('initial_settle_frames',4)))
                 self._done = False
                 self.latest = self._runner.run(self._result({}))
                 self.record()
@@ -121,6 +164,13 @@ def native_return(readings, start_frame, start_value, game, cfg):
     The1.0 discount recovers undiscounted outcome improvement. Calls consume
     simulated game frames rather than gaining reward merely for being cheaper.
     """
+    if cfg.get('reward_repair'):
+        from repair_rewards import decorate
+        from call_advantage import native_ledger
+        points=[{'frame':r['frame'],'elapsed_s':r['frame']/20,'reading':r['reading']} for r in readings]
+        points,_=decorate(points,[],cfg['reward_repair'])
+        ledger=native_ledger(points,game.spec.id,game.spec.scoring,cfg)
+        return sum(e['reward'] for e in ledger['events'] if points[e['point']]['frame']>start_frame)
     from branch_rollout import task_value
     gamma = cfg['branch'].get('discount_per_second', 1.)
     if not 0 < gamma <= 1:

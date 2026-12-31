@@ -10,13 +10,13 @@ PRIOR=ROOT/'.tools/branch-sft-recovery-v1'
 OUT=ROOT/'.tools/model-tool-branch-v1'
 KERNEL='flowkite/gga-model-tool-branch-sft'
 CHANGED=['model_candidates.py','tool_curriculum.py','grounded_collection.py','branch_sft_cycle.py',
-         'branch_rollout.py','policy_continuation.py','collection_efficiency.py','branch_reuse.py']
+         'branch_rollout.py','policy_continuation.py','collection_efficiency.py','branch_reuse.py','model_demonstrations.py']
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def build(out=OUT,*,reuse_certificate=None,kernel=KERNEL):
+def build(out=OUT,*,reuse_certificate=None,kernel=KERNEL,efficient=False):
     out=Path(out).resolve()
     if not out.is_relative_to(ROOT/'.tools'):raise ValueError('project .tools required')
     original=json.loads((PRIOR/'deployment.json').read_text(encoding='utf-8'))
@@ -34,6 +34,17 @@ def build(out=OUT,*,reuse_certificate=None,kernel=KERNEL):
         cfg.update(reuse_certificate=reuse_certificate,reuse_archive_sha256=reuse_certificate['reuse_archive_sha256'],
                    reuse_source_identity=reuse_certificate['source'])
         cfg['collection_optimization'].update(abort_invalid_baseline=True,exclude_information_free_queries=True)
+    if efficient:
+        cfg.update(sft_supervision_mode='verified-demonstrations-and-paired-corrections',
+            validation_collection='model-demonstrations',
+            validation_demonstration_games=['general_target_v1','general_memory_v1','diverse_catch_falling_v1','general_pong_v1'],
+            validation_demonstration_phases=['observe','delegate'],validation_demonstration_seconds=60,
+            validation_demonstration_wall_seconds=1200,demonstration_min_gain=.05)
+        cfg['collection_budget']['min_new_root_corrections']=0
+        cfg['collection_optimization'].update(candidates=4,candidate_plan='compact-diverse',
+            paired_screening=True,stream_positive_suffixes=True)
+        cfg['dataset']['train_gate']['min_root_corrections']=2
+        cfg['dataset']['validation_gate']['min_root_corrections']=0
     import sys
     sys.path.insert(0,str(ROOT/'kaggle'))
     from branch_sft_cycle import validate_config
@@ -59,12 +70,15 @@ def build(out=OUT,*,reuse_certificate=None,kernel=KERNEL):
         '후속 플레이도 같은 동결 모델이 담당하고 수집 전용 순서 안내를 사용합니다. 그 안내는 SFT 입력과 평가에서 제거합니다. '
         '실제 입력 확인·공개 결과와 native 성과가 있는 자료만 학습하며 도구 횟수에는 보상을 주지 않습니다. '
         '8종 집중 교정·37종 성공 시연 복습·38종×2시드 평가입니다. PPO는 실행하지 않습니다. RTX Pro6000 / Internet OFF / 최대11시간.\n']
+    if efficient:nb['cells'][0]['source']+=['\n효율화 구성: 보존한 점수 진행 시연과 대응 비교 교정 정답을 출처별로 구분해 SFT합니다. '
+        '검증은 독립 시드의 같은 모델 플레이로 수집하며 후보별12회 비교를 요구하지 않습니다. '
+        '강한 분기 정답 수를 부풀리지 않으며, 실제38게임 평가는 수집 안내 없이 실행합니다.\n']
     deploy=out/'deploy';deploy.mkdir(parents=True,exist_ok=True)
     target=deploy/'model-tool-sft.ipynb'
     target.write_text(json.dumps(nb,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
     (ROOT/'kaggle/model_tool_branch_sft.ipynb').write_bytes(target.read_bytes())
     meta=json.loads((PRIOR/'deploy/kernel-metadata.json').read_text())
-    meta.update(id=kernel,title='GGA Model Tool Replay SFT' if kernel!=KERNEL else 'GGA Model Tool Branch SFT',code_file=target.name)
+    meta.update(id=kernel,title='GGA Efficient Model SFT' if efficient else 'GGA Model Tool Replay SFT' if kernel!=KERNEL else 'GGA Model Tool Branch SFT',code_file=target.name)
     if reuse_certificate:
         prior_dataset=old['reuse_certificate']['snapshot_dataset']
         meta['dataset_sources']=[d for d in meta['dataset_sources'] if d!=prior_dataset]

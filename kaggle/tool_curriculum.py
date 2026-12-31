@@ -6,15 +6,16 @@ input enters its prompt. This collector-only scaffold is never evaluation code.
 import copy
 
 VERSION='public-tool-chain-v1'
-OBSERVATION={'scene_snapshot','find_ui','track_objects','vision','crop'}
+OBSERVATION={'scene_snapshot','find_ui','track_objects','vision','crop','predict_point'}
 MEMORY={'notes','remember_skill'}
 DIRECT={'click','press_key','move','drag','hold_keys','hold_pointer','key_down','key_up',
         'object_action','sequence','input_program'}
 
 
 class ToolCurriculum:
-    def __init__(self):
-        self.phase='idle';self.experiment_id=None;self.result=None;self.verify_result=None
+    def __init__(self,initial_phase='idle'):
+        if initial_phase not in {'idle','observe','delegate'}:raise ValueError('unknown curriculum initial phase')
+        self.phase=initial_phase;self.experiment_id=None;self.result=None;self.verify_result=None
         self.seen_experiments=set()
 
     def prepare(self,request):
@@ -37,7 +38,11 @@ class ToolCurriculum:
                 if self.phase=='await_verify' and result.get('snapshot_id')==self.experiment_id:
                     self.verify_result=result;self.phase='remember'
         family=None;instruction=None
-        if self.phase=='probe':
+        if self.phase=='delegate':
+            family='delegate';instruction='Ask the skill sub-agent to observe the current scene, test one useful bounded input, verify the real result, record an honest finding, then act or return the observed result. Supply no invented tool result or game reward.'
+        elif self.phase=='observe':
+            family='observe';instruction='Make one purposeful observation of the current scene before testing a short input. A scene_snapshot can support a later verification. Use the current public screen; do not repeat stale evidence.'
+        elif self.phase=='probe':
             family='experiment';instruction='Use the current observation to test ONE uncertain input with run_skill. Supply the primitive, your prediction and a measurable goal. Use current coordinates/IDs; no assumed success.'
         elif self.phase=='verify':
             family='reflect';instruction=('Inspect the actual completed experiment '+str(self.experiment_id)+
@@ -52,6 +57,10 @@ class ToolCurriculum:
         if family:
             schema=family_schema(request['response_schema'],family)
             if schema:
+                if self.phase=='delegate':
+                    for branch in schema['oneOf']:
+                        agents=branch.get('properties',{}).get('agent',{}).get('enum',[])
+                        if 'skill' in agents:branch['properties']['agent']['enum']=['skill']
                 # Restrict each stage to its meaningful next operation, while
                 # keeping all original argument schemas/episode IDs intact.
                 names=({'verify_transition'} if self.phase=='verify' else MEMORY if self.phase=='remember' else None)
@@ -67,7 +76,8 @@ class ToolCurriculum:
 
     def observe_choice(self,target):
         name=target.get('name')
-        if name in OBSERVATION and self.phase=='idle':self.phase='probe'
+        if self.phase=='delegate' and target.get('op')=='call':self.phase='observe'
+        elif name in OBSERVATION and self.phase in {'idle','observe'}:self.phase='probe'
         elif name=='run_skill':self.phase='await_experiment'
         elif name=='verify_transition':self.phase='await_verify'
         elif name in MEMORY and self.phase=='remember':self.phase='act'

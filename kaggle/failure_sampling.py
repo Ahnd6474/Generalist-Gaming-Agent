@@ -3,7 +3,7 @@ import hashlib
 import json
 
 READS = {'vision', 'scene_snapshot', 'find_ui', 'track_objects', 'crop', 'effect',
-         'verify_transition', 'help', 'skill_library', 'inspect_experiment'}
+         'verify_transition', 'help', 'skill_library', 'inspect_experiment','predict_point','recall_observation'}
 
 
 def decoded(call):
@@ -31,7 +31,7 @@ def failure_rank(factual, index):
         kind, score = 'repeated_query', 100
     elif value.get('name') in {'skip', 'wait', 'wait_change'} and not running:
         kind, score = ('idle_after_return', 95) if after_return else ('unproductive_wait', 90)
-    elif before.get('state') in {'menu', 'setup'} and index > 0:
+    elif before.get('state') in {'menu', 'setup'} and step.get('after',{}).get('reading',{}).get('state') not in {'playing','terminal'} and index > 0:
         kind, score = 'start_failure', 85
     elif step['trace'].get('status') != 'complete' or step.get('unexecuted'):
         kind, score = 'invalid_or_late', 80
@@ -55,11 +55,17 @@ def select_failures(factual, count, cfg):
     rows = []
     limit = round((cfg['branch']['train_seconds']-cfg['branch']['horizon_seconds'])*20)
     for index, call in enumerate(factual['calls']):
+        if factual.get('game')=='general_tower_v2' and cfg['branch'].get('tower_wave_episode'):
+            reading=(call.get('clock_before') or factual['steps'][call['step']]['before'])['reading']
+            if reading.get('state')!='playing' or reading.get('details',{}).get('phase')!='prep':continue
         frame = (call.get('clock_before') or factual['steps'][call['step']]['before'])['frame']
         if frame > limit:
             continue
         row = failure_rank(factual, index)
+        if row and cfg['branch'].get('main_only') and row['role']!='main':continue
+        if row and row['priority']<cfg['branch'].get('min_failure_priority',0):continue
         if row:
+            row['frame']=frame
             rows.append(row)
     rows.sort(key=lambda r: (-r['priority'], r['index']))
     selected, keys, strata = [], set(), set()
@@ -68,6 +74,7 @@ def select_failures(factual, count, cfg):
             stratum = row['kind'], row['role']
             if row['context_key'] in keys or (diverse and stratum in strata):
                 continue
+            if any(abs(row['frame']-r['frame'])<cfg['branch'].get('min_node_gap_frames',0) for r in selected):continue
             selected.append(row)
             keys.add(row['context_key'])
             strata.add(stratum)

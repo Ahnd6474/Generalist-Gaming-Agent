@@ -28,6 +28,13 @@ def validate_config(cfg):
     if cfg['branch']['candidates'] not in range(4,7):raise ValueError('4..6 candidate limit')
     if cfg['branch']['suffix_repeats']!=2:raise ValueError('two paired confirmations required')
     if cfg['dataset']['correction_replay']<1:raise ValueError('positive correction sampling required')
+    if cfg.get('validation_collection')=='model-demonstrations':
+        if cfg.get('sft_supervision_mode')!='verified-demonstrations-and-paired-corrections':
+            raise ValueError('demonstration validation requires explicit SFT supervision mode')
+        if cfg['collection_optimization'].get('continuation')!='policy':raise ValueError('model demonstration validation requires current model')
+        if set(cfg['validation_demonstration_games'])-set(cfg['train_games']):raise ValueError('undeclared validation demo game')
+        phases=cfg.get('validation_demonstration_phases',['observe','delegate'])
+        if not phases or set(phases)-{'observe','delegate'}:raise ValueError('invalid validation curriculum phases')
 
 
 def split_rows(train,validation):
@@ -189,12 +196,43 @@ def run(cfg,out):
                 train,validation=split_rows(train,validation)
                 quality={'train':gate(train,cfg['dataset']['train_gate']),
                          'validation':gate(validation,cfg['dataset']['validation_gate'])}
+                for q in quality.values():q['supervision_mode']=cfg.get('sft_supervision_mode','paired-root-correction')
                 for filename,value in [('correction-train.json',train),('correction-validation.json',validation),
                                        ('collection-summary.json',collected),('data-quality.json',quality)]:dump(out/filename,value)
                 dump(out/'status.json',{'status':'running','phase':'branch-collection',**quality,'ppo_executed':False})
                 print('BRANCH_SFT_DATA_GATE',json.dumps(quality),flush=True)
             save_data()
-            for split,name,seed in collection_schedule(cfg):
+            if cfg.get('validation_collection')=='model-demonstrations':
+                from model_demonstrations import collect_model_demonstration,validation_schedule
+                demo_started=time.monotonic()
+                demo_budget=cfg.get('validation_demonstration_wall_seconds',1200)
+                for name,seed,phase in validation_schedule(cfg):
+                    if quality['validation']['passed'] or time.time()>collection_stop:break
+                    remaining=demo_budget-(time.monotonic()-demo_started)
+                    if remaining<=0:break
+                    represented=sum(r['game']==name for r in validation)
+                    child_rows=sum(r['role']!='main' for r in validation)
+                    chains_missing=not quality['validation'].get('tool_chains',{'passed':True})['passed']
+                    if represented>=cfg['dataset']['validation_gate']['min_rows_per_game'] and not chains_missing and not (
+                        phase=='delegate' and child_rows<cfg['dataset']['validation_gate'].get('min_subagent_rows',0)):continue
+                    local=copy.deepcopy(cfg);local['collection_deadline_unix']=min(collection_stop,time.time()+remaining)
+                    folder=out/'demonstration-validation'/name/str(seed)
+                    try:
+                        rows,factual,report=collect_model_demonstration(p,games[name],seed,local,ocr,initial_phase=phase)
+                        persist_factual(factual,folder,__import__('torch'))
+                        rows=accepted(rows,'validation');validation.extend(rows)
+                        dump(folder/'rows.json',rows);dump(folder/'report.json',report)
+                        collected.append({'game':name,'seed':seed,'split':'validation','rows':len(rows),
+                            'collection_kind':'positive-model-demonstration','native_gain':report['native_gain']})
+                        print('BRANCH_SFT_DEMONSTRATION',json.dumps({**report,'accepted_rows':len(rows)}),flush=True)
+                    except (ValueError,RuntimeError,InterruptedError) as error:
+                        dump(folder/'rejected.json',{'error':str(error),'rows_used':0})
+                        collected.append({'game':name,'seed':seed,'split':'validation','rejected':str(error)})
+                    finally:cache.clear()
+                    save_data()
+                plan=[] if quality['train']['passed'] else [r for r in collection_schedule(cfg) if r[0]=='train']
+            else:plan=collection_schedule(cfg)
+            for split,name,seed in plan:
                 if all(q['passed'] for q in quality.values()):break
                 if split=='validation' and not validation_allowed(cfg,quality,validation_episodes,validation_seconds):continue
                 if time.time()>collection_stop:stop_collection=True;break
@@ -267,12 +305,18 @@ def run(cfg,out):
             old=retention_rows(cfg['retention_data'],cfg['retention_games'],
                 set(cfg['eval_seeds'])|set(cfg['selection_eval_seeds']),cfg['dataset']['retention_per_game'],cfg['sampling_seed'])
             old,retained=retention_records(old,cfg['retention_data'],validation)
-            records=[{'row':r,'origin':'branch-correction'} for r in train]*cfg['dataset']['correction_replay']
+            def record_origin(row):
+                if cfg.get('sft_supervision_mode')=='verified-demonstrations-and-paired-corrections':
+                    return 'forced-paired-correction-sft' if row['supervision_kind']=='root-correction' else 'forced-positive-demonstration-sft'
+                return 'branch-correction'
+            records=[{'row':r,'origin':record_origin(r)} for r in train]*cfg['dataset']['correction_replay']
             records += retained
             dump(out/'retention-summary.json',{'unique_rows':len(old),'games':dict(Counter(r['game'] for r in old)),
                 'roles':dict(Counter(r['role'] for r in old)),'raw_public_tool_replays_used':False})
             dump(out/'training-plan.json',{'unique_corrections':len(train),'retention_unique':len(old),
                 'correction_replay':cfg['dataset']['correction_replay'],'epochs':cfg['dataset']['sft_epochs'],
+                'supervision_mode':cfg.get('sft_supervision_mode','paired-root-correction'),
+                'paired_root_rows':sum(r['supervision_kind']=='root-correction' for r in train),
                 'ppo_enabled':False,'expanded_rows_are_not_unique':True})
             stopped=lambda:time.time()>deadline-reserve
             for epoch in range(cfg['dataset']['sft_epochs']):
