@@ -53,8 +53,9 @@ def safe_file(root, name):
 
 def check_config(cfg):
     if cfg.get('interaction_tools') and (cfg.get('agent_harness')!='tool_contract_v4'
-        or cfg.get('preserve_automatic_controllers') is not True):
-        raise ValueError('tool learning must preserve controllers and use the v4 base contract')
+        or cfg.get('preserve_automatic_controllers') is not False
+        or cfg.get('action_policy')!='model-owned-actions-v1'):
+        raise ValueError('tool learning requires model-owned actions without autonomous game controllers')
     if cfg.get("agent_harness", "legacy") not in {
         "legacy",
         "tool_contract_v1",
@@ -294,7 +295,9 @@ def episode_metrics(folder):
             if r.get("observation", {}).get("image")
         ][:8],
         "folder": str(folder),
-        "reward_valid": ep.get("delta_ppo", {}).get("valid", True),
+        "reward_valid": ep.get("mc_reward_validity", {}).get("valid", ep.get("delta_ppo", {}).get("valid", True)),
+        "reward_validity": ep.get("mc_reward_validity"),
+        "legacy_delta_valid": ep.get("delta_ppo", {}).get("valid", True),
     }
 
 

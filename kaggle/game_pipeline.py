@@ -184,7 +184,7 @@ def run(cfg, runtime, out, *, resume=None):
         ocr_worker=OCRProcess(sys.executable,bundle,site_dir=site)
         import atexit
         atexit.register(ocr_worker.close)
-        tool_ppo_rollout.MotorDelegatingAgent=install_classes(ocr=ocr_worker,preserve_controllers=True)[0]
+        tool_ppo_rollout.MotorDelegatingAgent=install_classes(ocr=ocr_worker,preserve_controllers=False)[0]
     from training.distributed_context import DistributedContext
     from training.joint_policy import Sample, parameter_digest
     from training.local_delta import targets

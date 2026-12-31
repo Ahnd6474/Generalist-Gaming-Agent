@@ -20,17 +20,25 @@ def sha(path):
 
 
 def validate():
+    import ast
     deployment=json.loads((OUT/'deployment.json').read_text(encoding='utf-8'))
     proof=json.loads((OUT/'preflight.json').read_text(encoding='utf-8'))
     if not proof['passed'] or proof['rejected']:raise ValueError('human/teacher grammar preflight failed')
-    if proof['notebook_sha256']!=deployment['notebook_sha256'] or sha(OUT/'deploy/human-mixed-sft.ipynb')!=deployment['notebook_sha256']:
+    notebook=OUT/'deploy'/deployment.get('notebook_name','human-mixed-sft.ipynb')
+    if proof['notebook_sha256']!=deployment['notebook_sha256'] or sha(notebook)!=deployment['notebook_sha256']:
         raise ValueError('notebook differs from preflight')
     if proof['human_manifest_sha256']!=deployment['human_manifest_sha256']:raise ValueError('human provenance changed')
+    embedded=None
+    if deployment.get('validate_embedded_sources'):
+        nb=json.loads(notebook.read_text(encoding='utf-8'))
+        code=next(''.join(c.get('source',[])) for c in nb['cells'] if ''.join(c.get('source',[])).startswith('SOURCES = '))
+        embedded=ast.literal_eval(code.splitlines()[0].split(' = ',1)[1])
     for name,expected in deployment['source_files_sha256'].items():
         p=ROOT/'kaggle'/name
         # Notebook embeds decoded source text; compare that same representation
         # rather than Windows CRLF bytes against normalized LF notebook text.
-        if p.is_file() and hashlib.sha256(p.read_text(encoding='utf-8').encode()).hexdigest()!=expected:
+        source=embedded[name] if embedded is not None else p.read_text(encoding='utf-8') if p.is_file() else None
+        if source is not None and hashlib.sha256(source.encode()).hexdigest()!=expected:
             raise ValueError('tested notebook source changed: '+name)
     if sha(deployment['human_archive_path'])!=deployment['human_archive_sha256']:raise ValueError('human archive changed')
     if deployment['ppo_enabled'] is not False:raise ValueError('PPO must remain off')
@@ -110,10 +118,12 @@ def monitor():
             log=OUT/'gpu-live.log';progress=parse_log(log) if log.exists() else {}
             checked(OUT,'gpu-experiment',version=version,kernel_status=status,**progress)
             if status.get('status') in {'COMPLETE','ERROR','CANCELLED','CANCELED','CANCEL_ACKNOWLEDGED'}:
-                output=OUT/'output';prefix='gga-human-mixed-results/'
+                output=OUT/'output';prefix=json.loads((OUT/'deployment.json').read_text()).get('result_prefix','gga-human-mixed-results/')
                 if status['status']=='COMPLETE':
                     for name in ['status.json','training-plan.json','sft-progress.json','comparison.json','analysis.md',
                                  'analysis.html','before.json','after.json','validation-before-sft.json','validation-after-sft.json']:
+                        fetch(api,'flowkite',version,name,output/name,slug=slug,prefix=prefix)
+                    for name in json.loads((OUT/'deployment.json').read_text()).get('extra_result_files',[]):
                         fetch(api,'flowkite',version,name,output/name,slug=slug,prefix=prefix)
                     folder=output/'checkpoints/sft-final'
                     fetch(api,'flowkite',version,'checkpoints/sft-final/checkpoint.json',folder/'checkpoint.json',slug=slug,prefix=prefix)
@@ -130,7 +140,9 @@ def monitor():
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--monitor',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--monitor',action='store_true');p.add_argument('--root',type=Path,default=OUT);a=p.parse_args()
+    OUT=a.root.resolve()
+    if not OUT.is_relative_to(ROOT/'.tools'):raise ValueError('project .tools run directory required')
     try:monitor() if a.monitor else submit()
     except Exception as error:
         checked(OUT,'blocked',error_type=type(error).__name__,reason=str(error).split('https://')[0][:500]);raise

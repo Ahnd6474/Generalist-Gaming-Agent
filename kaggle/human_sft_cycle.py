@@ -57,21 +57,28 @@ def run(cfg,out):
     teacher,teacher_sha=load_data(teacher_root)
     human,human_spec=load_human(human_root,allow_human_observed_inputs=True,
         expected_manifest_sha=cfg['human_manifest_sha256'])
+    rehearsal=[];rehearsal_root=None
+    if cfg.get('rehearsal_data'):
+        from observed_rehearsal import load_rehearsal
+        rehearsal_root=Path(cfg['rehearsal_data'])
+        rehearsal,_=load_rehearsal(rehearsal_root,cfg['rehearsal_manifest_sha256'])
     if set(r['game'] for r in teacher)!=set(cfg['retention_games']):raise ValueError('teacher game coverage differs')
-    if (set(r['seed'] for r in teacher+human)&set(cfg['eval_seeds'])):raise ValueError('real evaluation seed overlap')
+    if (set(r['seed'] for r in teacher+human+rehearsal)&set(cfg['eval_seeds'])):raise ValueError('real evaluation seed overlap')
     vpath=inside(teacher_root,'validation.jsonl')
     validation=fixed_validation([json.loads(s) for s in vpath.read_text(encoding='utf-8').splitlines()],
         cfg.get('validation_per_game',4),cfg['sampling_seed']+71)
     if any(r.get('split')!='validation' for r in validation):raise ValueError('fixed validation split differs')
-    if {r['id'] for r in teacher+human}&{r['id'] for r in validation}:raise ValueError('fixed validation leakage')
+    if {r['id'] for r in teacher+human+rehearsal}&{r['id'] for r in validation}:raise ValueError('fixed validation leakage')
     dump(out/'fixed-validation-ids.json',[r['id'] for r in validation])
     records=[(r,teacher_root,'existing-teacher') for r in teacher]+[(r,human_root,'human-observed') for r in human]
+    records += [(r,rehearsal_root,'executed-model-tracking-rehearsal') for r in rehearsal]*cfg.get('rehearsal_repeats',1)
     plan={'teacher_rows':len(teacher),'human_rows':len(human),'teacher_games':len({r['game'] for r in teacher}),
         'human_games':human_spec['games'],'roles':dict(Counter(r['role'] for r in teacher+human)),
         'teacher_manifest_sha256':teacher_sha,'human_manifest_sha256':cfg['human_manifest_sha256'],
         'validation_rows':len(validation),'validation_games':len({r['game'] for r in validation}),
         'epochs':cfg['human_sft_epochs'],'learning_rate':cfg['warmup_lr'],'ppo_enabled':False,
         'human_native_verification_claimed':False,'human_source_recordings_retained':True}
+    plan.update(rehearsal_unique_rows=len(rehearsal),rehearsal_effective_rows=len(records)-len(teacher)-len(human))
     dump(out/'training-plan.json',plan)
     print('HUMAN_SFT_PLAN',json.dumps(plan),flush=True)
     ctx=DistributedContext(0,1,gradient_backend='nccl');updates=[]
@@ -88,7 +95,7 @@ def run(cfg,out):
             validation_requests=[row_record(r,teacher_root) for r in validation]
             supervised_validation(p,validation_requests,out/'validation-before-sft.json')
             schedule=[(epoch,batch) for epoch in range(cfg['human_sft_epochs'])
-                for batch in training_schedule(teacher,human,cfg['minibatch_calls_per_rank'],cfg['sampling_seed'],epoch)]
+                for batch in training_schedule(records,[],cfg['minibatch_calls_per_rank'],cfg['sampling_seed'],epoch)]
             stopped=lambda:time.time()>stop_at
             for batch_index,(epoch,ids) in enumerate(schedule):
                 if stopped() or batch_index>=cfg.get('max_sft_batches',10000):break
@@ -114,6 +121,9 @@ def run(cfg,out):
             dump(out/'status.json',{'status':'running','phase':'after-evaluation','sft_optimizer_steps':len(updates),'ppo_enabled':False})
             after=evaluate(p,rollout,cfg,out,'after-human',ocr)
             dump(out/'after.json',after)
+            if cfg.get('export_control_analysis'):
+                from input_control_analysis import export
+                export(out,cfg)
             comparison=write(out,before,after,cfg,before_weights=initial_digest,after_weights=parameter_digest(p.model))
             dump(out/'status.json',{'status':'complete','phase':'finished','sft_executed':bool(updates),
                 'sft_optimizer_steps':sum(u['optimizer_steps'] for u in updates),

@@ -8,6 +8,10 @@ FIELDS = ('action_selection', 'coordinates', 'memory', 'arguments', 'communicati
 
 
 def field_name(path):
+    if path[:2] == ('args', 'box'):
+        return 'coordinates'
+    if path[:2] == ('args', 'frame_ids'):
+        return 'memory'
     if path == ('memory',):
         return 'memory'
     if path in {('op',), ('name',), ('agent',)} or (
