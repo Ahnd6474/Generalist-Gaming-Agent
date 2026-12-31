@@ -302,6 +302,7 @@ async def record_play(game,folder,*,seed,seconds,fps,stop,notes,update=lambda va
 def convert_plays(sessions,destination,*,make_zip=True,annotations=None):
     """Map every representable input to draft rows, with no quality screening."""
     from gga.protocol import normalize_key
+    from human_input_program import observed_program,project_pointer
     from human_play.episodes import load_index,locate,trajectory_chunks
     destination=Path(destination).resolve();destination.mkdir(parents=True,exist_ok=False)
     rows=[];unmapped=[];sources=[];controls=[];episodes=[];situations=[];episode_boundaries=[]
@@ -351,26 +352,16 @@ def convert_plays(sessions,destination,*,make_zip=True,annotations=None):
             elif e['kind']=='wheel':
                 target={'op':'tool','name':'scroll','args':{'dx':round(e.get('dx',0)),'dy':round(e.get('dy',0))}}
             else:
-                step={'keys':[normalize_key(k) for k in e.get('keys',[])],'buttons':e.get('buttons',[])}
-                if e.get('pointer') is not None:step.update(x=round(e['pointer'][0]*sx),y=round(e['pointer'][1]*sy))
-                if 'active_elapsed_s' in e:
-                    future=next((n for n in event_rows[index+1:] if n.get('active_segment')==e.get('active_segment')
-                        and 'active_elapsed_s' in n and ('performance_ms' in n or n.get('kind')=='pause_state')),None)
-                    delta=(future['active_elapsed_s']-e['active_elapsed_s'])*1000 if future else 100
-                else:
-                    future=next((n for n in event_rows[index+1:] if 'performance_ms' in n and not recorder_control(n)),None)
-                    delta=future['performance_ms']-e.get('performance_ms',0) if future else 100
-                # Use only this episode's next event for timing. At an inferred
-                # reset keep the normal short fallback instead of a new run's
-                # timing; the raw interval remains available for later audit.
-                if future and future.get('view_seq') in positions:
-                    future_episode,_=positions[future['view_seq']]
-                    if future_episode['id']!=episode['id']:delta=100
-                duration=max(50,min(1000,round(delta)))
-                step['duration_ms']=duration
-                steps=[step]
-                if step['keys'] or step['buttons']:steps.append({'keys':[],'buttons':[],'duration_ms':0})
-                target={'op':'tool','name':'sequence','args':{'steps':steps}}
+                def same_attempt_future():
+                    for n in event_rows[index+1:]:
+                        if n.get('kind')=='pause_state':yield n;break
+                        location=positions.get(n.get('view_seq'))
+                        if location and location[0]['id']!=episode['id']:break
+                        if location and not recorder_control(n):yield n
+                def pointer_at(n):
+                    return project_pointer(n.get('pointer'),css,size)
+                target,_=observed_program(e,same_attempt_future(),point=pointer_at,normalize_key=normalize_key,
+                    previous_held=f['capture_after'])
             held={k:f['capture_after'].get(k,[]) for k in ['keys','buttons','pointer']}
             if held.get('pointer'):held['pointer']=[round(held['pointer'][0]*sx),round(held['pointer'][1]*sy)]
             state={'game':{'description':meta['description'],'controls':meta['controls'],

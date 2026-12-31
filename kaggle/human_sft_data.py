@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import random
 import shutil
+from human_input_program import observed_program,project_pointer
 
 
 SCHEMA='gga-human-observed-sft-v1'
@@ -61,7 +62,7 @@ def choose_rows(rows,raw_events,*,per_game=128,per_situation=4,seed=2891000):
     for row in rows:
         event=raw_events[row['source_recording']][row['source_event']]
         kind=event['kind']
-        eligible=kind in {'pointerdown','wheel'} or kind=='keydown' and not event.get('repeat')
+        eligible=kind in {'pointerdown','pointerup','keyup','blur','wheel'} or kind=='keydown' and not event.get('repeat')
         # Pong's pointer position is a real controller. Idle cursor movement in
         # other games is still retained in the source, but does not dominate CE.
         if kind=='pointermove' and row['game']=='general_pong_v1':
@@ -73,7 +74,17 @@ def choose_rows(rows,raw_events,*,per_game=128,per_situation=4,seed=2891000):
     for game,groups in sorted(candidates.items()):
         pools=[]
         for _,values in sorted(groups.items()):
-            values=list(values);rng.shuffle(values);pools.append(values[:per_situation])
+            buckets=defaultdict(list)
+            for row in values:
+                kind=raw_events[row['source_recording']][row['source_event']]['kind']
+                category='release' if kind in {'keyup','pointerup','blur'} else 'motion' if kind=='pointermove' else 'press'
+                buckets[category].append(row)
+            for pool in buckets.values():rng.shuffle(pool)
+            balanced=[]
+            for i in range(per_situation):
+                for category in ['release','press','motion']:
+                    if i<len(buckets[category]) and len(balanced)<per_situation:balanced.append(buckets[category][i])
+            pools.append(balanced)
         rng.shuffle(pools);game_rows=[]
         # Round-robin scenarios instead of taking the first/longest attempt.
         for i in range(per_situation):
@@ -103,13 +114,16 @@ def prepare(converted,recordings,destination,*,per_game=128,per_situation=4,seed
         row=copy.deepcopy(raw);source=row['source_recording'];event=raw_events[source][row['source_event']]
         state=json.loads(row['messages'][0]['content'][0]['text']);ep=episodes[row['source_episode']]
         target=row['target']
-        if target.get('name')=='sequence':
-            sequence=target['args']['steps'];duration,proof=action_duration(event,
+        if event['kind']!='wheel':
+            from gga.protocol import normalize_key
+            frame=next(f for f in frames[source] if f['seq']==row['source_view_seq'])
+            css=frame['capture_after'].get('viewport',{'width':state['game']['width'],'height':state['game']['height']})
+            def point(e):
+                return project_pointer(e.get('pointer'),css,(state['game']['width'],state['game']['height']))
+            target,proof=observed_program(event,
                 (e for e in event_lists[source] if e['event_id']>event['event_id'] and
-                 ep['start_frame']<=e.get('view_seq',-1)<=ep['end_frame']))
-            target['args']['steps']=[{**sequence[0],'duration_ms':duration}]
-            # The finite input program is a measured human control prefix;
-            # never label a held-key release that was not actually observed.
+                 ep['start_frame']<=e.get('view_seq',-1)<=ep['end_frame']),point=point,normalize_key=normalize_key,
+                 previous_held=state.get('held'))
         else:
             proof={'source':'observed-wheel-input'}
             frame=next(f for f in frames[source] if f['seq']==row['source_view_seq'])
@@ -143,7 +157,8 @@ def prepare(converted,recordings,destination,*,per_game=128,per_situation=4,seed
                 'human_used_agent_tools':False})
         values.append(row)
     target=destination/'train.jsonl';target.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in values),encoding='utf-8');files['train.jsonl']=sha(target)
-    report={'schema':SCHEMA,'preparer_sha256':sha(__file__),'rows':len(values),'games':dict(Counter(r['game'] for r in values)),
+    report={'schema':SCHEMA,'preparer_sha256':sha(__file__),'input_program_sha256':sha(Path(__file__).with_name('human_input_program.py')),
+        'input_representation':'observed-state-transitions-v2','rows':len(values),'games':dict(Counter(r['game'] for r in values)),
         'source_recordings':len(raw_proofs),'source_raw_files_sha256':raw_proofs,
         'source_converted_manifest_sha256':sha(converted/'manifest.json'),'files_sha256':files,
         'sampling':{'per_game':per_game,'per_situation':per_situation,'seed':seed,'success_filter':False},

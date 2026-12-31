@@ -89,10 +89,16 @@ class HumanRecordingTests(unittest.TestCase):
             path.write_text(json.dumps(frame)+'\n',encoding='utf-8')
             events=raw/'events.jsonl';values=[json.loads(s) for s in events.read_text(encoding='utf-8').splitlines()]
             values[0]['pointer']=[30,40]
+            values.append({'event_id':4,'kind':'pointerdown','buttons':['left'],'keys':[],
+                           'pointer':[30,40],'performance_ms':350,'view_seq':0,'trusted':True})
             events.write_text(''.join(json.dumps(v)+'\n' for v in values),encoding='utf-8')
             convert_plays([raw],root/'converted')
-            row=json.loads((root/'converted/train.jsonl').read_text(encoding='utf-8').splitlines()[0])
-            self.assertEqual([row['target']['args']['steps'][0]['x'],row['target']['args']['steps'][0]['y']],[60,80])
+            rows=[json.loads(s) for s in (root/'converted/train.jsonl').read_text(encoding='utf-8').splitlines()]
+            row=rows[0]
+            self.assertNotIn('x',row['target']['args']['steps'][0])
+            self.assertNotIn('y',row['target']['args']['steps'][0])
+            pointer=next(r for r in rows if r['source_event']==4)
+            self.assertEqual([pointer['target']['args']['steps'][0]['x'],pointer['target']['args']['steps'][0]['y']],[60,80])
             self.assertEqual(json.loads(row['messages'][0]['content'][0]['text'])['held']['pointer'],[60,80])
             self.assertEqual(json.loads(events.read_text(encoding='utf-8').splitlines()[0])['pointer'],[30,40])
 
