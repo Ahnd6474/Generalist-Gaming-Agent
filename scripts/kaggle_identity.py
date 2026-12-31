@@ -46,9 +46,13 @@ def api_for(username=None):
         # account's ~/.kaggle/access_token. Leave that original file intact.
         empty_token=config/'empty-access-token'
         if not empty_token.exists():empty_token.write_text('',encoding='utf-8')
-        os.environ['KAGGLE_API_TOKEN']=str(empty_token)
         os.environ.pop('KAGGLE_TOKEN',None)
-        os.environ['KAGGLE_USERNAME']=username;os.environ['KAGGLE_KEY']=key
+        if key.startswith('KGAT_'):
+            os.environ['KAGGLE_API_TOKEN']=key
+            os.environ.pop('KAGGLE_USERNAME',None);os.environ.pop('KAGGLE_KEY',None)
+        else:
+            os.environ['KAGGLE_API_TOKEN']=str(empty_token)
+            os.environ['KAGGLE_USERNAME']=username;os.environ['KAGGLE_KEY']=key
     from kaggle.api.kaggle_api_extended import KaggleApi
     api=KaggleApi();api.authenticate()
     return api
