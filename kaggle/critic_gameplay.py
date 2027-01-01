@@ -92,12 +92,17 @@ def repair_lifecycle_reader(game):
 
 
 @contextmanager
-def native_lifecycle_readers(rollout):
+def native_lifecycle_readers(rollout,*,credit=False):
     original = rollout.get_game
     from training import delta_telemetry
     from tower_environment import compose_hooks
     original_delta=delta_telemetry.instrument_delta
-    delta_telemetry.instrument_delta=lambda game:compose_hooks(original_delta(game))
+    def instrument(game):
+        if credit:
+            from memory_credit_environment import instrument as memory_instrument
+            game=memory_instrument(game)
+        return compose_hooks(original_delta(game))
+    delta_telemetry.instrument_delta=instrument
     rollout.get_game = lambda *args, **kwargs: repair_lifecycle_reader(original(*args, **kwargs))
     try:
         yield
@@ -179,7 +184,7 @@ def play(policy,rollout,cfg,out,case,label,ocr,*,learn):
         'train_seeds':[case['seed']] if learn else [],'eval_seeds':[] if learn else [case['seed']],
         'sampling_seed':case['sampling_seed'],'save_rollout_tensors':False}
     try:
-        with native_lifecycle_readers(rollout), native_only_startup(rollout,ecfg['startup_reward']):
+        with native_lifecycle_readers(rollout,credit=bool(cfg.get('credit_assignment'))), native_only_startup(rollout,ecfg['startup_reward']):
             ep,samples,_=rollout.play_aligned_episode(view,out,ecfg,game_id=case['game'],seed=case['seed'],label=label,learn=learn)
     except Exception:
         if not view.context_episode_blocked:raise
