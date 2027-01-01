@@ -1,5 +1,7 @@
 # 실험과 검증 기록
 
+[정책200422 PPO 퇴행 감사](outcome_ppo_failure_audit.md): 148판의 저장된 보상을 완전히 재현하고 Tower·Target의 호출별 advantage·실행 trace·replay 계획을 대조했다. 총보상 누락보다 성공 자료 부족, 미시작 역유인, value 오차와 seed 우선순위의 문제를 확인했으며 추가 학습은 실행하지 않았다.
+
 각 실험의 구성·게시본·실제 결과를 모아 둔다. 기본 실행 방법은 [전체 게임 파이프라인](game_pipeline.md)을 따른다. 아래 기록의 정책 번호와 게시 버전은 개별 실험 기준이며, 현재 실행 중인 프로세스를 뜻하지 않는다.
 
 [공개 객체 기반 교정 SFT+PPO](grounded_learning.md)를 추가했다. 현재 공개 객체·실제 UI 문구·조작 설명에 맞는 후보와 실패 지점을 사용한다. 고유 교정/시연64개 이상과 별도 시드 검증 문턱을 통과한 뒤 SFT하고, 새 정책으로 다시 수집해 PPO한다. [새 노트북](../kaggle/grounded_learning_pipeline.ipynb)은 RTX Pro6000·Internet OFF로 제출했으며 실제 학습/32판 비교 결과는 아직 미확정이다.
@@ -201,3 +203,43 @@
 [분기 학습 파일럿](branch_learning.md)은 별도 `kaggle/branch_learning_pipeline.ipynb`에서 실행한다. 실제 정책944를 초기화하고 reference258·KL 제어를 유지하며, 실제 궤적의 후보4~6개 비교·Monte Carlo advantage PPO·강제 대안 교정 SFT를 분리한다. [첫24판 비교](branch_learning_results.md)는 개선이 없었고, 유효 PPO 응답1개·2step 및 교정 정답0개로 학습 신호 부족을 확인했다. 기존 전체 게임 workflow와 원본 checkpoint는 유지한다.
 
 앞선 고정 평가: 정책944 가중치를 고정한 [Memory·Target 교정 비교](context_trace_results.md)를 완료했다. 문맥·형식 오류는 최종4판 모두0회였지만 Memory0·0점이 남았다. 이 평가에서는 학습하지 않았으며, 이후의 짧은 분기 학습은 위 별도 파일럿에서 진행한다. 아래는 전체 workflow의 기능 설명이다.
+
+## 전체 배치·신호 안정화·조회 귀속·연속 PPO 기록
+
+아래는 정리 전 README와 파이프라인 안내의 단계별 기록이다. 준비·대기·완료·보류 문구는 각 모델·계정·시각의 상태이며 현재 실행으로 일반화하지 않는다. 실제 단계는 해당 세션 영수증·상태 파일·원본 로그를 확인한다.
+
+현재 요청은 [정책230601 추가3라운드 PPO](credit_long_ppo.md)다. hyeonsoo15의2라운드 이후 flowkite의1라운드로 이어가며 매 업데이트37게임·98판·전체 유효 호출을 유지한다. 각 업데이트 체크포인트와 학습 상태를 보존하고, 기존3개·새3개 시드의4게임24판으로 비교한다. 실제 실행 상태는 `.tools/credit-long-ppo-v1/continuation-status.json` 및 각 세션의 영수증·로그가 근거다.
+
+최신 [조회 귀속·Memory 교정 결과](verified_call_credit.md#완료-결과)는 정책230601·98개 계획·전체 배치1회·사후12판 평가까지 완료됐다. 이번 gradient SNR3.477·분할cosine0.714이며 Memory가 직전0·0·0에서2·1·0으로 회복했다.12쌍 평균은0.045588로 직전220501보다 높지만 시작200420보다5.3% 낮아 전체 개선으로 판정하지 않는다. 체크포인트11파일 SHA·감사ZIP CRC를 확인했고 자동 추가 학습·승격은 하지 않는다. 아래 준비·실행 중 문구는 이전 진행 기록이다.
+
+최신 작업은 [조회 귀속·Memory turn 교정 PPO](verified_call_credit.md)다. 조회의 미래 team return을 제거하고 검증된 클릭 연결에만 제한된 credit을 주며, Memory의 실제 pair·틀린 짝·무효 반복 입력을 분리한다. 기존99개 trace에서 조회84개 중25개가 받던 양의 미래 보상을 근거 없는 credit으로 유지하지 않았고, Memory pair 보상0.125는 보존했다. 같은200420·98개 계획·1step 조건의 노트북을 준비하며 실제 접수·학습·평가 근거는 `.tools/verified-credit-ppo-v1/`에 둔다. 인과적 COMA나 성능 개선을 구현 완료만으로 주장하지 않는다.
+
+최신 [저비용 신호 안정화의 실제 결과](low_compute_signal_quality.md#후속-완료-결과)는 정책220501·98판·전체 배치1회·사후12판 평가까지 완료됐다. loss−0.02109, gradient norm0.0672이나 추정SNR0.198·분할cosine0.121로 안정성이 충분하지 않았고, 실제 평균 점수는 시작200420 대비65.4% 하락했다. Memory는0·0·0으로 퇴행했다. 체크포인트11파일 SHA·감사ZIP CRC를 검증했으며 후속 정책을 개선 모델로 승격하지 않는다. 아래의 준비·대기 문구는 해당 실험의 이전 진행 기록이다.
+
+최신 변경은 [저비용 PPO 신호 안정화](low_compute_signal_quality.md)다. 과거 scale 고정·확대 상한4배·검증된 공개-state CPU baseline·게임 간 gradient 진단·실제 업데이트 이동량 검사를 연결했다. CPU 시드 분리 실험에서 advantage95백분위3.604→0.7256, 절댓값3초과365→22호출이며 추가 모델 호출은0회였다. baseline은 모두 검증 미달로 아직 적용하지 않는다. 현재 전체 배치 PPO의 평가를 보존하고 완료·회수 후98판 예산의 후속1라운드를 준비·접수하도록 구성한다. CPU 수치와 실제 게임 성능 개선을 구분하며 최신 증거는 `.tools/signal-quality-ppo-v1/`에 둔다.
+
+최신 변경은 [성공 개수 제한 제거와 전체 배치 PPO](ppo_batch_stability.md)다. 기존98판·37게임의4,033유효 호출을 한 optimizer step에 누적하고, 시드별 실제 gradient 분산·두 시드 묶음의 방향 일치도·ESS를 추가 측정한다. 성공 수는 관찰 지표이며 업데이트를 막지 않는다. 정책200420과 원래 보상·행동 확률을 유지한다.120개 검사와 독립 startup을 통과했으며 최신 접수·실행 상태는 `.tools/full-buffer-ppo-v1/` 기준이다. 아래 성공 문턱과 추가 Target 수집은 대체된 이전 실행 기록이다.
+
+최신 요청은 [보상·critic·potential·replay를 수정한 짧은 PPO](guarded_outcome_ppo.md)다. 정책200420에서 시작해 매 라운드37게임 기본74판과 Tower18판·Target6판을 추가 수집한다. 검증된 성공 시드가 두 게임 각각2개 이상이어야 전체37게임을 포함한 업데이트를 수행하며, 실패 판도 보존한다.114개 검사·실제 브라우저 검사를 통과했고 실제 접수/진행 상태는 `.tools/guarded-outcome-ppo-v1/`의 영수증과 로그에서 확인한다. 아래200422 완료 결과는 이전 실행이다.
+
+첫98판은 Tower성공4시드·Target성공1시드로 끝나 PPO0회에서 정상 보류했다.98개tensor 버퍼·체크포인트를 검증하고 재사용하면서 Target24판만 추가하는 [후속 실행](https://www.kaggle.com/code/hyeonsoo15/gga-guarded-target-continuation)을 2026-12-31 09:37:09 UTC에 접수했다. 성공 문턱·37게임/업데이트·동일3시드 비교를 유지하며, 최신 상태는 `.tools/guarded-target-continuation-v1/`의 영수증과 로그가 근거다.
+
+최근 [전체 게임 PPO의 완료 결과](outcome_cost_ppo_results.md)는 정책200420→200422,148판 수집·PPO12회·동일3시드 사후12판 평가다. Target·Tower·Asteroid 점수는 낮아졌고 Memory는 같아 전체 개선은 확인되지 않았다. 실제 Tower 배치2→1·처치점수34→20을 trace로 확인했고, 최종 체크포인트11파일 SHA와 감사ZIP CRC를 검증했다. 현재 추가 학습이나 기본 모델 교체는 하지 않았다. [당시 설정과 수정 이력](outcome_cost_ppo.md), 원본 기록은 `.tools/outcome-cost-ppo-v2/`에 보존한다.
+
+[PPO 퇴행 원인 감사](outcome_ppo_failure_audit.md): 148판의 보상·advantage를 재계산해 총보상 누락은 없음을 확인했다. Tower의 미시작 역유인·처치 성공 자료0판, Target의 두 번째 라운드40호출 전부 음의 advantage, 부정확한 critic과 replay 초기 우선순위 문제를 원본 trace로 분석했다. Potential의 보존식은 맞지만 baseline 버전 정합성과 품질 검증이 부족했다. 새 학습은 시작하지 않았다.
+
+### 파이프라인에 기록된 앞선 구성
+
+현재 요청은 [정책230601의 추가3라운드](credit_long_ppo.md)다.37게임·98판을 매 업데이트에 포함하고, 두 계정의 GPU 잔여 시간을 이용해2+1라운드로 순차 재개한다. 기존·새3시드씩 총24판의4게임 평가를 수행한다. 체크포인트·optimizer·critic·신호 통계·replay를 검증해 이어가며 최신 접수·학습 상태는 `.tools/credit-long-ppo-v1/`의 기록을 따른다.
+
+최신 작업은 [조회 귀속과 Memory 입력 결과 교정](verified_call_credit.md)이다. 과거 trace 검증 뒤 정책200420에서37게임·98개 계획의 짧은 PPO를 준비한다. 실제 상태는 `.tools/verified-credit-ppo-v1/`의 영수증·실행 로그·같은3시드 평가로 판단한다. 아래 완료·대기 문구는 앞선 실험 기록이다.
+
+최신 작업은 [저비용 신호 안정화 후속 실험](low_compute_signal_quality.md)이다. 실행 중인 전체 배치 PPO는 그대로 끝내고, 회수된 같은 시드 평가로 시작 모델을 고른다. 고정 historical scale·검증형 CPU baseline·gradient 충돌/업데이트 진단을 적용한98판1라운드 노트북은 `.tools/signal-quality-ppo-v1/`에서 관리한다. 초안 준비와 실제 GPU 접수는 receipt로 구분한다.
+
+최신 실행은 [성공 개수 제한 없는 전체 배치 PPO](ppo_batch_stability.md)다. 정책200420의 기존98판·4,033유효 호출 전체를 한 step에 사용하고 독립 시드별 gradient 안정성을 측정한다. 첫 업데이트 전에 성공 수집을 추가 요구하지 않는다. 실제 상태는 `.tools/full-buffer-ppo-v1/`에서 확인하며 아래 성공 문턱·Target 추가 실행은 이전 기록이다.
+
+최신 작업은 [수정한 짧은 PPO](guarded_outcome_ppo.md)다. 정책200420·게임별 critic 품질 gate·동기화한Φ/baseline·게임별 비용 예산·분리된 replay pool·모델 직접 성공 수집을 연결한다. 첫98판은 Tower 성공4시드·Target 성공1시드로 PPO0회에서 보류했다. 자료를 재사용해 Target24판을 추가하는 후속 실행을 접수했으며, 최신 상태는 `.tools/guarded-target-continuation-v1/`에서 확인한다. 실패도 유지하며 각 optimizer step에37게임을 포함하고 같은3시드에서4게임 전후를 비교한다. 아래는 이전 실험 이력이다.
+
+최근 [전체 게임 PPO 실행](outcome_cost_ppo_results.md)은 정책200422·optimizer12회·사후12판 평가까지 완료됐다. Target·Tower·Asteroid 점수는 낮아졌고 Memory는 같았다. 최종 체크포인트11파일과 감사ZIP 검증을 마쳤으며, 현재 추가 학습이나 자동 모델 승격은 하지 않는다.
+
+[퇴행 원인 감사](outcome_ppo_failure_audit.md)에서 보상 합계·potential·on-policy replay의 실제 연결과 호출별 advantage를 재현했다. 보상 순서·critic 품질·성공 자료 부족·replay 우선순위의 문제를 분리했으며, 감사 도구는 `scripts/audit_outcome_ppo_failure.py`다. 이번 조사는 학습 설정 변경이나 새 GPU 실행을 포함하지 않는다.

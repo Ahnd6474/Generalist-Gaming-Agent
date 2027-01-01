@@ -1,9 +1,16 @@
 # 전체 게임 생성·학습·실플레이 분석
 
+[정책230601 연속3라운드 구성](credit_long_ppo.md)은37게임·98판의 모든 유효 호출을 매 업데이트에 포함한다. 검증된 체크포인트·optimizer·critic·신호 이력·replay를 세션 간 인계하고, 기존·새 시드 각3개의4게임 평가로 비교한다. 실제 진행은 `.tools/credit-long-ppo-v1/`의 시각·버전별 영수증과 로그를 확인한다.
+
+[조회·Memory 귀속](verified_call_credit.md), [전체 배치 진단](ppo_batch_stability.md), [저비용 신호 안정화](low_compute_signal_quality.md)의 변경과 실제 결과를 구분해 읽는다. 준비·대기·완료가 섞인 이전 안내는 [실험 기록](experiments.md)에 보존했다.
+
 현재 코드 경로는 아래처럼 나뉜다. 각 노트북은 해당 실험의 입력 manifest·모델·하네스·시드·시간 조건을 고정한다. 이전 보고서의 “실행 중” 문구는 현재 프로세스 상태의 근거가 아니며, 시각·계정·버전이 일치하는 status·영수증·로그를 확인한다.
 
 | 구성 | 코드·안내 |
 |---|---|
+| 세션 간 연속3라운드·고정/새 시드 평가 | [설정·상태 확인](credit_long_ppo.md) · `kaggle/credit_long_ppo.ipynb` |
+| 조회·Memory turn별 보상 귀속 | [검증 기준·실제 결과](verified_call_credit.md) · `kaggle/verified_call_credit.py` |
+| 전체 배치 gradient·고정 scale·CPU baseline | [진단](ppo_batch_stability.md) · [품질 조건](low_compute_signal_quality.md) |
 | 모델이 선택한 입력·도구 실행 | [모델 소유 행동](model_owned_actions.md) · `kaggle/policy_owned_harness.py` |
 | 문맥 초과 후 목표·기억·child 스택 복구 | [구현·실제 결과](context_recovery_results.md) · `kaggle/context_recovery.py` |
 | 전체 게임 task/cost·potential·seed replay PPO | [정책200420 구성](outcome_cost_ppo.md) · `kaggle/outcome_cost_ppo.ipynb` |

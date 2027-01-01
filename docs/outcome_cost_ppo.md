@@ -1,5 +1,7 @@
 # 정책200420: potential shaping·seed replay·전체 게임 PPO
 
+**실행 완료:** [정책200422의 실제 게임 비교 결과](outcome_cost_ppo_results.md).148판 수집·PPO12회·사후12판 평가를 마쳤고 전체 개선은 확인되지 않았다. 최종11파일과 감사ZIP을 검증·보존했으며 현재 추가 학습은 실행하지 않는다. 아래는 설정과 오류 수정 이력이다.
+
 사용자 요청에 따라 PBRS와 PLR식 seed replay를 모두 켠다. RUDDER는 이번 실행에 포함하지 않는다. 최신 수정 실행은 `.tools/outcome-cost-ppo-v2/`의 영수증·로그가 근거다. 버전1은 아래 초기화 오류로 중단됐다. 이 문서의 설정은 GPU 학습 완료나 성능 개선의 증거가 아니다.
 
 2026-12-30 18:37:25 UTC에 [hyeonsoo15 노트북 버전1](https://www.kaggle.com/code/hyeonsoo15/gga-outcome-cost-all-game-ppo)을API로 접수했다. 배포 전 최종101개 검사와 실제Chromium1배속 검사를 통과했다. 접수 직후에는GPU optimizer 실행을 아직 관찰하지 않았다.

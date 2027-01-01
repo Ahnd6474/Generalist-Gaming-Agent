@@ -2,7 +2,9 @@
 
 공개 게임 화면과 조작 설명을 받아 모델이 입력·도구·하위 에이전트 호출을 선택하는 학습·평가 프로젝트다. 기본 실행 경로는 [모델 소유 행동 하네스](docs/model_owned_actions.md)이며, 과거 자동 제어기를 포함한 점수와 구분한다.
 
-가장 최근 추가된 구성은 [정책200420의 전체 게임 PPO·potential·seed replay](docs/outcome_cost_ppo.md)다.37게임×2판을 수집한 뒤 모든 게임을 포함하는 PPO 업데이트를 수행하고 Tower를1배속으로 고정한다. 접수·GPU 배정·실제 수집·optimizer 진행은 `.tools/outcome-cost-ppo-v2/`의 영수증과 로그에서 기록 시각·버전을 확인한다. 코드 준비나 과거 테스트 통과를 새 학습 완료로 해석하지 않는다.
+후속 구성은 [정책230601 추가3라운드 PPO](docs/credit_long_ppo.md)다. 매 업데이트37게임·98판·전체 유효 호출을 유지하며 체크포인트·optimizer·critic·신호 통계·replay를 검증해 세션 간 이어간다. 기존3개·새3개 시드의4게임24판으로 비교한다. 실제 실행 단계는 `.tools/credit-long-ppo-v1/continuation-status.json`과 각 세션의 기록 시각·버전이 일치하는 영수증·로그를 확인한다.
+
+앞선 [조회 귀속·Memory 교정 결과](docs/verified_call_credit.md#완료-결과), [저비용 신호 결과](docs/low_compute_signal_quality.md#후속-완료-결과), [전체 게임 PPO 결과](docs/outcome_cost_ppo_results.md)는 별도 보고서에 보존했다. 일부 게임의 회복과 전체 점수 퇴행을 구분하며 자동 모델 승격이나 새 학습 완료를 코드 준비만으로 주장하지 않는다.
 
 실행 방법과 설정은 [파이프라인 안내](docs/game_pipeline.md), 완료·중단·재개 결과는 [실험 기록](docs/experiments.md)에 모았다. 각 보고서의 모델 번호·계정·시드·시간 조건을 확인하며 서로 다른 하네스·배속의 점수를 직접 비교하지 않는다.
 
@@ -10,6 +12,9 @@
 
 | 목적 | 실행 파일 | 설명 |
 |---|---|---|
+| 정책230601 연속3라운드 PPO | [credit_long_ppo.ipynb](kaggle/credit_long_ppo.ipynb) | [세션 인계·평가 조건](docs/credit_long_ppo.md) |
+| 조회·Memory 보상 귀속 | [verified_credit_ppo.ipynb](kaggle/verified_credit_ppo.ipynb) | [귀속 기준·실제 결과](docs/verified_call_credit.md) |
+| 전체 배치·신호 진단 | [full_buffer_ppo.ipynb](kaggle/full_buffer_ppo.ipynb) · [signal_quality_ppo.ipynb](kaggle/signal_quality_ppo.ipynb) | [배치 안정성](docs/ppo_batch_stability.md) · [신호 품질](docs/low_compute_signal_quality.md) |
 | 전체 게임 PPO·potential·seed replay | [outcome_cost_ppo.ipynb](kaggle/outcome_cost_ppo.ipynb) | [보상·수집·저장 조건](docs/outcome_cost_ppo.md) |
 | 순차 MC PPO·재개 | [sequential_mc_ppo.ipynb](kaggle/sequential_mc_ppo.ipynb) | [전체 게임 순차 실행](docs/sequential_mc_ppo.md) · [공간 복구](docs/sequential_ppo_storage_recovery.md) |
 | 게임 균형·main 사슬 SFT | [balanced_chain_sft.ipynb](kaggle/balanced_chain_sft.ipynb) · [chain_replay_repair_sft.ipynb](kaggle/chain_replay_repair_sft.ipynb) | [균형 학습](docs/balanced_chain_sft.md) · [엄격한 재생 복구](docs/chain_replay_repair.md) |
