@@ -176,7 +176,13 @@ def update(policy,records,cfg,*,stop=None,max_steps=None):
                     if all_games else sum(r['weight'] for r in chosen))
                 if all_games and not any(abs(r['advantage'])>1e-12 for r in chosen):continue
                 policy.optimizer.zero_grad(set_to_none=True);loss_total=kl_total=clip_total=0.;tokens=0
+                probe=None
+                if cfg.get('batch_diagnostics') and epoch==0 and steps==0:
+                    from batch_stability import GradientProbe,key
+                    chosen=sorted(chosen,key=lambda r:(*key(r),r['episode'],r['sample'].id))
+                    probe=GradientProbe(params,chosen,cfg['sampling_seed']+version)
                 for ri,r in enumerate(chosen):
+                    if probe is not None:probe.begin(r)
                     if all_games and abs(r['advantage'])<=1e-12:continue
                     if stop and stop():raise InterruptedError('PPO buffer rollback before session boundary')
                     s=r['sample']
@@ -204,13 +210,42 @@ def update(policy,records,cfg,*,stop=None,max_steps=None):
                     if cfg.get('require_all_game_gradients') and (ri+1)%25==0:
                         print('CALL_PPO_ACCUMULATE',__import__('json').dumps({'epoch':epoch,'next_step':steps+1,
                             'completed_calls':ri+1,'effective_batch_calls':len(chosen),'games':len({r['game'] for r in chosen})}),flush=True)
+                diagnostic=probe.finish() if probe is not None else None
+                if diagnostic is not None:
+                    print('CALL_PPO_BATCH_DIAGNOSTIC',__import__('json').dumps(diagnostic),flush=True)
+                del probe
                 grad=float(torch.nn.utils.clip_grad_norm_(params,cfg.get('max_grad_norm',.5),error_if_nonfinite=True))
                 policy.optimizer.step();steps+=1
+                movement=None
+                if cfg.get('signal_quality'):
+                    delta=base=0.
+                    for n,p in policy.model.named_parameters():
+                        if n not in policy.names:continue
+                        old=saved['parameters'][n].float();now=p.detach().cpu().float()
+                        delta+=float((now-old).double().square().sum());base+=float(old.double().square().sum())
+                    movement={'relative_lora_l2_change':math.sqrt(delta/max(base,1e-30)),
+                        'lora_delta_l2':math.sqrt(delta),'post_update_probes':[],'diagnostic_only':True}
+                    # Four frozen-prefix probability checks, no game/model generation.
+                    for game in cfg.get('sequential_eval_games',[])[:4]:
+                        r=next((r for r in chosen if r['game']==game and abs(r['advantage'])>1e-12),None)
+                        if r is None:continue
+                        sample=r['sample'];proximal=(prepared[id(sample)][0] if correction_mode=='decoupled_token_is' else sample.old_logps)
+                        with torch.no_grad():
+                            distribution=policy.log_distribution(sample,training=False)
+                            post=distribution.gather(-1,sample.tokens.to(distribution.device)[:,None]).squeeze(-1).cpu()
+                        free=proximal < -1e-7;difference=post-proximal
+                        if not torch.isfinite(difference).all():raise FloatingPointError('invalid post-update probe')
+                        movement['post_update_probes'].append({'game':game,'sample_id':sample.id,
+                            'free_tokens':int(free.sum()),'mean_abs_logp_change':float(difference[free].abs().mean()) if free.any() else 0.,
+                            'outside_clip_fraction':float(((difference.exp()-1).abs()[free]>cfg['clip_ratio']).float().mean()) if free.any() else 0.})
+                    print('CALL_PPO_UPDATE_MOVEMENT',__import__('json').dumps(movement),flush=True)
                 row={'step':steps,'epoch':epoch,'loss':loss_total,'gradient_norm':grad,'old_kl_diagnostic':kl_total/max(1,tokens),
                     'clip_fraction':clip_total/max(1,tokens),'kl_estimator':'sampled k3, free tokens',
                     'kl_used_for_stop':False,'fixed_reference_penalty':0.,'rollout_correction':correction_mode,
                     'games':sorted({r.get('game','unknown') for r in chosen}),'game_count':len({r.get('game','unknown') for r in chosen}),
                     'effective_batch_calls':len(chosen),'nonzero_advantage_game_count':len({r.get('game','unknown') for r in chosen if abs(r['advantage'])>1e-12})}
+                if diagnostic is not None:row['batch_diagnostic']=diagnostic
+                if movement is not None:row['update_movement']=movement
                 reports.append(row);print('CALL_PPO_STEP',__import__('json').dumps(row),flush=True)
                 if max_steps and steps>=max_steps:break
                 # A clipping-based saturation guard, not a target-KL rejection.
