@@ -100,8 +100,19 @@ def _snapshot():
         'storage':parsed.get('CALL_PPO_STORAGE',[None])[-1],
         'storage_guards':parsed.get('CALL_PPO_STORAGE_GUARD',[]),
         'latest_gradient_accumulation':parsed.get('CALL_PPO_ACCUMULATE',[None])[-1],
+        'batch_diagnostics':parsed.get('CALL_PPO_BATCH_DIAGNOSTIC',[]),
+        'signal_quality':parsed.get('CALL_PPO_SIGNAL_QUALITY',[]),
+        'signal_next':parsed.get('CALL_PPO_SIGNAL_NEXT',[]),
+        'update_movement':parsed.get('CALL_PPO_UPDATE_MOVEMENT',[]),
+        'verified_call_credit':parsed.get('CALL_PPO_VERIFIED_CREDIT',[]),
         'level_replay_plans':parsed.get('CALL_PPO_LEVEL_PLAN',[]),
         'value_and_cost_updates':parsed.get('OUTCOME_PPO_VALUE_AND_COST',[]),
+        'verified_progress':parsed.get('CALL_PPO_VERIFIED_PROGRESS',[]),
+        'success_gates':parsed.get('CALL_PPO_SUCCESS_GATE',[]),
+        'success_progress':parsed.get('CALL_PPO_SUCCESS_PROGRESS',[]),
+        'critic_quality_gates':parsed.get('CALL_PPO_CRITIC_QUALITY',[]),
+        'inherited_buffer':parsed.get('CALL_PPO_BUFFER_REUSE',[None])[-1],
+        'buffer_copy':parsed.get('CALL_PPO_BUFFER_COPY',[None])[-1],
         'repair_stage':parsed.get('REPAIR_STAGE',[None])[-1],
         'repair_selection':parsed.get('REPAIR_SELECTED',[None])[-1],
         'repair_evaluations':parsed.get('REPAIR_EVAL',[]),
@@ -150,6 +161,17 @@ def _snapshot():
         except Exception as error:errors.append({'file':folder,'error':type(error).__name__})
     if sequential and (output/'sequential-state.json').is_file():
         sequence=json.loads((output/'sequential-state.json').read_text())
+        if deployment['config'].get('retrieve_round_checkpoints'):
+            for round_index in range(1,sequence['round']+1):
+                folder=f'checkpoints/round-{round_index}';target=output/folder
+                try:
+                    fetch(api,owner,r['version'],folder+'/checkpoint.json',target/'checkpoint.json',slug=slug,prefix=prefix)
+                    cert=json.loads((target/'checkpoint.json').read_text())
+                    for name,want in cert['files_sha256'].items():
+                        path=(target/name).resolve()
+                        if not path.is_relative_to(target.resolve()):raise ValueError('unsafe round checkpoint output')
+                        fetch(api,owner,r['version'],folder+'/'+name,path,want,slug=slug,prefix=prefix)
+                except Exception as error:errors.append({'file':folder,'error':type(error).__name__})
         if sequence['stage'] in {'collect','update'}:
             name=f'round-buffers/round-{sequence["round"]:04d}/manifest.json'
             try:

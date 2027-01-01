@@ -354,7 +354,7 @@ class SequentialLoop:
         self.state['status'] = 'running'
         if cfg.get('level_replay') and 'level_replay_state' not in self.state:
             from level_replay import initial
-            self.state['level_replay_state']=initial(cfg)
+            self.state['level_replay_state']=__import__('copy').deepcopy(cfg.get('initial_level_replay_state') or initial(cfg))
         self.state.pop('collection_error', None)
         self.state.pop('pause_reason', None)
         self.save()
@@ -447,13 +447,31 @@ class SequentialLoop:
             if len(buffer.entries) != len(cases):
                 raise ValueError('partial collection must never enter PPO')
             records, metrics = buffer.load()
+            if self.cfg.get('advantage_mode')=='task-cost-state-value-v2':
+                from guarded_outcome_reward import success_gate
+                observed=success_gate(metrics,self.cfg)
+                progress={'games':{g:{'successful_seeds':v['successful_seeds']} for g,v in observed['games'].items()},
+                    'all_failed_trials_retained':True,'success_counts_block_updates':False}
+                write_json(buffer.root/'success-progress.json',progress)
+                print('CALL_PPO_SUCCESS_PROGRESS',json.dumps(progress),flush=True)
+                # Success counts are descriptive, never an optimizer admission rule.
+                self.state['success_progress']=progress
             report = coverage(records, self.cfg['train_games'], metrics)
             if self.cfg.get('require_all_game_gradients'):
                 missing=[g for g,r in report.items() if not r['eligible_calls']]
                 if missing:
                     self.state['missing_gradient_games']=missing;self.save()
                     return self.pause('no eligible policy calls for some games; partial-game update blocked')
-            if self.cfg.get('advantage_mode')=='task-cost-state-value-v1':
+            if self.cfg.get('advantage_mode')=='task-cost-state-value-v2':
+                if self.cfg.get('signal_quality'):
+                    from signal_quality import prepare
+                    actor,signal_report=prepare(records,self.cfg)
+                    write_json(buffer.root/'signal-quality.json',signal_report)
+                    print('CALL_PPO_SIGNAL_QUALITY',json.dumps(signal_report),flush=True)
+                else:
+                    from guarded_outcome_reward import advantages
+                    actor=advantages(records,self.cfg)
+            elif self.cfg.get('advantage_mode')=='task-cost-state-value-v1':
                 from outcome_cost_reward import advantages
                 actor=advantages(records,self.cfg)
             else:actor = all_call_advantages(records)
@@ -484,6 +502,10 @@ class SequentialLoop:
                 from level_replay import observe
                 self.state['level_replay_state'],updated['level_replay']=observe(self.state['level_replay_state'],records,metrics,r)
             if 'cost_dual' in updated:self.state['cost_multiplier']=updated['cost_dual']['next']
+            if 'cost_dual_by_game' in updated:self.state['cost_multipliers']=updated['cost_dual_by_game']['next_by_game']
+            if 'signal_quality_state' in updated:
+                self.state['signal_quality_state']=updated['signal_quality_state']
+                self.cfg['signal_quality_state']=updated['signal_quality_state']
             self.state['round_reports'].append({'round': r, 'coverage': report,
                 'episodes': len(metrics), 'eligible_calls': len(actor),
                 'nonzero_advantage_calls': sum(abs(row['advantage']) > 1e-12 for row in actor), 'ppo': updated})

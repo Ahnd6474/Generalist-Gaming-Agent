@@ -24,6 +24,9 @@ def check():
         raise ValueError('approved RTX Pro6000 run must be competition-linked and Internet OFF')
     from scripts.notebook_source_archive import embedded_sources
     sources=embedded_sources(nb)
+    setup_source=''.join(next(c['source'] for c in nb['cells'] if c.get('id')=='branch-sft-setup-1'))
+    clock=re.search(r'^MAX_SECONDS\s*=\s*(\d+)',setup_source,re.M)
+    if not clock or int(clock.group(1))!=cfg['max_seconds']:raise ValueError('notebook clock differs from API session budget')
     for c in nb['cells']:
         if c['cell_type']=='code':compile(''.join(c['source']),c.get('id','cell'),'exec')
     smoke=''.join(next(c['source'] for c in nb['cells'] if c.get('id')=='branch-sft-smoke'))
@@ -54,6 +57,7 @@ def check():
     if seen!=set(cfg['train_games']):raise ValueError('full37-game scheduling failed')
     env=os.environ.copy()
     for key in ['PYTHONPATH','PYTHONHOME','GGA_HARNESS_ROOT']:env.pop(key,None)
+    if d.get('prior_output_directory'):env['GGA_PRIOR_OUTPUT_ROOT']=d['prior_output_directory']
     target=OUT/'startup-check-output';i=1
     while target.exists():i+=1;target=OUT/f'startup-check-output-{i}'
     cmd=[sys.executable,'-X','utf8',str(OUT/'isolated-controller'/worker),
@@ -70,6 +74,13 @@ def check():
     if cfg.get('repair_learning_cycle'):cmd.append('tests.test_repair_learning')
     if cfg.get('advantage_mode')=='task-cost-state-value-v1':
         cmd.extend(['tests.test_outcome_cost_ppo','tests.test_level_replay','tests.test_tower_waves'])
+    if cfg.get('advantage_mode')=='task-cost-state-value-v2':
+        cmd.extend(['tests.test_guarded_outcome_ppo','tests.test_outcome_cost_ppo','tests.test_level_replay','tests.test_tower_waves'])
+    if cfg.get('continuation_manifest_sha256'):cmd.append('tests.test_guarded_buffer_resume')
+    if cfg.get('batch_diagnostics'):cmd.append('tests.test_batch_stability')
+    if cfg.get('signal_quality'):cmd.extend(['tests.test_signal_quality','tests.test_noise_allocation','tests.test_signal_followup'])
+    if cfg.get('credit_assignment'):cmd.append('tests.test_verified_call_credit')
+    if cfg.get('evaluation_seed_groups'):cmd.append('tests.test_credit_long_ppo')
     with (OUT/'unit-tests.log').open('w',encoding='utf-8') as f:result=subprocess.run(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,timeout=180)
     if result.returncode:raise ValueError('PPO/recovery regression tests failed')
     matches=re.findall(r'Ran (\d+) tests', (OUT/'unit-tests.log').read_text(encoding='utf-8'))

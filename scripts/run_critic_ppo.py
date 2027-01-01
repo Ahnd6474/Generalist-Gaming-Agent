@@ -10,6 +10,7 @@ from scripts.prepare_critic_ppo import ROOT,OUT,sha,dump
 def submit():
     from scripts.kaggle_identity import api_for
     d=json.loads((OUT/'deployment.json').read_text());proof=json.loads((OUT/'preflight.json').read_text())
+    if d.get('control_evaluation_pending'):raise ValueError('pending-control draft may not launch; rebuild after paired evaluation')
     nb=OUT/'deploy'/d['notebook_name']
     metadata=json.loads((OUT/'deploy/kernel-metadata.json').read_text())
     if 'generalist-gaming-agent' not in metadata.get('competition_sources',[]) or metadata.get('enable_internet') is not False:

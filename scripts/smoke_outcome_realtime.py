@@ -4,14 +4,14 @@ from human_play.paths import ROOT,configure_runtime
 configure_runtime()
 
 
-def main():
+def main(config=None,output=None):
     from context_experiment import setup
     from critic_gameplay import native_lifecycle_readers
     from training.delta_telemetry import DeltaTrainingBrowser
     from training import delta_telemetry
     from tower_environment import check_reading
     from gga.state import instrument
-    cfg=json.loads((ROOT/'.tools/outcome-cost-ppo-v1/startup-config.json').read_text())
+    cfg=json.loads((config or ROOT/'.tools/outcome-cost-ppo-v1/startup-config.json').read_text())
     rollout,_=setup(cfg,check_model_environment=False);rows=[]
     with native_lifecycle_readers(rollout):
         for game_id in ['general_tower_v2','general_maze_v1']:
@@ -34,10 +34,14 @@ def main():
                     'private_delta':True,'tower_audit':bool(reading['details'].get('tower_audit')),
                     'unique_pinned_hooks':True,'load_s':game.load_s})
             finally:game.stop()
-    out=ROOT/'.tools/outcome-cost-ppo-v2';out.mkdir(exist_ok=True)
+    out=output or ROOT/'.tools/outcome-cost-ppo-v2';out.mkdir(exist_ok=True)
     report={'passed':True,'cases':rows,'scope':'real unpaused initialization only; no model performance or training labels'}
     (out/'realtime-browser-check.json').write_text(json.dumps(report,indent=2),encoding='utf8')
     print(json.dumps(report),flush=True)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    from pathlib import Path
+    p=argparse.ArgumentParser();p.add_argument('--config',type=Path);p.add_argument('--out',type=Path);a=p.parse_args()
+    main(a.config,a.out)

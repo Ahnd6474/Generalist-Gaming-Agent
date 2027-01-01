@@ -38,13 +38,32 @@ def validate_sequential(cfg):
         raise ValueError('this path uses factual MC PPO only')
 
 
+def evaluation_cases(cfg):
+    """Append holdout groups without changing the original sampling RNG seeds."""
+    groups=cfg.get('evaluation_seed_groups') or [{'name':'existing',
+        'seeds':cfg.get('repair_eval_seeds',[cfg['sequential_eval_seed']]),
+        'sampling_seed':cfg['sequential_eval_sampling_seed']}]
+    cases=[]
+    for group in groups:
+        seeds=group['seeds']
+        if not seeds or len(set(seeds))!=len(seeds):raise ValueError('unique evaluation seeds required')
+        for index,game in enumerate(cfg['sequential_eval_games']):
+            for si,seed in enumerate(seeds):
+                if seed not in cfg.get('eval_seeds',seeds):raise ValueError('holdout seed absent from training exclusions')
+                cases.append({'game':game,'seed':seed,'sampling_seed':group['sampling_seed']+index*len(seeds)+si,
+                    'seconds':cfg.get('eval_seconds_by_game',{}).get(game,cfg['eval_seconds']),
+                    'eval_group':group['name']})
+    if len({(c['game'],c['seed']) for c in cases})!=len(cases):raise ValueError('overlapping evaluation groups')
+    return cases
+
+
 def collection_contract(cfg):
     # Location/session clock are deliberately absent; behavior and reward are pinned.
     volatile = {'sequential_contract', 'sequential_eval_cases', 'sequential_resume_root',
                 'deadline_unix', 'session_deadline_unix', 'max_seconds',
                 'checkpoint_margin_seconds', 'evaluation_reserve_seconds',
                 'initial_checkpoint', 'resume_checkpoint', 'critic_input', 'retention_data',
-                'runtime', 'model', 'input_root','cost_multiplier','potential_version'}
+                'runtime', 'model', 'input_root','cost_multiplier','cost_multipliers','potential_version','signal_quality_state'}
     sources = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted(Path(__file__).parent.glob('*.py'))}
     return {'config': {key: value for key, value in cfg.items() if key not in volatile},
@@ -63,12 +82,7 @@ def run_sequential(policy, value, cfg, out, rollout):
 
     supplied_baseline=cfg.pop('repair_baseline_rows',None)
     cfg['sequential_contract'] = collection_contract(cfg)
-    seeds=cfg.get('repair_eval_seeds',[cfg['sequential_eval_seed']])
-    cfg['sequential_eval_cases'] = [
-        {'game': game, 'seed': seed,
-         'sampling_seed': cfg['sequential_eval_sampling_seed'] + index*len(seeds)+si,
-         'seconds': cfg.get('eval_seconds_by_game', {}).get(game, cfg['eval_seconds'])}
-        for index, game in enumerate(cfg['sequential_eval_games']) for si,seed in enumerate(seeds)]
+    cfg['sequential_eval_cases'] = evaluation_cases(cfg)
     bundle, site = prepare_input(cfg['input_root'], out / 'perception-worker',
                                 manifest_sha256=cfg['perception_manifest_sha256'])
     boundary = cfg['deadline_unix'] - cfg.get('checkpoint_margin_seconds', 120)
@@ -87,20 +101,45 @@ def run_sequential(policy, value, cfg, out, rollout):
     with OCRProcess(sys.executable, bundle, site_dir=site) as ocr:
         def collect(case, label):
             label = unique(label)
+            if cfg.get('advantage_mode')=='task-cost-state-value-v2':value.collection_game=case['game']
             metric, samples, points, rows = play(policy, rollout, cfg, out, case, label, ocr, learn=True)
             metric.update(label=label,game=case['game'],seed=case['seed'])
             if metric['status'] != 'complete' or not metric.get('reward_valid', True):
                 return [], metric
             game = get_game(case['game'], store=Path(cfg['runtime']) / 'data/games')
-            if cfg.get('advantage_mode')=='task-cost-state-value-v1':
+            if cfg.get('advantage_mode')=='task-cost-state-value-v2':
+                from guarded_outcome_reward import records_for_episode as guarded_records,progress
+                records,ledger=guarded_records(samples,points,rows,case['game'],game.spec.scoring,cfg,label)
+                for record in records:record['seed']=case['seed']
+                if cfg.get('credit_assignment'):
+                    from verified_call_credit import decorate
+                    records,ledger=decorate(records,ledger,rows,cfg,case['game'])
+                    write_json(out/label/'verified-call-credit.json',ledger['call_credit'])
+                    print('CALL_PPO_VERIFIED_CREDIT',json.dumps({'game':case['game'],
+                        'read_calls':ledger['call_credit']['read_calls'],
+                        'read_credit_total':ledger['call_credit']['read_credit_total'],
+                        'memory_cost_total':ledger['call_credit']['memory_cost_total'],
+                        'causal_claim':False}),flush=True)
+                metric['training_progress']=progress(rows,case['game'],ledger)
+                metric['guarded_reward']={'version':cfg['advantage_mode'],
+                    'task_total':sum(r['task_immediate'] for r in records),
+                    'cost_total':ledger['cost']['total'],'terminal_credit_repairs':len(ledger['terminal_credit_repairs'])}
+                write_json(out/label/'verified-progress.json',metric['training_progress'])
+                print('CALL_PPO_VERIFIED_PROGRESS',json.dumps({'game':case['game'],'seed':case['seed'],**metric['training_progress']}),flush=True)
+            elif cfg.get('advantage_mode')=='task-cost-state-value-v1':
                 from outcome_cost_reward import records_for_episode as task_cost_records
                 records,ledger=task_cost_records(samples,points,rows,case['game'],game.spec.scoring,cfg,label)
             else:records, ledger = records_for_episode(samples, points, rows, case['game'], game.spec.scoring, cfg, label)
-            from training.tool_ppo_credit import call_credit
-            owners = call_credit(rows, {**cfg['rollout'], 'gamma_per_second': cfg['gamma_per_second']})
+            if cfg.get('credit_assignment'):
+                ownership_scope=ledger['call_credit']['scope']
+                physical_owners=[{'step':e['step'],'owners':[e['sample_id']]} for e in ledger['call_credit']['physical_execution_owners']]
+            else:
+                from training.tool_ppo_credit import call_credit
+                owners = call_credit(rows, {**cfg['rollout'], 'gamma_per_second': cfg['gamma_per_second']})
+                ownership_scope=owners['note'];physical_owners=[{'step':r['step'],'owners':r['effect_owner_sample_ids']} for r in owners['intervals']]
             write_json(out / label / 'call-value-credit.json', {
-                'native_ledger': ledger, 'ownership_scope': owners['note'],
-                'physical_owners': [{'step': r['step'], 'owners': r['effect_owner_sample_ids']} for r in owners['intervals']],
+                'native_ledger': ledger, 'ownership_scope': ownership_scope,
+                'physical_owners': physical_owners,
                 'calls': [{k: v for k, v in r.items() if k != 'sample'} | {'sample_id': r['sample'].id} for r in records]})
             print('CALL_PPO_ROLLOUT', json.dumps({'game': case['game'], 'seed': case['seed'],
                 'policy': policy.version, 'raw_score': metric['raw_score'], 'calls': metric['model_calls'],
@@ -111,10 +150,26 @@ def run_sequential(policy, value, cfg, out, rollout):
             policy.anchor.snapshot()
             repaired=cfg.get('repair_learning_cycle') and cfg.get('rehearsal_rows')
             from clipped_call_ppo import snapshot,restore
-            saved=snapshot(policy) if repaired else None
+            guarded=cfg.get('advantage_mode')=='task-cost-state-value-v2'
+            saved=snapshot(policy) if repaired or guarded else None
+            if guarded:
+                from training.joint_kl import cpu_copy
+                import copy
+                saved_value=cpu_copy(value.state());saved_multipliers=copy.deepcopy(cfg['cost_multipliers']);saved_version=cfg['potential_version']
             try:
                 report=update(policy, records, cfg, stop=lambda: not may_start(0), max_steps=None)
-                if cfg.get('advantage_mode')=='task-cost-state-value-v1':
+                if cfg.get('advantage_mode')=='task-cost-state-value-v2':
+                    from guarded_outcome_reward import update_dual
+                    if report.get('updated') and cfg.get('output_policy_versions'):
+                        report['internal_policy_version']=policy.version
+                        policy.version=cfg['output_policy_versions'][value.version];report['policy_version']=policy.version
+                    report['value_heads']=value.fit(records,epochs=cfg['critic_epochs'],seed=cfg['sampling_seed']+policy.version)
+                    report['cost_dual_by_game']=update_dual(records,cfg)
+                    cfg['potential_version']=value.version
+                    print('CALL_PPO_CRITIC_QUALITY',json.dumps(report['value_heads']['gate_summary']),flush=True)
+                    print('OUTCOME_PPO_VALUE_AND_COST',json.dumps({'per_game_dual':report['cost_dual_by_game'],
+                        'next_potential_version':value.version}),flush=True)
+                elif cfg.get('advantage_mode')=='task-cost-state-value-v1':
                     from outcome_cost_reward import update_dual
                     report['value_heads']=value.fit(records,epochs=3,seed=cfg['sampling_seed']+policy.version)
                     report['cost_dual']=update_dual(records,cfg)
@@ -125,16 +180,27 @@ def run_sequential(policy, value, cfg, out, rollout):
                 if repaired:
                     from repair_learning_cycle import rehearse
                     report['rehearsal']=rehearse(policy,cfg,out,stop=lambda:not may_start(0))
+                if cfg.get('signal_quality') and report.get('updated'):
+                    from signal_quality import advance
+                    report['signal_quality_state']=advance(records,cfg)
+                    # Only committed after all update work succeeds.
+                    print('CALL_PPO_SIGNAL_NEXT',json.dumps({'version':report['signal_quality_state']['version'],
+                        'baseline_allowed':[g for g,q in report['signal_quality_state']['baseline']['quality'].items() if q['allowed']],
+                        'backbone_forwards_added':0}),flush=True)
                 return report
             except BaseException:
                 if saved is not None:restore(policy,saved)
+                if guarded:
+                    value.load_state(saved_value);cfg['cost_multipliers']=saved_multipliers;cfg['potential_version']=saved_version
                 raise
 
         def evaluate(case, label):
+            if cfg.get('advantage_mode')=='task-cost-state-value-v2':value.collection_game=case['game']
             metric, _, _, _ = play(policy, rollout, cfg, out, case, unique(label), ocr, learn=False)
             if metric['status'] != 'complete' or not metric.get('reward_valid', True):
                 raise ValueError('fixed-panel evaluation failed; not a completed case')
             metric['arm'] = 'before-ppo' if label.startswith('baseline-') else 'after-ppo'
+            metric['eval_group']=case['eval_group']
             print('CALL_PPO_EVAL', json.dumps({'arm': metric['arm'], 'game': case['game'],
                 'seed': case['seed'], 'policy_version': policy.version, 'raw_score': metric['raw_score'],
                 'started': metric['started'], 'action_policy': metric['action_policy'],
@@ -165,6 +231,12 @@ def run_sequential(policy, value, cfg, out, rollout):
         if cfg.get('advantage_mode')=='task-cost-state-value-v1':
             cfg['cost_multiplier']=loop.state.get('cost_multiplier',cfg['initial_cost_multiplier'])
             cfg['potential_version']=loop.state['round']
+        if cfg.get('advantage_mode')=='task-cost-state-value-v2':
+            cfg['cost_multipliers']=loop.state.get('cost_multipliers',dict(cfg['initial_cost_multipliers']))
+            if value.version!=loop.state['round']:raise ValueError('critic/Phi version differs from restored round')
+            cfg['potential_version']=value.version
+        if cfg.get('signal_quality'):
+            cfg['signal_quality_state']=loop.state.get('signal_quality_state',cfg.get('signal_quality_state',{}))
         if supplied_baseline is not None:
             cases={(c['game'],c['seed']) for c in cfg['sequential_eval_cases']}
             partial=cfg.get('allow_partial_baseline_reuse',False)
