@@ -7,6 +7,9 @@ VERSION='per-game-value-error-staleness-v1'
 
 def initial(cfg):
     spec=cfg['level_replay']
+    if spec['version']=='ranked-seen-success-replay-v2':
+        from balanced_level_replay import initial as guarded
+        return guarded(cfg)
     if spec['version']!=VERSION or not 0<spec['fresh_probability']<=1 or not 0<=spec['staleness_mix']<=1:
         raise ValueError('invalid level replay contract')
     excluded=set(cfg.get('repair_eval_seeds',[])+cfg.get('eval_seeds',[])+[cfg['sequential_eval_seed']])
@@ -21,6 +24,9 @@ def initial(cfg):
 
 def plan(cases,cfg,state,round_index):
     """First pass always fresh. Later passes mix priority and staleness replay."""
+    if state['version']=='ranked-seen-success-replay-v2':
+        from balanced_level_replay import plan as guarded
+        return guarded(cases,cfg,state,round_index)
     seen=set();result=[];spec=cfg['level_replay'];excluded=set(cfg.get('repair_eval_seeds',[])+cfg.get('eval_seeds',[])+[cfg['sequential_eval_seed']])
     for index,case in enumerate(cases):
         c=dict(case);g=c['game'];rng=random.Random(cfg['sampling_seed']+round_index*100003+index)
@@ -41,6 +47,9 @@ def plan(cases,cfg,state,round_index):
 
 def observe(state,records,metrics,round_index):
     """Update only for the next collection round, after a committed update."""
+    if state['version']=='ranked-seen-success-replay-v2':
+        from balanced_level_replay import observe as guarded
+        return guarded(state,records,metrics,round_index)
     result=copy.deepcopy(state);groups=defaultdict(list)
     for r in records:
         if r['eligible']:
